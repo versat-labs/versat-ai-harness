@@ -25,7 +25,7 @@ tasks:
   - id: TASK-006
     description: Verify local and GitHub Actions outcomes against the approved acceptance and regression scenarios.
     requirements: [REQ-001, REQ-002, REQ-003, REQ-004]
-    status: in-progress
+    status: completed
 review:
   revision: 1
   state: approved
@@ -70,6 +70,16 @@ validation:
     context:
       execution: local
       environment: Darwin / Python 3.11.4
+      observed: true
+  - check: CHECK-004
+    result: pass
+    evidence: docs/validation/trilingual-user-facing-content/CHECK-004.md
+    revision: GitHub Actions push 46493684573 and 46493821479, PR 46493863239 at c8f0e08d52e8a1e0c041eee5a3e1f154358ed242
+    input_digest_before: 68cb97596bb4e00a4ee3f5451e1b549ceb88e7876d68f8313f3734eb7292436d
+    input_digest_after: 68cb97596bb4e00a4ee3f5451e1b549ceb88e7876d68f8313f3734eb7292436d
+    context:
+      execution: ci
+      environment: GitHub Actions ubuntu-latest / Validate Harness / push and pull_request
       observed: true
   assessments:
   - obligation:
@@ -237,6 +247,29 @@ validation:
     evidence: docs/validation/trilingual-user-facing-content/CHECK-002.txt
     explanation: The Spanish PR template remained outside the declared publication area and the scope review matched
       the language contract.
+  - obligation:
+      local:
+        requirement: REQ-004
+        scenario: 1
+    result: pass
+    checks:
+    - CHECK-003
+    - CHECK-004
+    evidence: docs/validation/trilingual-user-facing-content/CHECK-004.md
+    explanation: The feature branch push without a PR failed on the missing Portuguese quickstart, the repaired
+      push passed, and the draft PR ran the translation step successfully.
+  - obligation:
+      local:
+        requirement: REQ-004
+        scenario: 2
+    result: pass
+    checks:
+    - CHECK-003
+    - CHECK-004
+    evidence: docs/validation/trilingual-user-facing-content/CHECK-004.md
+    explanation: Both local and hosted executions reported the same locale and missing path on the negative revision
+      and passed on the restored tree. The full PR jobs and the required consumer suites covered by CHECK-003
+      also passed.
   findings: []
 closure: active
 ---
@@ -255,16 +288,16 @@ closure: active
 
 - [x] TASK-005 — After TASK-002 through TASK-004, write the English authoring guide and its Spanish and Portuguese siblings, link them from the three quickstarts, and update the architecture overview and Unreleased entry to describe delivered behavior. Use the same maintained example as the tests. Complete CHECK-002 from each quickstart, following the localized links, switching UI languages, introducing one omission in each surface and repairing it using the diagnostics. Compare instructions and results across languages, verify links to English-only material, and demonstrate review of a hard-coded UI label and an English edit for which an existing translation remains accurate.
 
-- [ ] TASK-006 — After TASK-001 through TASK-005, run CHECK-001 through CHECK-003 against the completed candidate, including `./scripts/validate/run.sh --quality-base origin/main`. For CHECK-004 use an authorized test branch or disposable integration repository. Observe a push before a PR exists with a missing sibling, the corrected passing push, and a PR run exposing the check. Record run links, events, tested revisions and the diagnostic alongside the corresponding local result. Use the Design's declared input snapshots and record findings and assessments for all 13 acceptance scenarios and five retained regression obligations. Completion requires current passing evidence for all four checks. If the remote run is unavailable, record CHECK-004 as unverified and keep this task open.
+- [x] TASK-006 — After TASK-001 through TASK-005, run CHECK-001 through CHECK-003 against the completed candidate, including `./scripts/validate/run.sh --quality-base origin/main`. For CHECK-004 use an authorized test branch or disposable integration repository. Observe a push before a PR exists with a missing sibling, the corrected passing push, and a PR run exposing the check. Record run links, events, tested revisions and the diagnostic alongside the corresponding local result. Use the Design's declared input snapshots and record findings and assessments for all 13 acceptance scenarios and five retained regression obligations. Completion requires current passing evidence for all four checks. If the remote run is unavailable, record CHECK-004 as unverified and keep this task open.
 
 The approved [Design](design.md) defines the four checks and their evidence scopes. The real Actions observation is a pre-delivery integration check. It can use an authorized test context before the implementation PR is ready for review.
 
 ## Progress
 
-TASK-001 through TASK-005 met their local completion criteria. The developer authorized the test branch and draft PR for CHECK-004. TASK-006 is in progress. CHECK-003 was rerun after integrating the main branch update from PR #64.
+TASK-001 through TASK-005 met their local completion criteria. The authorized branch push and draft PR completed CHECK-004 and TASK-006. CHECK-003 was rerun after integrating the main branch update from PR #64.
 
 ## Validation evidence
 
 The three local checks passed with matching before/after input snapshots. See the [unit results](../../../docs/validation/trilingual-user-facing-content/CHECK-001.txt), [three-language walkthrough](../../../docs/validation/trilingual-user-facing-content/CHECK-002.txt) and [full package validation](../../../docs/validation/trilingual-user-facing-content/CHECK-003.txt). An early consumer test exposed an untracked synthetic changelog that invalidated its comparison base. The fixture now tracks its baseline changelog before modifying it, and the complete suite passed.
 
-CHECK-004 remains **unverified**. The outstanding assessments are REQ-004 scenarios 1 and 2. The local workflow replay covered missing and repaired translations, suite preservation and matching diagnostics. Actual push and PR runs and their tested revisions are still needed to assess both scenarios. No CI execution result or input snapshot is recorded for an unexecuted check.
+CHECK-004 passed. The [hosted workflow evidence](../../../docs/validation/trilingual-user-facing-content/CHECK-004.md) records the expected negative push, corrected push and successful draft PR workflow. All 13 acceptance scenarios and five retained regression obligations have current assessments. The test PR remains a draft.
