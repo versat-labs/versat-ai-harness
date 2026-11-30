@@ -1,0 +1,37 @@
+ui: en/es/pt coverage passed
+translation-coverage.md — quickstart, language switches, technical references and three command blocks verified
+<main lang="en"><h1>Home</h1><p>Welcome, Ada!</p></main>
+<main lang="es"><h1>Inicio</h1><p>¡Te damos la bienvenida, Ada!</p></main>
+<main lang="pt"><h1>Início</h1><p>Boas-vindas, Ada!</p></main>
+docs: en/es/pt coverage passed
+ui: en/es/pt coverage passed
+docs: es: guides/start.es.md: missing or not a regular file
+ui: pt: messages/pt.json: 'welcome': missing message
+<main lang="pt"><h1>Início</h1><p>Welcome, Ada!</p></main>
+docs: en/es/pt coverage passed
+ui: en/es/pt coverage passed
+translation-coverage.es.md — quickstart, language switches, technical references and three command blocks verified
+<main lang="en"><h1>Home</h1><p>Welcome, Ada!</p></main>
+<main lang="es"><h1>Inicio</h1><p>¡Te damos la bienvenida, Ada!</p></main>
+<main lang="pt"><h1>Início</h1><p>Boas-vindas, Ada!</p></main>
+docs: en/es/pt coverage passed
+ui: en/es/pt coverage passed
+docs: es: guides/start.es.md: missing or not a regular file
+ui: pt: messages/pt.json: 'welcome': missing message
+<main lang="pt"><h1>Início</h1><p>Welcome, Ada!</p></main>
+docs: en/es/pt coverage passed
+ui: en/es/pt coverage passed
+translation-coverage.pt.md — quickstart, language switches, technical references and three command blocks verified
+<main lang="en"><h1>Home</h1><p>Welcome, Ada!</p></main>
+<main lang="es"><h1>Inicio</h1><p>¡Te damos la bienvenida, Ada!</p></main>
+<main lang="pt"><h1>Início</h1><p>Boas-vindas, Ada!</p></main>
+docs: en/es/pt coverage passed
+ui: en/es/pt coverage passed
+docs: es: guides/start.es.md: missing or not a regular file
+ui: pt: messages/pt.json: 'welcome': missing message
+<main lang="pt"><h1>Início</h1><p>Welcome, Ada!</p></main>
+docs: en/es/pt coverage passed
+ui: en/es/pt coverage passed
+Editorial review: EN 'Home page' identifies the landing screen. ES 'Inicio' and PT 'Início' each still identify that destination; retain both after checking each rendered header.
+UI review: the introduced literal Save bypassed the catalogs and remained English on both screens. The screen diff and localized render identify the button needing a key.
+Audience review: Harness docs/user-docs guides are published. .github/pull_request_template.md uses Spanish; SDD records use English. Neither internal path belongs to the published family declaration.

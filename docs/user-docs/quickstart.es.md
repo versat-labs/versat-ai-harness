@@ -24,6 +24,8 @@ Si no se puede leer el proveedor o repositorio, vuelve a la preparación y resue
 
 ## Continuar
 
+[Traducir una pantalla y una guía de usuario](guides/translation-coverage.es.md)
+
 [SDD + Codex](guides/sdd-with-codex.es.md) · [GitHub](guides/github-delivery.es.md) · [Validación](guides/validation-and-evaluations.es.md)
 
 [Referencia completa de SDD (inglés)](../../sdd/README.md)

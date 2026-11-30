@@ -1,0 +1,9 @@
+test_explicit_family_and_directory_errors (test_localization.TranslationTests.test_explicit_family_and_directory_errors) ... ok
+test_raw_catalog_errors_and_repairs (test_localization.TranslationTests.test_raw_catalog_errors_and_repairs) ... ok
+test_scope_discovery_and_repairs (test_localization.TranslationTests.test_scope_discovery_and_repairs) ... ok
+test_screen_and_fallback (test_localization.TranslationTests.test_screen_and_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.398s
+
+OK

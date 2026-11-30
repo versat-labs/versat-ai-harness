@@ -39,6 +39,9 @@ while [[ "$#" -gt 0 ]]; do
 done
 
 if [[ "${VERSAT_STRUCTURAL_ONLY:-}" != "1" ]]; then
+  if ! bash "${repo_root}/scripts/validate/localization.sh"; then
+    failures=$((failures + 1))
+  fi
   if [[ -z "$quality_base" ]]; then
     echo "FAIL quality comparison needs --quality-base (for example, origin/main)." >&2
     failures=$((failures + 1))
