@@ -46,25 +46,25 @@ validation:
   - check: CHECK-001
     result: pass
     evidence: docs/validation/ignore-sdd-container-gitkeep/CHECK-001.txt
-    revision: Working tree on codex/46-ignore-sdd-container-gitkeep based on c17ae389cb87324af0d8033bd3ac2e3d21376c4c;
-      run started 2026-11-30T17:52:07.414849+00:00
-    input_digest_before: 5da381424ffe67f311ab0407dd90a6e415624a84115cd4c6f83f3439def24b98
-    input_digest_after: 5da381424ffe67f311ab0407dd90a6e415624a84115cd4c6f83f3439def24b98
+    revision: Working tree integrating main 464ee911e6bf76551f4739a0815b5742c8778700
+      into codex/46-ignore-sdd-container-gitkeep; run started 2026-11-30T18:16:20.119551+00:00
+    input_digest_before: 37ec6f100a56e35e3883d5191518b04db578274e04cac51ddd16d9688d25ebac
+    input_digest_after: 37ec6f100a56e35e3883d5191518b04db578274e04cac51ddd16d9688d25ebac
     context:
       execution: local
-      environment: Python 3.11.4, macOS-26.5.2-arm64-arm-64bit, Git git version 2.50.1
+      environment: Python 3.11.4, macOS-26.5.2-arm64-arm-64bit; git version 2.50.1
         (Apple Git-155); PyYAML==6.0.2, jsonschema==4.23.0, ruff==0.14.14
       observed: true
   - check: CHECK-002
     result: pass
     evidence: docs/validation/ignore-sdd-container-gitkeep/CHECK-002.txt
-    revision: Working tree on codex/46-ignore-sdd-container-gitkeep based on c17ae389cb87324af0d8033bd3ac2e3d21376c4c;
-      run started 2026-11-30T17:52:29.109445+00:00
-    input_digest_before: 7a0cb4056f3b88774bf043da2220f7f7e8084b5ddb0108808fa7769ca851e4b5
-    input_digest_after: 7a0cb4056f3b88774bf043da2220f7f7e8084b5ddb0108808fa7769ca851e4b5
+    revision: Working tree integrating main 464ee911e6bf76551f4739a0815b5742c8778700
+      into codex/46-ignore-sdd-container-gitkeep; run started 2026-11-30T18:16:41.423458+00:00
+    input_digest_before: 2b3e5a4292a2b8bb22ad38bf955002bd73c63efb984d24450204caa679274616
+    input_digest_after: 2b3e5a4292a2b8bb22ad38bf955002bd73c63efb984d24450204caa679274616
     context:
       execution: local
-      environment: Python 3.11.4, macOS-26.5.2-arm64-arm-64bit, Git git version 2.50.1
+      environment: Python 3.11.4, macOS-26.5.2-arm64-arm-64bit; git version 2.50.1
         (Apple Git-155); PyYAML==6.0.2, jsonschema==4.23.0, ruff==0.14.14
       observed: true
   assessments:
@@ -186,12 +186,12 @@ The developer approved Tasks R1 and explicitly authorized implementation and val
 
 All four tasks are completed. Ruff formatted the two touched Python files. An existing unused add_origin return assignment was removed while preserving the call. AST comparison confirmed the remaining existing helper/test methods and input functions retain their behavior.
 
+Before PR publication, main 464ee911e6bf76551f4739a0815b5742c8778700 was integrated and both approved checks were rerun. Earlier evidence is retained under docs/validation/ignore-sdd-container-gitkeep/before-main-integration/.
+
 ## Validation evidence
 
-CHECK-001 passed 84 v3 tests. CHECK-002 passed 205 validator tests, 48 execution tests and 15 SIFEN tests, plus the applicable quality and package checks. Both runs have identical before/after input digests. All eight local scenarios and the retained regression obligation passed, with no open findings. Runtime and attempts are retained under docs/validation/ignore-sdd-container-gitkeep/. The pre-fix selector produced ten expected assertion/subtest failures, demonstrating detection of the original bug. These are local observed results.
+Both approved checks passed with identical before/after input digests on the integrated tree. The exact commands, runtime and test counts are retained in CHECK-001.txt, CHECK-002.txt and runs.json under docs/validation/ignore-sdd-container-gitkeep/. All eight local scenarios and the retained regression obligation passed with no open findings. The pre-fix selector produced ten expected assertion/subtest failures, demonstrating detection of the original bug.
 
 ## Delivery
 
-The unique dossier is under specs/archive/ignore-sdd-container-gitkeep/ with closure prepared. Selected delivery passed before the move. After the move, selected delivery with --require-archive and baseline c17ae389cb87324af0d8033bd3ac2e3d21376c4c passed with both requirements passing, nine assessments, two current results, zero open findings and zero stale results. Logs are stored at docs/validation/ignore-sdd-container-gitkeep/delivery-before-archive.txt and delivery-after-archive.txt.
-
-Local documentary preparation is complete. PR publication, remote CI, review and merge remain pending.
+The unique dossier is archived with closure prepared. Selected delivery passed after integration of main 464ee911e6bf76551f4739a0815b5742c8778700. The final archive guard is recorded in docs/validation/ignore-sdd-container-gitkeep/delivery-after-archive.txt. PR publication and CI monitoring are authorized by the developer. Remote review and merge remain pending.
