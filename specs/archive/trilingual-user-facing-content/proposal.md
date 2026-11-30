@@ -1,7 +1,7 @@
 ---
 sdd_version: 3
 change: trilingual-user-facing-content
-status: accepted
+status: archived
 owner: Versat AI Harness maintainers
 summary: Help developers deliver product interfaces and user documentation in English, Spanish and Portuguese and catch translation gaps on push.
 risk: medium

@@ -271,7 +271,7 @@ validation:
       and passed on the restored tree. The full PR jobs and the required consumer suites covered by CHECK-003
       also passed.
   findings: []
-closure: active
+closure: prepared
 ---
 
 # Tasks
@@ -300,4 +300,8 @@ TASK-001 through TASK-005 met their local completion criteria. The authorized br
 
 The three local checks passed with matching before/after input snapshots. See the [unit results](../../../docs/validation/trilingual-user-facing-content/CHECK-001.txt), [three-language walkthrough](../../../docs/validation/trilingual-user-facing-content/CHECK-002.txt) and [full package validation](../../../docs/validation/trilingual-user-facing-content/CHECK-003.txt). An early consumer test exposed an untracked synthetic changelog that invalidated its comparison base. The fixture now tracks its baseline changelog before modifying it, and the complete suite passed.
 
-CHECK-004 passed. The [hosted workflow evidence](../../../docs/validation/trilingual-user-facing-content/CHECK-004.md) records the expected negative push, corrected push and successful draft PR workflow. All 13 acceptance scenarios and five retained regression obligations have current assessments. The test PR remains a draft.
+CHECK-004 passed. The [hosted workflow evidence](../../../docs/validation/trilingual-user-facing-content/CHECK-004.md) records the expected negative push, corrected push and successful draft PR workflow. All 13 acceptance scenarios and five retained regression obligations have current assessments.
+
+## Delivery
+
+The archived dossier accompanies the implementation in [PR #66](https://github.com/versat-labs/versat-ai-harness/pull/66). The four checks and their evidence are recorded above.
