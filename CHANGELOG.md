@@ -8,7 +8,7 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ### Added
 
-- Check English, Spanish and Portuguese coverage for published Markdown and UI catalogs. Harness validation and branch/PR CI check published documents. Consumers can adopt the same checks and use the trilingual authoring guide to diagnose missing translations and message fields (ADR-0022).
+- Exercise the missing Portuguese quickstart in CHECK-004. Check English, Spanish and Portuguese coverage for published Markdown and UI catalogs. Harness validation and branch/PR CI check published documents. Consumers can adopt the same checks and use the trilingual authoring guide to diagnose missing translations and message fields (ADR-0022).
 
 ### Fixed
 
