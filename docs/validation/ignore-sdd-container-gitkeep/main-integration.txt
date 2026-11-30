@@ -1,0 +1,1 @@
+Integrated main 464ee911e6bf76551f4739a0815b5742c8778700 before publication. No selector or approved planning changes. The changelog fix remains under Unreleased. Earlier evidence is preserved in before-main-integration/. Both approved checks are rerun against the integrated tree before preparing archive storage again.

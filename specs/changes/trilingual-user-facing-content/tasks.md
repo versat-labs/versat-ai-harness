@@ -25,7 +25,7 @@ tasks:
   - id: TASK-006
     description: Verify local and GitHub Actions outcomes against the approved acceptance and regression scenarios.
     requirements: [REQ-001, REQ-002, REQ-003, REQ-004]
-    status: blocked
+    status: in-progress
 review:
   revision: 1
   state: approved
@@ -64,9 +64,9 @@ validation:
   - check: CHECK-003
     result: pass
     evidence: docs/validation/trilingual-user-facing-content/CHECK-003.txt
-    revision: worktree input 381b873a067955ddbccc8a4f18f8b9c2fb43c5004a8b1098832a78342bec62db
-    input_digest_before: 381b873a067955ddbccc8a4f18f8b9c2fb43c5004a8b1098832a78342bec62db
-    input_digest_after: 381b873a067955ddbccc8a4f18f8b9c2fb43c5004a8b1098832a78342bec62db
+    revision: worktree input 68cb97596bb4e00a4ee3f5451e1b549ceb88e7876d68f8313f3734eb7292436d
+    input_digest_before: 68cb97596bb4e00a4ee3f5451e1b549ceb88e7876d68f8313f3734eb7292436d
+    input_digest_after: 68cb97596bb4e00a4ee3f5451e1b549ceb88e7876d68f8313f3734eb7292436d
     context:
       execution: local
       environment: Darwin / Python 3.11.4
@@ -261,7 +261,7 @@ The approved [Design](design.md) defines the four checks and their evidence scop
 
 ## Progress
 
-TASK-001 through TASK-005 met their local completion criteria. TASK-006 awaits an authorized real GitHub Actions observation (CHECK-004). The implementation approval covers local work. The integration branch and test draft PR require scoped publication authorization.
+TASK-001 through TASK-005 met their local completion criteria. The developer authorized the test branch and draft PR for CHECK-004. TASK-006 is in progress. CHECK-003 was rerun after integrating the main branch update from PR #64.
 
 ## Validation evidence
 
