@@ -1,0 +1,5 @@
+AST review preserved 87 existing test/helper methods, with one unused add_origin assignment replaced by the same call in test_disjoint_origin_scenarios_can_have_distinct_dispositions.
+All input helper functions except changed_dossiers have identical ASTs after formatting.
+Initial Ruff lint reported F841 for that existing unused assignment. The correction preserves its call and passes lint.
+New tests exercise real Git diffs and untracked files, exact selected IDs, both containers, nested paths, removals, renames and CLI delivery.
+Regression demonstration injects the actual base selector in the API tests. Ten assertion/subtest failures reproduce spurious .gitkeep selection.

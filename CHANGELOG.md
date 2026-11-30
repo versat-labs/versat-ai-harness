@@ -8,6 +8,8 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ### Fixed
 
+- Ignore container `.gitkeep` files when selecting affected SDD dossiers from a Git baseline, preventing spurious missing-archive failures while retaining nested dossier changes.
+
 - Validate the resources of every packaged Skill after relocation, including SIFEN.
 
 ### Added

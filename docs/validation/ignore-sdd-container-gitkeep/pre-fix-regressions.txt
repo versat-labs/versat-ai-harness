@@ -1,0 +1,219 @@
+Original selector from c17ae389cb87324af0d8033bd3ac2e3d21376c4c, injected into synthetic API tests.
+test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) ...
+  test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='changes', operation='add') ... FAIL
+  test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='changes', operation='modify') ... FAIL
+  test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='changes', operation='delete') ... FAIL
+  test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='archive', operation='add') ... FAIL
+  test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='archive', operation='modify') ... FAIL
+  test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='archive', operation='delete') ... FAIL
+test_untracked_container_markers_preserve_real_dossier_selection (test_sdd_v3.V3Tests.test_untracked_container_markers_preserve_real_dossier_selection) ... FAIL
+test_nested_markers_alone_select_their_dossiers (test_sdd_v3.V3Tests.test_nested_markers_alone_select_their_dossiers) ... ok
+test_removed_and_renamed_dossiers_keep_old_and_new_ids (test_sdd_v3.V3Tests.test_removed_and_renamed_dossiers_keep_old_and_new_ids) ... FAIL
+test_container_markers_do_not_hide_real_missing_archive (test_sdd_v3.V3Tests.test_container_markers_do_not_hide_real_missing_archive) ... FAIL
+test_container_markers_alone_leave_empty_guard_selection (test_sdd_v3.V3Tests.test_container_markers_alone_leave_empty_guard_selection) ... FAIL
+
+======================================================================
+FAIL: test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='changes', operation='add')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1166, in test_container_markers_in_tracked_diff_do_not_select_dossiers
+    self.assertEqual(
+AssertionError: Lists differ: ['example'] != ['.gitkeep', 'example']
+
+First differing element 0:
+'example'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'example'
+
+- ['example']
++ ['.gitkeep', 'example']
+
+======================================================================
+FAIL: test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='changes', operation='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1166, in test_container_markers_in_tracked_diff_do_not_select_dossiers
+    self.assertEqual(
+AssertionError: Lists differ: ['example'] != ['.gitkeep', 'example']
+
+First differing element 0:
+'example'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'example'
+
+- ['example']
++ ['.gitkeep', 'example']
+
+======================================================================
+FAIL: test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='changes', operation='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1166, in test_container_markers_in_tracked_diff_do_not_select_dossiers
+    self.assertEqual(
+AssertionError: Lists differ: ['example'] != ['.gitkeep', 'example']
+
+First differing element 0:
+'example'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'example'
+
+- ['example']
++ ['.gitkeep', 'example']
+
+======================================================================
+FAIL: test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='archive', operation='add')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1166, in test_container_markers_in_tracked_diff_do_not_select_dossiers
+    self.assertEqual(
+AssertionError: Lists differ: ['example'] != ['.gitkeep', 'example']
+
+First differing element 0:
+'example'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'example'
+
+- ['example']
++ ['.gitkeep', 'example']
+
+======================================================================
+FAIL: test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='archive', operation='modify')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1166, in test_container_markers_in_tracked_diff_do_not_select_dossiers
+    self.assertEqual(
+AssertionError: Lists differ: ['example'] != ['.gitkeep', 'example']
+
+First differing element 0:
+'example'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'example'
+
+- ['example']
++ ['.gitkeep', 'example']
+
+======================================================================
+FAIL: test_container_markers_in_tracked_diff_do_not_select_dossiers (test_sdd_v3.V3Tests.test_container_markers_in_tracked_diff_do_not_select_dossiers) (container='archive', operation='delete')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1166, in test_container_markers_in_tracked_diff_do_not_select_dossiers
+    self.assertEqual(
+AssertionError: Lists differ: ['example'] != ['.gitkeep', 'example']
+
+First differing element 0:
+'example'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'example'
+
+- ['example']
++ ['.gitkeep', 'example']
+
+======================================================================
+FAIL: test_untracked_container_markers_preserve_real_dossier_selection (test_sdd_v3.V3Tests.test_untracked_container_markers_preserve_real_dossier_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1181, in test_untracked_container_markers_preserve_real_dossier_selection
+    self.assertEqual(sorted(expected), VALIDATOR.changed_dossiers(self.root, base))
+AssertionError: Lists differ: ['example-archive', 'example-changes'] != ['.gitkeep', 'example-archive', 'example-changes']
+
+First differing element 0:
+'example-archive'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'example-changes'
+
+- ['example-archive', 'example-changes']
++ ['.gitkeep', 'example-archive', 'example-changes']
+?  ++++++++++++
+
+
+======================================================================
+FAIL: test_removed_and_renamed_dossiers_keep_old_and_new_ids (test_sdd_v3.V3Tests.test_removed_and_renamed_dossiers_keep_old_and_new_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1220, in test_removed_and_renamed_dossiers_keep_old_and_new_ids
+    self.assertEqual(sorted(expected), VALIDATOR.changed_dossiers(self.root, base))
+AssertionError: Lists differ: ['archive-new', 'archive-old', 'archive-rem[50 chars]ved'] != ['.gitkeep', 'archive-new', 'archive-old', [62 chars]ved']
+
+First differing element 0:
+'archive-new'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 6:
+'changes-removed'
+
++ ['.gitkeep',
+- ['archive-new',
+? ^
+
++  'archive-new',
+? ^
+
+   'archive-old',
+   'archive-removed',
+   'changes-new',
+   'changes-old',
+   'changes-removed']
+
+======================================================================
+FAIL: test_container_markers_do_not_hide_real_missing_archive (test_sdd_v3.V3Tests.test_container_markers_do_not_hide_real_missing_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1264, in test_container_markers_do_not_hide_real_missing_archive
+    self.assertEqual([self.change_id], report["archive_required"])
+AssertionError: Lists differ: ['greeting-button'] != ['.gitkeep', 'greeting-button']
+
+First differing element 0:
+'greeting-button'
+'.gitkeep'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'greeting-button'
+
+- ['greeting-button']
++ ['.gitkeep', 'greeting-button']
+?  ++++++++++++
+
+
+======================================================================
+FAIL: test_container_markers_alone_leave_empty_guard_selection (test_sdd_v3.V3Tests.test_container_markers_alone_leave_empty_guard_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/tests/validators/test_sdd_v3.py", line 1275, in test_container_markers_alone_leave_empty_guard_selection
+    self.assertEqual([], VALIDATOR.changed_dossiers(self.root, base))
+AssertionError: Lists differ: [] != ['.gitkeep']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'.gitkeep'
+
+- []
++ ['.gitkeep']
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.725s
+
+FAILED (failures=10)
+Expected regression demonstration. Passed: False
