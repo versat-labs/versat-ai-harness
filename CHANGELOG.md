@@ -6,9 +6,9 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ## [Unreleased]
 
-### Changed
+### Fixed
 
-- No unreleased changes since 0.5.0.
+- Ignore container `.gitkeep` files when selecting affected SDD dossiers from a Git baseline, preventing spurious missing-archive failures while retaining nested dossier changes.
 
 ## [0.5.0] - 2026-11-28
 

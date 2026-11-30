@@ -1,0 +1,35 @@
+[
+  {
+    "check": "CHECK-001",
+    "command": [
+      "/Users/elviszoz/Projects/versat-labs/versat-ai-harness/.venv/bin/python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests/validators",
+      "-p",
+      "test_sdd_v3.py"
+    ],
+    "started": "2026-11-30T17:52:07.414849+00:00",
+    "finished": "2026-11-30T17:52:28.302338+00:00",
+    "exit_code": 0,
+    "input_digest_before": "5da381424ffe67f311ab0407dd90a6e415624a84115cd4c6f83f3439def24b98",
+    "input_digest_after": "5da381424ffe67f311ab0407dd90a6e415624a84115cd4c6f83f3439def24b98",
+    "environment": "Python 3.11.4, macOS-26.5.2-arm64-arm-64bit, Git git version 2.50.1 (Apple Git-155); PyYAML==6.0.2, jsonschema==4.23.0, ruff==0.14.14"
+  },
+  {
+    "check": "CHECK-002",
+    "command": [
+      "./scripts/validate/run.sh",
+      "--quality-base",
+      "c17ae389cb87324af0d8033bd3ac2e3d21376c4c"
+    ],
+    "started": "2026-11-30T17:52:29.109445+00:00",
+    "finished": "2026-11-30T17:53:33.098340+00:00",
+    "exit_code": 0,
+    "input_digest_before": "7a0cb4056f3b88774bf043da2220f7f7e8084b5ddb0108808fa7769ca851e4b5",
+    "input_digest_after": "7a0cb4056f3b88774bf043da2220f7f7e8084b5ddb0108808fa7769ca851e4b5",
+    "environment": "Python 3.11.4, macOS-26.5.2-arm64-arm-64bit, Git git version 2.50.1 (Apple Git-155); PyYAML==6.0.2, jsonschema==4.23.0, ruff==0.14.14"
+  }
+]
