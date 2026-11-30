@@ -6,6 +6,10 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ## [Unreleased]
 
+### Added
+
+- Check English, Spanish and Portuguese coverage for published Markdown and UI catalogs. Harness validation and branch/PR CI check published documents. Consumers can adopt the same checks and use the trilingual authoring guide to diagnose missing translations and message fields (ADR-0022).
+
 ### Fixed
 
 - Ignore container `.gitkeep` files when selecting affected SDD dossiers from a Git baseline, preventing spurious missing-archive failures while retaining nested dossier changes.

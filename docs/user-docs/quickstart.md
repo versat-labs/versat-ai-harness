@@ -24,6 +24,8 @@ If the provider or repository cannot be read, return to setup and resolve access
 
 ## Continue
 
+[Translate a screen and a user guide](guides/translation-coverage.md)
+
 [SDD + Codex](guides/sdd-with-codex.md) · [GitHub](guides/github-delivery.md) · [Validation](guides/validation-and-evaluations.md)
 
 [Full SDD developer reference (English)](../../sdd/README.md)

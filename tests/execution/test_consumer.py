@@ -117,78 +117,169 @@ class ConsumerTests(unittest.TestCase):
                 result.wasSuccessful(), (method, result.errors, result.failures)
             )
 
+    def prepare_locked_provider(self, package):
+        for name in [
+            "standards",
+            "schemas",
+            "scripts/testing",
+            "scripts/validate",
+            "validators",
+            "sdd",
+        ]:
+            shutil.copytree(PACKAGE / name, package / name)
+        shutil.copy(PACKAGE / "VERSION", package / "VERSION")
+
+        def git(*args):
+            return subprocess.check_output(
+                ["git", "-C", str(package), *args], text=True
+            ).strip()
+
+        git("init", "-q")
+        git("add", ".")
+        git(
+            "-c",
+            "user.name=Synthetic",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+            "commit",
+            "-qm",
+            "Synthetic provider",
+        )
+        identity = {
+            "schema_version": 1,
+            "project": {
+                "name": "fixture",
+                "description": "Synthetic consumer",
+                "profile": "software",
+                "domain": "finance",
+                "owner": "Synthetic",
+                "visibility": "private",
+                "criticality": "medium",
+            },
+            "technologies": ["python"],
+        }
+        index = yaml.safe_load((package / "standards/index.yaml").read_text())
+        paths = set(
+            index["core"]["always"]
+            + index["profiles"]["software"]
+            + index["domains"]["finance"]
+            + index["criticality"]["medium"]
+            + index["technologies"]["python"]
+        )
+        version = (package / "VERSION").read_text().strip()
+        lock = {
+            "schema_version": 1,
+            "harness": {"version": version, "commit": git("rev-parse", "HEAD")},
+            "resolved_at": "synthetic-fixture",
+            "standards": [
+                {
+                    "path": p,
+                    "version": version,
+                    "digest": hashlib.sha256(
+                        (package / "standards" / p).read_bytes()
+                    ).hexdigest(),
+                }
+                for p in sorted(paths)
+            ],
+        }
+        (self.root / ".versat/project.yaml").write_text(yaml.safe_dump(identity))
+        (self.root / ".versat/standards.lock").write_text(yaml.safe_dump(lock))
+        self.assertEqual(provider.verify(self.root, package)["result"], "pass")
+
+    def test_translation_adoption(self):
+        example = PACKAGE / "tests/fixtures/localization"
+        shutil.copytree(example, self.root, dirs_exist_ok=True)
+        assets = PACKAGE / "project-templates/artifacts/validation/localization"
+        shutil.copy2(
+            assets / "check.sh", self.root / "scripts/validate/translations.sh"
+        )
+        config_path = self.root / ".versat/validation.yaml"
+        config = yaml.safe_load(config_path.read_text())
+        translation = yaml.safe_load((assets / "suite.yaml").read_text())
+        config["suites"].append(translation)
+        config["required_suites"].append(translation["id"])
+        config["inputs"]["include"].extend(["messages", "guides", "screen.py"])
+        config_path.write_text(yaml.safe_dump(config))
+        with tempfile.TemporaryDirectory() as directory:
+            package = Path(directory)
+            self.prepare_locked_provider(package)
+            (self.root / "CHANGELOG.md").write_text("# Changelog\n\n## [Unreleased]\n")
+            for args in (
+                ["init", "-q"],
+                ["add", "."],
+                [
+                    "-c",
+                    "user.name=Fixture",
+                    "-c",
+                    "user.email=fixture@example.invalid",
+                    "-c",
+                    "commit.gpgsign=false",
+                    "commit",
+                    "-qm",
+                    "Adopt translation validation",
+                ],
+            ):
+                subprocess.run(["git", *args], cwd=self.root, check=True)
+
+            def run(expected_code):
+                process = subprocess.run(
+                    ["bash", "scripts/validate/run.sh", "--quality-base", "HEAD"],
+                    cwd=self.root,
+                    env={
+                        **os.environ,
+                        "VERSAT_HARNESS_ROOT": str(package),
+                        "PYTHON": sys.executable,
+                    },
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(
+                    process.returncode, expected_code, (process.stdout, process.stderr)
+                )
+                report_path = Path(
+                    json.loads(process.stdout.splitlines()[-1])["report"]
+                )
+                return json.loads(report_path.read_text()), report_path.parent
+
+            report, _ = run(0)
+            self.assertEqual([s["result"] for s in report["suites"]], ["pass", "pass"])
+            (self.root / "guides/start.pt.md").unlink()
+            (self.root / "src/payment.py").write_text(
+                GOOD.replace("return True", "return False")
+            )
+            report, _ = run(1)
+            self.assertEqual([s["result"] for s in report["suites"]], ["fail", "fail"])
+            (self.root / "src/payment.py").write_text(GOOD)
+            shutil.copy2(
+                example / "guides/start.pt.md", self.root / "guides/start.pt.md"
+            )
+            translation["argv"].append("--docs-only")
+            config["inputs"]["include"].remove("messages")
+            config["inputs"]["include"].remove("screen.py")
+            config_path.write_text(yaml.safe_dump(config))
+            (self.root / "tests/test_screen.py").unlink()
+            (self.root / "screen.py").unlink()
+            shutil.rmtree(self.root / "messages")
+            (self.root / "CHANGELOG.md").write_text(
+                "# Changelog\n\n## [Unreleased]\n\n- Document translation checks.\n"
+            )
+            _, runs = run(0)
+            self.assertTrue(
+                any(
+                    "ui: inapplicable" in log.read_text()
+                    for log in runs.rglob("stdout*")
+                )
+            )
+            (self.root / "guides").rename(self.root / "unpublished")
+            report, _ = run(1)
+            self.assertEqual([s["result"] for s in report["suites"]], ["pass", "fail"])
+
     def test_clean_provider_resolves_canonical_index(self):
         with tempfile.TemporaryDirectory() as directory:
             package = Path(directory)
-            for name in [
-                "standards",
-                "schemas",
-                "scripts/testing",
-                "scripts/validate",
-                "validators",
-                "sdd",
-            ]:
-                shutil.copytree(PACKAGE / name, package / name)
-            shutil.copy(PACKAGE / "VERSION", package / "VERSION")
-
-            def git(*args):
-                return subprocess.check_output(
-                    ["git", "-C", str(package), *args], text=True
-                ).strip()
-
-            git("init", "-q")
-            git("add", ".")
-            git(
-                "-c",
-                "user.name=Synthetic",
-                "-c",
-                "user.email=fixture@example.invalid",
-                "-c",
-                "commit.gpgsign=false",
-                "commit",
-                "-qm",
-                "Synthetic provider",
-            )
-            identity = {
-                "schema_version": 1,
-                "project": {
-                    "name": "fixture",
-                    "description": "Synthetic consumer",
-                    "profile": "software",
-                    "domain": "finance",
-                    "owner": "Synthetic",
-                    "visibility": "private",
-                    "criticality": "medium",
-                },
-                "technologies": ["python"],
-            }
-            index = yaml.safe_load((package / "standards/index.yaml").read_text())
-            paths = set(
-                index["core"]["always"]
-                + index["profiles"]["software"]
-                + index["domains"]["finance"]
-                + index["criticality"]["medium"]
-                + index["technologies"]["python"]
-            )
-            version = (package / "VERSION").read_text().strip()
-            lock = {
-                "schema_version": 1,
-                "harness": {"version": version, "commit": git("rev-parse", "HEAD")},
-                "resolved_at": "synthetic-fixture",
-                "standards": [
-                    {
-                        "path": p,
-                        "version": version,
-                        "digest": hashlib.sha256(
-                            (package / "standards" / p).read_bytes()
-                        ).hexdigest(),
-                    }
-                    for p in sorted(paths)
-                ],
-            }
-            (self.root / ".versat/project.yaml").write_text(yaml.safe_dump(identity))
-            (self.root / ".versat/standards.lock").write_text(yaml.safe_dump(lock))
-            self.assertEqual(provider.verify(self.root, package)["result"], "pass")
+            self.prepare_locked_provider(package)
 
             def project_git(*args):
                 return subprocess.check_output(
