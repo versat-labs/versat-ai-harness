@@ -1,0 +1,10 @@
+CHECK-001 | Base commit 0b4e2190c8ed4076851c115e430a06bb4840411c | Candidate tree ff342cb65490e511e5d31f0fb60ff0b7928d4a1d
+Python 3.14.6
+git version 2.54.0 (Apple Git-157)
+Darwin arm64
+Input digest before: 9051a67a62d4092c827ad743632b6f3644bf230cc7c817911b271a3d58ddf9f0
+
+Manual composition walkthrough: the usable fixture linked the README and reader overview to the new quickstart and detailed guide, retaining the shared discovery record. The empty fixture inherited discovery without empty user materials. The legacy fixture kept docs/quickstart.md and the exact pin bytes.
+The composition anchor resolved. SDD accepted the explicit and short consumer references. ADR-0018 and ADR-0023 resolved uniquely in the provider, and all 23 index links resolved.
+
+Input digest after: 9051a67a62d4092c827ad743632b6f3644bf230cc7c817911b271a3d58ddf9f0

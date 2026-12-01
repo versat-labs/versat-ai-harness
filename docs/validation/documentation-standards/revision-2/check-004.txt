@@ -1,0 +1,10 @@
+CHECK-004 | Base commit 0b4e2190c8ed4076851c115e430a06bb4840411c | Candidate tree ff342cb65490e511e5d31f0fb60ff0b7928d4a1d
+Python 3.14.6
+git version 2.54.0 (Apple Git-157)
+Darwin arm64
+Input digest before: b1250f5d46be663f08de79eb43c5b1ccb6a106649c691e1eaa6d4f4d6881236f
+
+Offline publication rehearsal: Reporting owns the approved preview reporting-example-r2. Followed overview-to-feature-to-guide links in all three locales and executed the sample action, which showed 09:00. Restored reporting-example-r1 in the Portuguese help guide and rechecked the outcome and link.
+Support owns the pending support replay draft and still needs destination and audience approval. The draft was absent from the public preview. No live access control or production publishing was exercised.
+
+Input digest after: b1250f5d46be663f08de79eb43c5b1ccb6a106649c691e1eaa6d4f4d6881236f

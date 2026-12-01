@@ -54,6 +54,9 @@ jobs:
         run: python -m pip install -r requirements-validation.txt
       - name: Check coding conventions and changelog
         run: bash scripts/validate/quality.sh --root . --github-event "$GITHUB_EVENT_PATH"
+      - name: Check published translations
+        if: ${{ !cancelled() }}
+        run: bash scripts/validate/localization.sh
 
   documentation-report:
     if: github.event_name == 'pull_request'

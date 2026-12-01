@@ -1,0 +1,11 @@
+CHECK-002 | Base commit 0b4e2190c8ed4076851c115e430a06bb4840411c | Candidate tree ff342cb65490e511e5d31f0fb60ff0b7928d4a1d
+Python 3.14.6
+git version 2.54.0 (Apple Git-157)
+Darwin arm64
+Input digest before: c6aff673fb1d02032a4caca19c6bd02619c7ae91a43222ab330ffeac9cb63e12
+
+SDD walkthrough: planned the audience, goal, rationale and existing guide, then updated the same guide with the fixture behavior.
+Observed command output: Export queued. Next run: 09:00. The same output substantiated both the CLI and guide result. Missing restricted fixture credentials yielded an unverified UI check. For the internal queue refactor with unchanged user, API and operations behavior, no guide or separate documentation task applied.
+The README link resolved before and after moving the fixture dossier.
+
+Input digest after: c6aff673fb1d02032a4caca19c6bd02619c7ae91a43222ab330ffeac9cb63e12
