@@ -37,3 +37,4 @@ Do not silently rewrite an accepted decision. Create a new ADR, reference the pr
 - [ADR-0020 — Retire universal branch administration from the public GitHub baseline](0020-retire-universal-branch-administration.md)
 - [ADR-0021 — Distribute the root package to Claude through a second exact-ref catalog](0021-claude-plugin-adapter.md) (accepted; implementation pending)
 - [ADR-0022 — Check translation coverage at the product boundary](0022-translation-coverage.md)
+- [ADR-0023 — Define consumer documentation paths and report mechanical PR checks](0023-consumer-documentation-and-pr-reporting.md)

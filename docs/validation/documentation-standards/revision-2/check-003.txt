@@ -1,0 +1,10 @@
+CHECK-003 | Base commit 0b4e2190c8ed4076851c115e430a06bb4840411c | Candidate tree ff342cb65490e511e5d31f0fb60ff0b7928d4a1d
+Python 3.14.6
+git version 2.54.0 (Apple Git-157)
+Darwin arm64
+Input digest before: caddc3a7cfc6e5b4249f0c55b939dd5ef45b043ffe9799d94c50d9291171d5e0
+
+Verified navigation among all three guides, both guide destinations from each localized quickstart, and the labeled English technical references and reporting anchor.
+Reviewed all five steps and both examples across EN/PT/ES: equivalent content ownership, approved revision and reader access, schedule action and next-run observation, restoration to the previous approved revision, and pending restricted access.
+
+Input digest after: caddc3a7cfc6e5b4249f0c55b939dd5ef45b043ffe9799d94c50d9291171d5e0
