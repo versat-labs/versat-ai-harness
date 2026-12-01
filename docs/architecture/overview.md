@@ -1,5 +1,9 @@
 # Architecture overview
 
+## Translation coverage
+
+The [Language Standard](../../standards/core/language.md) assigns languages by audience. Under [ADR-0022](../decisions/0022-translation-coverage.md), the project validation entry point selects published documentation and UI catalogs. The provider checks Markdown families and raw flat JSON messages under `validators/localization/`. Frameworks with other message grammars supply equivalent native tests. The Harness reuses one publication scope in local validation and its push/PR workflow. Projects adopt the [optional integration](../../project-templates/artifacts/validation/README.md#translation-checks) at an exact provider revision. Reviewers assess translation meaning and text introduced outside the localization mechanism.
+
 ## Purpose
 
 Versat AI Harness is the governance runtime that connects agents, Enterprise Standards, Versat SDD, local projects and GitHub. The repository root is both the product's source of truth and the portable installable Plugin boundary.

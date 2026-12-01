@@ -39,6 +39,9 @@ while [[ "$#" -gt 0 ]]; do
 done
 
 if [[ "${VERSAT_STRUCTURAL_ONLY:-}" != "1" ]]; then
+  if ! bash "${repo_root}/scripts/validate/localization.sh"; then
+    failures=$((failures + 1))
+  fi
   if [[ -z "$quality_base" ]]; then
     echo "FAIL quality comparison needs --quality-base (for example, origin/main)." >&2
     failures=$((failures + 1))
@@ -85,6 +88,8 @@ skill_names=(
   "project-audit"
   "architecture-review"
   "project-maintenance"
+  "sifen-electronic-documentation"
+  "github-issue-creation"
 )
 
 for skill_name in "${skill_names[@]}"; do
@@ -105,6 +110,9 @@ if command -v "${validation_python}" >/dev/null 2>&1; then
     failures=$((failures + 1))
   fi
   if "${validation_python}" -c 'import yaml, jsonschema' >/dev/null 2>&1; then
+    if ! PYTHONDONTWRITEBYTECODE=1 "${validation_python}" "${repo_root}/validators/security/validate.py" --check-policy; then
+      failures=$((failures + 1))
+    fi
     if ! PYTHONDONTWRITEBYTECODE=1 "${validation_python}" "${repo_root}/validators/sdd/validate.py" --root "${repo_root}" "${sdd_args[@]}"; then
       failures=$((failures + 1))
     fi
@@ -112,6 +120,12 @@ if command -v "${validation_python}" >/dev/null 2>&1; then
       failures=$((failures + 1))
     fi
     if ! PYTHONDONTWRITEBYTECODE=1 "${validation_python}" -m unittest discover -s "${repo_root}/tests/execution" -p 'test_*.py'; then
+      failures=$((failures + 1))
+    fi
+    if ! PYTHONDONTWRITEBYTECODE=1 "${validation_python}" -m unittest discover -s "${repo_root}/tests/skills" -p 'test_sifen_documentation.py'; then
+      failures=$((failures + 1))
+    fi
+    if ! PYTHONDONTWRITEBYTECODE=1 "${validation_python}" -m unittest discover -s "${repo_root}/tests/skills" -p 'test_github_issue_creation.py'; then
       failures=$((failures + 1))
     fi
   else

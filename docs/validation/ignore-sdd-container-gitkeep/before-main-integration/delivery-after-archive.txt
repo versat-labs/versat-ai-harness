@@ -1,0 +1,3 @@
+SDD validation: pass
+Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment.
+ignore-sdd-container-gitkeep: {"assessed":9,"local_scenarios":8,"open_findings":0,"regression_obligations":1,"requirements":{"REQ-001":"pass","REQ-002":"pass"},"results":2,"stale_results":0}

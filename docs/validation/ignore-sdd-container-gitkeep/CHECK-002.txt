@@ -1,0 +1,62 @@
+{"check": "CHECK-002", "command": ["./scripts/validate/run.sh", "--quality-base", "c17ae389cb87324af0d8033bd3ac2e3d21376c4c"], "started": "2026-11-30T18:16:41.423458+00:00", "input_digest_before": "2b3e5a4292a2b8bb22ad38bf955002bd73c63efb984d24450204caa679274616", "environment": "Python 3.11.4, macOS-26.5.2-arm64-arm-64bit; git version 2.50.1 (Apple Git-155); PyYAML==6.0.2, jsonschema==4.23.0, ruff==0.14.14"}
+Quality comparison base: c17ae389cb87324af0d8033bd3ac2e3d21376c4c
+Changelog: required by 36 path(s), including '.agents/plugins/marketplace.json'.
+Changelog: found a new Unreleased entry.
+Ruff: checking 10 changed Python source file(s).
+All checks passed!
+10 files already formatted
+Portable Plugin package validation passed.
+{"schema_version": 1, "repository": "", "mode": "policy", "applicability": "unknown", "result": "pass", "public_ready": false, "policy": {"id": "versat-public-github", "version": "2.0.0", "path": "core/public-repository-security.yaml", "digest": "babd93d88981ea3b92fb88f53575e46038f4871cd9a874620fc506e6835affc6"}, "provider": {"version": "0.5.0", "commit": "a8816610c10200447e2f02a57063e7d83dcaabd9", "dirty": true, "mode": "source"}, "controls": [], "evidence": {}}
+SDD validation: pass
+Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment.
+ignore-sdd-container-gitkeep: {"assessed":0,"local_scenarios":8,"open_findings":0,"regression_obligations":1,"requirements":{"REQ-001":"unverified","REQ-002":"unverified"},"results":0,"stale_results":0}
+add-sifen-skill: {"assessed":11,"local_scenarios":10,"open_findings":0,"regression_obligations":1,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass"},"results":4,"stale_results":0}
+automated-test-execution: {"assessed":50,"local_scenarios":27,"open_findings":0,"regression_obligations":23,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass"},"results":8,"stale_results":0}
+claude-marketplace-release: {"assessed":28,"local_scenarios":21,"open_findings":0,"regression_obligations":7,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":7,"stale_results":0}
+coding-standards: {"assessed":20,"local_scenarios":13,"open_findings":0,"regression_obligations":7,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass"},"results":5,"stale_results":0}
+contribution-security-guidance: {"assessed":35,"local_scenarios":21,"open_findings":0,"regression_obligations":14,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":6,"stale_results":0}
+default-codeowner-elviszoz: {"assessed":9,"local_scenarios":7,"open_findings":0,"regression_obligations":2,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass"},"results":2,"stale_results":0}
+english-issue-definitions: {"assessed":9,"local_scenarios":7,"open_findings":0,"regression_obligations":2,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass"},"results":2,"stale_results":0}
+harness-marketplace-transition: {"assessed":28,"local_scenarios":20,"open_findings":0,"regression_obligations":8,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":6,"stale_results":0}
+harness-publication-blockers: {"assessed":71,"local_scenarios":31,"open_findings":0,"regression_obligations":40,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass","REQ-009":"pass","REQ-010":"pass"},"results":10,"stale_results":0}
+harness-publication-readiness: {"assessed":110,"local_scenarios":38,"open_findings":0,"regression_obligations":72,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass","REQ-009":"pass","REQ-010":"pass","REQ-011":"pass","REQ-012":"pass"},"results":10,"stale_results":0}
+harness-user-documentation: {"assessed":46,"local_scenarios":27,"open_findings":0,"regression_obligations":19,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass"},"results":5,"stale_results":0}
+issue-creation-skill: {"assessed":28,"local_scenarios":23,"open_findings":0,"regression_obligations":5,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass"},"results":5,"stale_results":0}
+portfolio-licensing-policy: {"assessed":24,"local_scenarios":18,"open_findings":0,"regression_obligations":6,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":6,"stale_results":0}
+public-repository-security: {"assessed":38,"local_scenarios":31,"open_findings":0,"regression_obligations":7,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass","REQ-009":"pass","REQ-010":"pass","REQ-011":"pass","REQ-012":"pass","REQ-013":"pass"},"results":7,"stale_results":0}
+retire-branch-administration-ruleset: {"assessed":9,"local_scenarios":6,"open_findings":0,"regression_obligations":3,"requirements":{"REQ-001":"pass","REQ-002":"pass"},"results":2,"stale_results":0}
+WARNING LEGACY_EXEMPT: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/agent-project-layout: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/agent-project-layout: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/align-language-standard: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/align-language-standard: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/bootstrap-product-context: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/bootstrap-product-context: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/consolidate-sdd-workflow: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/consolidate-sdd-workflow: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING V2_COMPATIBILITY: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/quickstart-scenario-coverage: Reviewed v2 contract only; v3 acceptance/regression assurance not verified
+WARNING LEGACY_EXEMPT: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/root-plugin-package: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/root-plugin-package: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING V2_COMPATIBILITY: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/sdd-acceptance-regression: Reviewed v2 contract only; v3 acceptance/regression assurance not verified
+WARNING LEGACY_EXEMPT: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/shortcut-git-convention: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: /Users/elviszoz/.codex/worktrees/8f10/versat-ai-harness/specs/archive/shortcut-git-convention: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+............................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 220 tests in 36.151s
+
+OK
+................................................
+----------------------------------------------------------------------
+Ran 48 tests in 19.487s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 1.751s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.278s
+
+OK
+Versat AI Harness package, SDD contract and validator tests passed.

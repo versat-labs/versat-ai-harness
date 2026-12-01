@@ -1,0 +1,6 @@
+id: translations
+kind: check
+argv: [bash, scripts/validate/translations.sh, '{python}', '{harness_root}']
+cwd: .
+timeout_seconds: 30
+result: exit-code
