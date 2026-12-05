@@ -53,16 +53,16 @@ validation:
     input_digest_after: 4e5a63dd557a79981638e77084ef2bae2a5771deec4c795d99450b1d099860ae
     context: &id001
       execution: local
-      environment: macOS 26.5.2, Python 3.11.4, Git 2.50.1 and the validation virtual
-        environment
+      environment: Clean local clone on macOS 26.5.2, Python 3.11.4 and Git 2.50.1
+        with copied validation environment
       observed: true
   - check: CHECK-002
     result: pass
-    evidence: docs/validation/ignore-python-generated-files/CHECK-002-r2.txt
-    revision: Working tree based on c507b0d8d51b23e97e3c1e115c23ebbbec6daaf6 with
-      approved SDD R2 artifacts
-    input_digest_before: 99ebf7c050d2d38e8d1d0cc9713f4aab04a11e67be4a7bdd145d09816ec37424
-    input_digest_after: 99ebf7c050d2d38e8d1d0cc9713f4aab04a11e67be4a7bdd145d09816ec37424
+    evidence: docs/validation/ignore-python-generated-files/CHECK-002-r2-clean.txt
+    revision: Clean local clone of commit 35e0fe736cf6b6f5eb99e5f77dfe159d3f7af9fa
+      with the current dossier active for validation; generated local files excluded
+    input_digest_before: 52e94e05d473550fb375026c4933c9ee40788218a48a4ae73757118179a7a055
+    input_digest_after: 52e94e05d473550fb375026c4933c9ee40788218a48a4ae73757118179a7a055
     context: *id001
   assessments:
   - obligation:
@@ -119,7 +119,7 @@ validation:
     result: pass
     checks:
     - CHECK-002
-    evidence: docs/validation/ignore-python-generated-files/CHECK-002-r2.txt
+    evidence: docs/validation/ignore-python-generated-files/CHECK-002-r2-clean.txt
     explanation: The complete maintained suite exited successfully; its four test
       groups ran 231, 50, 15 and 13 tests.
   - obligation:
@@ -159,7 +159,7 @@ CHECK-001 and CHECK-002 were executed after R1 approval, with passing output ret
 
 ## Validation evidence
 
-CHECK-001 and CHECK-002 passed on the approved R2 plan; matching before/after input digests and scenario assessments are recorded above. The full suite ran 231, 50, 15 and 13 tests. Remote CI and PR review are separate checkpoints.
+CHECK-001 and CHECK-002 passed on the approved R2 plan; matching before/after input digests and scenario assessments are recorded above. The full suite ran 231, 50, 15 and 13 tests. The first R2 full-suite snapshot included local ignored files and failed CI freshness. CHECK-002 was rerun in a clean clone with matching pre/post input digests; the original R2 output is retained. Remote CI and PR review are separate checkpoints.
 
 ## Delivery
 
