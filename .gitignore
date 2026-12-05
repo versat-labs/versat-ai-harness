@@ -4,6 +4,8 @@
 !.env.example
 .idea/
 .vscode/
+.venv/
+__pycache__/
 *.log
 coverage/
 dist/
