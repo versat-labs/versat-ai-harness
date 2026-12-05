@@ -1,0 +1,12 @@
+CHECK-001 R2: Git ignore behavior and documentation review
+.venv/pyvenv.cfg: exit 0, expected 0; .gitignore:7:.venv/	.venv/pyvenv.cfg
+validators/sdd/__pycache__/example.pyc: exit 0, expected 0; .gitignore:8:__pycache__/	validators/sdd/__pycache__/example.pyc
+.env: exit 0, expected 0; .gitignore:2:.env	.env
+.DS_Store: exit 0, expected 0; .gitignore:1:.DS_Store	.DS_Store
+example.log: exit 0, expected 0; .gitignore:9:*.log	example.log
+ordinary-file.txt: exit 1, expected 1;
+.env.example: exit 1, expected 1;
+Baseline lines retained in order: True; added lines: ['.venv/', '__pycache__/']
+README local venv setup present: True
+Unreleased describes ignore change: True
+Result: PASS

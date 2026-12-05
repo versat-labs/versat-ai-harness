@@ -17,6 +17,7 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ### Fixed
 
+- Ignore local Python virtual environments and bytecode caches in the repository.
 - Ignore container `.gitkeep` files when selecting affected SDD dossiers from a Git baseline, preventing spurious missing-archive failures while retaining nested dossier changes.
 
 ## [0.5.0] - 2026-11-28
