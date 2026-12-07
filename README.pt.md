@@ -24,9 +24,9 @@ Para quem desenvolve, revisa e mantém projetos, incluindo contribuidores extern
 
 - [Transição do marketplace: identidades nova e legada](docs/user-docs/guides/marketplace-transition.pt.md)
 
-## Repositório público; 0.5.0 em preparação
+## Repositório público
 
-O repositório está público e a licença Apache-2.0 e os avisos revisados estão integrados na main. A versão 0.4.0 foi lançada em 2026-11-24. A versão 0.5.0 adiciona suporte ao Claude; sua tag v0.5.0 é criada no commit de merge após a revisão. As aprovações de texto e evidências históricas mantêm seu escopo original.
+O Harness é distribuído sob a licença Apache-2.0. A versão 0.6.0 inclui validação local antes de abrir PRs em projetos privados, relatórios de documentação em PRs e verificações de tradução para conteúdo publicado.
 
 A proteção da main e o teste interno de controles de PR foram verificados. Private Vulnerability Reporting está habilitado; comportamento de fork/CI externo, recebimento/confidencialidade de relatos e instalação/atualização/recuperação nativa do Plugin permanecem pendentes. A pausa de escritas terminou; o trabalho normal segue por PRs protegidas.
 
@@ -36,7 +36,7 @@ A proteção da main e o teste interno de controles de PR foram verificados. Pri
 
 ## Estado atual e adoção
 
-VERSION e os três manifests declaram 0.5.0. O catálogo do Codex (`.agents/plugins/marketplace.json`) e o catálogo do Claude (`.claude-plugin/marketplace.json`) selecionam v0.5.0, disponível somente depois que essa tag exata for criada; a referência lançada mais recente é v0.4.0. Publicar uma release não altera pins de consumidores.
+Os catálogos do Codex e do Claude selecionam `v0.6.0`. Consulte as tags publicadas e as notas de versão em [GitHub Releases](https://github.com/versat-labs/versat-ai-harness/releases). Cada projeto consumidor adota explicitamente a versão escolhida.
 
 Instale no Claude Code:
 
