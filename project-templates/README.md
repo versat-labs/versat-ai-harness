@@ -63,3 +63,5 @@ The Harness package keeps root `skills/` and `agents/`, and its SDD lifecycle pr
 ## Optional project validation
 
 After composing base and the selected profile, adopt [validation assets](artifacts/validation/README.md) only for a usable project execution integration. Follow [project validation](../docs/guides/project-validation.md) to select an exact provider, resolve identity/Standards, preserve custom commands, configure complete required suites and execute them. Include hidden files; a copied CI placeholder or empty tests directory is not readiness. Bootstrap reports these gaps. Maintenance reviews destination conflicts and keeps the prior wrapper/configuration/CI/lockfile together for rollback. Neither flow silently selects a newer Harness release.
+
+Use the [visibility-specific composition procedure](artifacts/validation/README.md#compose-by-visibility) for the shared Python assets and the public workflow overlay.

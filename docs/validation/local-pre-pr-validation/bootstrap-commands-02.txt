@@ -1,0 +1,81 @@
++ export PYTHON=<prepared-python>
++ PYTHON=<prepared-python>
++ export VERSAT_HARNESS_ROOT=<fixture>/candidate-provider
++ VERSAT_HARNESS_ROOT=<fixture>/candidate-provider
++ export PYTHONDONTWRITEBYTECODE=1
++ PYTHONDONTWRITEBYTECODE=1
++ git add .
++ git -c commit.gpgsign=false commit -m 'Prepare private synthetic expense-check rehearsal'
+[main 76fa0a7] Prepare private synthetic expense-check rehearsal
+ 20 files changed, 417 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 .versat/project.yaml
+ create mode 100644 .versat/standards.lock
+ create mode 100644 .versat/validation.yaml
+ create mode 100644 AGENTS.md
+ create mode 100644 CHANGELOG.md
+ create mode 100644 CLAUDE.md
+ create mode 100644 README.md
+ create mode 100644 docs/architecture/overview.md
+ create mode 100644 docs/user-docs/quickstart.es.md
+ create mode 100644 docs/user-docs/quickstart.md
+ create mode 100644 docs/user-docs/quickstart.pt.md
+ create mode 100644 requirements-validation.txt
+ create mode 100644 ruff.toml
+ create mode 100644 scripts/validate/run.sh
+ create mode 100644 specs/changes/project-bootstrap/proposal.md
+ create mode 100644 specs/changes/project-bootstrap/requirements.md
+ create mode 100644 specs/product/overview.md
+ create mode 100644 src/expense_check.py
+ create mode 100644 tests/test_expense_check.py
++ git rev-parse HEAD
+76fa0a7d7bb9ae42596e0d85696d6c99cea60f6b
++ git status --porcelain
++ git remote -v
++ git check-ignore .versat/validation-runs/probe.json
+.versat/validation-runs/probe.json
++ <prepared-python> <fixture>/candidate-provider/scripts/testing/provider.py --root .
+{"result": "pass", "version": "0.5.0", "commit": "691a94e40fac3e71029a66d724c11eb509b83957", "standards": ["core/agent-artifacts.md", "core/coding.md", "core/contribution.md", "core/documentation.md", "core/git.md", "core/language.md", "core/licensing-publication.md", "core/observability.md", "core/public-repository-security.yaml", "core/security.md", "core/testing.md", "domains/finance.md", "profiles/software.md", "technologies/python.md"]}
++ <prepared-python> <fixture>/candidate-provider/scripts/testing/run.py inspect --root .
+{"result": "pass", "required_suites": ["unit"], "executed": false}
++ <prepared-python> <fixture>/candidate-provider/validators/project/instructions.py --root .
+Claude instruction entry point: compliant or not applicable.
++ <prepared-python> <fixture>/candidate-provider/validators/sdd/validate.py --root . --change project-bootstrap --phase planning --json
+{
+  "status": "pass",
+  "phase": "planning",
+  "checked": [
+    "project-bootstrap"
+  ],
+  "findings": [],
+  "warnings": [],
+  "metrics": {
+    "project-bootstrap": {
+      "local_scenarios": 5,
+      "regression_obligations": 0
+    }
+  },
+  "live_archives": [],
+  "archive_required": [],
+  "scope": "Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment."
+}
++ python3 src/expense_check.py 1250 500 750
+1250
++ echo 'First-use exit 0'
+First-use exit 0
++ bash scripts/validate/run.sh --quality-base 'HEAD^'
+{"result": "pass", "version": "0.5.0", "commit": "691a94e40fac3e71029a66d724c11eb509b83957", "standards": ["core/agent-artifacts.md", "core/coding.md", "core/contribution.md", "core/documentation.md", "core/git.md", "core/language.md", "core/licensing-publication.md", "core/observability.md", "core/public-repository-security.yaml", "core/security.md", "core/testing.md", "domains/finance.md", "profiles/software.md", "technologies/python.md"]}
+Quality comparison base: 34e240c0e92e17abb300cd75f15378ea4433c684
+Changelog: required by 16 path(s), including '.gitignore'.
+Changelog: found a new Unreleased entry.
+Ruff: checking 2 changed Python source file(s).
+All checks passed!
+2 files already formatted
+{"result": "pass", "scope": "full", "report": "<fixture>/bootstrap/.versat/validation-runs/14b74bd5c8e540cebb7786b9dd4c43de/result.json"}
++ echo 'Consumer wrapper exit 0'
+Consumer wrapper exit 0
++ bash scripts/validate/run.sh --pre-pr --target origin/main --change project-bootstrap
+Local validation unavailable: Git remote failed; check repository history and refs
++ echo 'Pre-PR wrapper exit 2'
+Pre-PR wrapper exit 2
++ git status --porcelain

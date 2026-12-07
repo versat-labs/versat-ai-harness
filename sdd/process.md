@@ -99,3 +99,7 @@ Planning or incomplete implementation reviews stay in a draft PR and may retain 
 The existing required-check/platform controls must require the validation job before merge. Local preflight supplies the pre-publication check; CI can reject an already-created noncompliant PR but cannot prevent every client from creating one. Neither check grants remote publication authority. A draft flag alone is not permission to submit completed work without preparing it.
 
 Already merged legacy dossiers may be relocated administratively to archive storage through the explicit historical archive record in that contract. Preserve their contents and record observed merge evidence in a maintenance PR. This historical relocation does not prepare a new delivery or certify v2 readiness; the current lifecycle and gates still apply to ongoing work.
+
+## Private consumer delivery
+
+For private projects adopting the visibility policy, the [local pre-PR procedure](../docs/guides/project-validation.md#private-pre-pr-validation) supplies the final automated project results. Apply it in place of the hosted project job described above. Bind the reviewed archive to the current head and target tip. Preserve independent service and human evidence. A previous CI-bound plan follows the existing revision gates before local results can satisfy it.

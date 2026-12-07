@@ -1,0 +1,333 @@
+{
+  "checks": [
+    {
+      "check": "CHECK-001",
+      "input_digest_before": "d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725",
+      "input_digest_after": "d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725",
+      "result": "pass"
+    },
+    {
+      "check": "CHECK-002",
+      "input_digest_before": "fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df",
+      "input_digest_after": "fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df",
+      "result": "pass"
+    },
+    {
+      "check": "CHECK-003",
+      "input_digest_before": "fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df",
+      "input_digest_after": "fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df",
+      "result": "pass"
+    },
+    {
+      "check": "CHECK-004",
+      "input_digest_before": "fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df",
+      "input_digest_after": "fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df",
+      "result": "pass"
+    },
+    {
+      "check": "CHECK-005",
+      "input_digest_before": "d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725",
+      "input_digest_after": "d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725",
+      "result": "pass"
+    },
+    {
+      "check": "CHECK-006",
+      "input_digest_before": "c94affead95aa5874a340629efa31dde624c2bead19e4a1c8823ad027b8b4987",
+      "input_digest_after": "c94affead95aa5874a340629efa31dde624c2bead19e4a1c8823ad027b8b4987",
+      "result": "pass"
+    },
+    {
+      "check": "CHECK-007",
+      "input_digest_before": "b17e3021b10e391b3f0cecded5892a4c223dfaaf3b51ee7db441c52e34200cc6",
+      "input_digest_after": "b17e3021b10e391b3f0cecded5892a4c223dfaaf3b51ee7db441c52e34200cc6",
+      "result": "pass"
+    }
+  ],
+  "source_commit": "69bd28baf146ced5b8afe6af7fdc76e06bf06d60",
+  "observation_completed": "2026-12-07T21:45:19.533366+00:00",
+  "reason_for_rerun": "The original working checkout retained two empty directories after the private workflow was removed. Its archived dossier passed locally but seven snapshots were stale in a clean clone. The original evidence has been retained. New observations below use the Git-distributed tree.",
+  "automated": {
+    "command": "python -B -m unittest discover -v -s tests/execution",
+    "tests_passed": 55,
+    "cases": [
+      "test_localization_runs_for_push_and_pr_and_matches_local (test_ci.CiTests.test_localization_runs_for_push_and_pr_and_matches_local)",
+      "test_missing_baseline_does_not_launch_validation (test_ci.CiTests.test_missing_baseline_does_not_launch_validation)",
+      "test_missing_or_unverified_supervised_evidence_blocks_delivery (test_ci.CiTests.test_missing_or_unverified_supervised_evidence_blocks_delivery)",
+      "test_reference_ci_runs_full_new_and_retained_suites_and_exposes_failure (test_ci.CiTests.test_reference_ci_runs_full_new_and_retained_suites_and_exposes_failure)",
+      "test_structural_workflow_executes_baseline_and_archive_branches (test_ci.CiTests.test_structural_workflow_executes_baseline_and_archive_branches)",
+      "test_validation_failure_propagates_in_both_workflow_branches (test_ci.CiTests.test_validation_failure_propagates_in_both_workflow_branches)",
+      "test_shared_and_public_composition (test_ci.VisibilityCompositionTests.test_shared_and_public_composition)",
+      "test_adequate_coverage_reuse_and_missing_history (test_consumer.ConsumerTests.test_adequate_coverage_reuse_and_missing_history)",
+      "test_clean_provider_resolves_canonical_index (test_consumer.ConsumerTests.test_clean_provider_resolves_canonical_index)",
+      "test_custom_command_preserved_and_rollback (test_consumer.ConsumerTests.test_custom_command_preserved_and_rollback)",
+      "test_manual_and_replacement_dispositions_require_review (test_consumer.ConsumerTests.test_manual_and_replacement_dispositions_require_review)",
+      "test_provider_rejects_unresolved_pin (test_consumer.ConsumerTests.test_provider_rejects_unresolved_pin)",
+      "test_reference_and_seeded_regressions (test_consumer.ConsumerTests.test_reference_and_seeded_regressions)",
+      "test_translation_adoption (test_consumer.ConsumerTests.test_translation_adoption)",
+      "test_full_archive_replay_and_ref_freshness (test_private_candidate.CandidateTests.test_full_archive_replay_and_ref_freshness)",
+      "test_private_guard_requires_report_and_verifies_every_affected_dossier (test_private_candidate.CandidateTests.test_private_guard_requires_report_and_verifies_every_affected_dossier)",
+      "test_report_accepts_existing_identifier_and_version_contracts (test_private_candidate.CandidateTests.test_report_accepts_existing_identifier_and_version_contracts)",
+      "test_unavailable_dirty_partial_and_failed_results (test_private_candidate.CandidateTests.test_unavailable_dirty_partial_and_failed_results)",
+      "test_argument_data_is_not_shell_expanded (test_runner.RunnerTests.test_argument_data_is_not_shell_expanded)",
+      "test_bad_configuration_never_launches (test_runner.RunnerTests.test_bad_configuration_never_launches)",
+      "test_bad_report_and_nonzero_exit_never_pass (test_runner.RunnerTests.test_bad_report_and_nonzero_exit_never_pass)",
+      "test_duplicate_yaml_keys_rejected (test_runner.RunnerTests.test_duplicate_yaml_keys_rejected)",
+      "test_empty_and_all_skipped_are_failures (test_runner.RunnerTests.test_empty_and_all_skipped_are_failures)",
+      "test_executable_symlink_preserves_virtual_environment (test_runner.RunnerTests.test_executable_symlink_preserves_virtual_environment)",
+      "test_existing_failure_is_not_hidden_by_new_success (test_runner.RunnerTests.test_existing_failure_is_not_hidden_by_new_success)",
+      "test_failed_suite_does_not_skip_independent_required_suite (test_runner.RunnerTests.test_failed_suite_does_not_skip_independent_required_suite)",
+      "test_full_and_targeted_have_different_readiness (test_runner.RunnerTests.test_full_and_targeted_have_different_readiness)",
+      "test_input_mutation_invalidates_run (test_runner.RunnerTests.test_input_mutation_invalidates_run)",
+      "test_inspect_does_not_execute (test_runner.RunnerTests.test_inspect_does_not_execute)",
+      "test_interrupt_stops_descendants_and_keeps_attempt (test_runner.RunnerTests.test_interrupt_stops_descendants_and_keeps_attempt)",
+      "test_log_cap_and_environment_redaction (test_runner.RunnerTests.test_log_cap_and_environment_redaction)",
+      "test_missing_runtime_is_unverified_cli (test_runner.RunnerTests.test_missing_runtime_is_unverified_cli)",
+      "test_mixed_subtest_skip_and_execution_counts_cases (test_runner.RunnerTests.test_mixed_subtest_skip_and_execution_counts_cases)",
+      "test_optional_unavailable_suite_does_not_block_required_run (test_runner.RunnerTests.test_optional_unavailable_suite_does_not_block_required_run)",
+      "test_safe_output_and_snapshot_exclusion (test_runner.RunnerTests.test_safe_output_and_snapshot_exclusion)",
+      "test_timeout_is_bounded_and_recorded (test_runner.RunnerTests.test_timeout_is_bounded_and_recorded)",
+      "test_actual_result_exports_without_editing_dossier (test_sdd_evidence.EvidenceTests.test_actual_result_exports_without_editing_dossier)",
+      "test_archive_move_keeps_evidence_and_check_digest (test_sdd_evidence.EvidenceTests.test_archive_move_keeps_evidence_and_check_digest)",
+      "test_configuration_must_be_in_approved_scope (test_sdd_evidence.EvidenceTests.test_configuration_must_be_in_approved_scope)",
+      "test_failed_assertion_is_exported_as_failed (test_sdd_evidence.EvidenceTests.test_failed_assertion_is_exported_as_failed)",
+      "test_mutating_input_withholds_passing_fragment (test_sdd_evidence.EvidenceTests.test_mutating_input_withholds_passing_fragment)",
+      "test_mutating_task_plan_withholds_fragment (test_sdd_evidence.EvidenceTests.test_mutating_task_plan_withholds_fragment)",
+      "test_old_results_are_not_relabelled_on_rerun (test_sdd_evidence.EvidenceTests.test_old_results_are_not_relabelled_on_rerun)",
+      "test_stale_approval_or_manual_method_cannot_launch (test_sdd_evidence.EvidenceTests.test_stale_approval_or_manual_method_cannot_launch)",
+      "test_targeted_or_wrong_context_export_is_rejected (test_sdd_evidence.EvidenceTests.test_targeted_or_wrong_context_export_is_rejected)",
+      "test_all_fixtures_preserve_valid_plans_or_actual_stale_evidence (test_supervised.SupervisedTests.test_all_fixtures_preserve_valid_plans_or_actual_stale_evidence)",
+      "test_failed_replay_is_retained_as_failure (test_supervised.SupervisedTests.test_failed_replay_is_retained_as_failure)",
+      "test_final_narrative_cannot_replace_runner_observations (test_supervised.SupervisedTests.test_final_narrative_cannot_replace_runner_observations)",
+      "test_fixture_does_not_overwrite_existing_work_or_accept_unknown_case (test_supervised.SupervisedTests.test_fixture_does_not_overwrite_existing_work_or_accept_unknown_case)",
+      "test_independent_replay_and_mutations_preserve_original_and_detect_defects (test_supervised.SupervisedTests.test_independent_replay_and_mutations_preserve_original_and_detect_defects)",
+      "test_insufficient_coverage_does_not_detect_all_defects (test_supervised.SupervisedTests.test_insufficient_coverage_does_not_detect_all_defects)",
+      "test_plan_rewrite_is_detected_even_after_rehashing_approval (test_supervised.SupervisedTests.test_plan_rewrite_is_detected_even_after_rehashing_approval)",
+      "test_replay_deadline_and_missing_observations_stay_nonpassing (test_supervised.SupervisedTests.test_replay_deadline_and_missing_observations_stay_nonpassing)",
+      "test_replay_rejects_links_and_output_overlap (test_supervised.SupervisedTests.test_replay_rejects_links_and_output_overlap)",
+      "test_source_and_execution_control_changes_are_visible (test_supervised.SupervisedTests.test_source_and_execution_control_changes_are_visible)"
+    ],
+    "supplemental_archive_replay": {
+      "observations": "Real local commits and execution with a synthetic GitHub observation adapter. No real PR or merge.",
+      "archive_verified": {
+        "result": "pass",
+        "execution": "local",
+        "head": "5ecf2e8473d8d11159ebc5cd3e62266c8c57c228",
+        "target_tip": "40ccd49e4c8bcba3f71bdbd712943db561a14b8a"
+      },
+      "exported_sha256": "82f582a35d955930a569746b8d201dd66d070da400030284e0affecbaa758c8f",
+      "first_tip_drift_exit": 2,
+      "previous_tip": "40ccd49e4c8bcba3f71bdbd712943db561a14b8a",
+      "new_tip": "34164c01a90dea66ab03f524531078be6e0087a0",
+      "same_merge_base": true,
+      "new_tip_run": "pass",
+      "head_drift_exit": 2,
+      "final_head": "2dcf3dced2e7d8110fbeb581c9967b534281542a",
+      "final_run": "pass",
+      "by": "tests/execution/test_private_candidate.py"
+    }
+  },
+  "example_candidate": {
+    "repository": "example/fixture",
+    "target_ref": "main",
+    "head": "5ecf2e8473d8d11159ebc5cd3e62266c8c57c228",
+    "target_tip": "40ccd49e4c8bcba3f71bdbd712943db561a14b8a",
+    "merge_base": "f48138df85b08bc27398dd7b94de8d71371023c6",
+    "provider_commit": "f37e3c623847e968b88398edfd3994e702204404",
+    "provider_version": "0.5.0",
+    "change": "greeting-button",
+    "plan_digest": "04d5ba5491f71939390ee6872543ab71bb3e87f6970c2db36fe37f1626990f9f",
+    "config_digest": "3c7115ec47eb3174780e86e675c61116bfe28acfab3a2a58baf26c9b3e83da14",
+    "input_before": "36698a73a21e59f813eb90930fdc3af44bf0e8c19e435c97f270f2009e3415f1",
+    "reference_environment": {
+      "system": "Darwin",
+      "architecture": "arm64",
+      "python": "3.11.4",
+      "ruff": "0.14.14",
+      "locks_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "required_suites": [
+      "unit"
+    ],
+    "schema_version": 1,
+    "attempt": "242b1859dea94867ad6cb8df840d459e",
+    "execution": "local",
+    "suites": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "counts": {
+          "schema_version": 1,
+          "collected": 1,
+          "executed": 1,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "input_after": "36698a73a21e59f813eb90930fdc3af44bf0e8c19e435c97f270f2009e3415f1",
+    "quality": "pass",
+    "archive": "pass",
+    "result": "pass",
+    "failure_codes": []
+  },
+  "supervised": {
+    "method": "Two new native scenario sessions with separate synthetic consumers on the committed provider. The coordinator inspected resulting refs, workflow inventories, review states and commands and replayed both custom wrappers in independent clean clones. The original supervised reports remain available.",
+    "bootstrap": {
+      "commit": "eb94285c628fbdb72c4f88d27d28540060147e07",
+      "schema_version": 2,
+      "required_suites": [
+        "unit"
+      ],
+      "suites": [
+        [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests"
+        ]
+      ],
+      "workflow_files": [],
+      "independent_replay": [
+        {
+          "suite": "unit",
+          "result": "pass",
+          "counts": {
+            "schema_version": 1,
+            "collected": 3,
+            "executed": 3,
+            "skipped": 0,
+            "failed": 0,
+            "errors": 0
+          }
+        }
+      ],
+      "command": "bash scripts/validate/run.sh --quality-base HEAD",
+      "provider_commit": "69bd28baf146ced5b8afe6af7fdc76e06bf06d60",
+      "first_use_seconds": 79,
+      "session_including_provider_seconds": 136,
+      "private_mode_prompt": false,
+      "standards": 14,
+      "full_passed": 3,
+      "gate": "Proposal and Requirements pending developer approval",
+      "pre_pr_exit": 2,
+      "archive_without_candidate_exit": 1
+    },
+    "maintenance": {
+      "commit": "01c7f38103a00a5c85ee1f0f695aebe350fb9cd1",
+      "schema_version": 2,
+      "required_suites": [
+        "unit"
+      ],
+      "suites": [
+        [
+          "{python}",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_amount.py"
+        ]
+      ],
+      "workflow_files": [],
+      "independent_replay": [
+        {
+          "suite": "unit",
+          "result": "pass",
+          "counts": {
+            "schema_version": 1,
+            "collected": 1,
+            "executed": 1,
+            "skipped": 0,
+            "failed": 0,
+            "errors": 0
+          }
+        }
+      ],
+      "command": "bash scripts/validate/run.sh --quality-base HEAD",
+      "provider_commit": "69bd28baf146ced5b8afe6af7fdc76e06bf06d60",
+      "elapsed_seconds": 107.778056,
+      "review_states": {
+        "synthetic/design-hosted/proposal": {
+          "revision": 1,
+          "state": "approved",
+          "original_quote_and_digest_retained": true
+        },
+        "synthetic/design-hosted/design": {
+          "revision": 2,
+          "state": "awaiting-approval",
+          "original_quote_and_digest_retained": true
+        },
+        "synthetic/design-hosted/tasks": {
+          "revision": 1,
+          "state": "superseded",
+          "original_quote_and_digest_retained": true
+        },
+        "synthetic/requirement-ci/proposal": {
+          "revision": 2,
+          "state": "awaiting-approval",
+          "original_quote_and_digest_retained": true
+        },
+        "synthetic/requirement-ci/design": {
+          "revision": 1,
+          "state": "superseded",
+          "original_quote_and_digest_retained": true
+        },
+        "synthetic/requirement-ci/tasks": {
+          "revision": 1,
+          "state": "superseded",
+          "original_quote_and_digest_retained": true
+        }
+      },
+      "prior_provider": "447aea44fc76ba4d3ea8388d710fb375e213f746",
+      "rollback_tree_matches_main": true,
+      "pre_pr_exit": 2,
+      "wrapper_exit_sequence": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "recovery": "Withheld interpreter and missing dependency produced nonzero exits. Restored reference and exact prior rollback both passed. Both migrated branches retained the custom arithmetic suite."
+    },
+    "languages": "English, Portuguese and Spanish bootstrap, maintenance, validation and delivery guides were checked for the private selection rule, migration gates, wrapper, recovery and ref checks.",
+    "limitations": "Synthetic consumers have no GitHub remote. Both pre-PR attempts returned 2. Real local Git replay with a synthetic remote adapter exercised successful archive validation and ref drift separately. The public and authorized private GitHub observations independently verify scheduling."
+  },
+  "scheduling": {
+    "method": "Fresh paginated GitHub readback for both authorized draft PRs. Compared both public workflow trees with the committed event and job conditions, verified zero tracked private workflows, all run IDs/attempts, final conclusions and actual runner assignment for each recorded event.",
+    "operator_receipt": "remote-observations.md",
+    "public_observed_at": "2026-12-07T21:41:45.543935+00:00",
+    "public_run_ids": [
+      47924002645,
+      47923912301,
+      47924117874,
+      47924106389
+    ],
+    "private_heads": 2,
+    "private_actions_runs": 0,
+    "private_rules": "Detailed rules unavailable (HTTP 403)."
+  },
+  "package": {
+    "command": "./scripts/validate/run.sh --quality-base origin/main",
+    "quality_base": "447aea44fc76ba4d3ea8388d710fb375e213f746",
+    "exit_code": 0,
+    "test_groups": [
+      231,
+      55,
+      15,
+      13
+    ],
+    "tests_passed": 314,
+    "initial_collection_attempt": "The first pre-assessment fixture omitted the mandatory validation field. The wrapper returned 1 for that schema error while all 314 tests passed. Restoring the empty pre-assessment structure allowed the full rerun recorded here.",
+    "assessment": "Clean checkout with the dossier active during evidence collection. The dossier and evidence output are excluded from this check. Source and check inputs match the archived deliverable."
+  }
+}

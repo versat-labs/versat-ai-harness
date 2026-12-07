@@ -1,0 +1,8 @@
+Existing relative links: 17
+Documented first use: docs/user-docs/quickstart.es.md
+Documented first use: docs/user-docs/quickstart.md
+Documented first use: docs/user-docs/quickstart.pt.md
+Tracked GitHub workflow files: []
+Remotes: []
+Git status: []
+Fixture commit: 76fa0a7d7bb9ae42596e0d85696d6c99cea60f6b

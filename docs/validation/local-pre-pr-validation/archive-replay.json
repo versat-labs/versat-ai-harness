@@ -1,0 +1,19 @@
+{
+  "observations": "Real local commits and execution with a synthetic GitHub observation adapter. No real PR or merge.",
+  "archive_verified": {
+    "result": "pass",
+    "execution": "local",
+    "head": "fdef4e89559b17b3228c4b7628e6a246f84ae1e6",
+    "target_tip": "a87548bf21aae52471051aff1a04af2290d6d6dd"
+  },
+  "exported_sha256": "a9b2aeffff1a501a769aa5022c76df3c6d40d32aad5155995f94e10bdbba4533",
+  "first_tip_drift_exit": 2,
+  "previous_tip": "a87548bf21aae52471051aff1a04af2290d6d6dd",
+  "new_tip": "da2c17c1f7de30d66622fc1498360c86e322a10a",
+  "same_merge_base": true,
+  "new_tip_run": "pass",
+  "head_drift_exit": 2,
+  "final_head": "7931f95dffd5dec57bb891d7071d2ef49f85c01e",
+  "final_run": "pass",
+  "by": "tests/execution/test_private_candidate.py"
+}

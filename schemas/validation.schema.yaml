@@ -5,7 +5,10 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "required_suites": {
       "type": "array",
@@ -106,6 +109,48 @@
         "include",
         "exclude"
       ]
+    },
+    "reference_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "enum": [
+            "Darwin",
+            "Linux"
+          ]
+        },
+        "architecture": {
+          "enum": [
+            "arm64",
+            "aarch64",
+            "x86_64"
+          ]
+        },
+        "python": {
+          "type": "string",
+          "pattern": "^3\\.\\d+\\.\\d+$"
+        },
+        "ruff": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "locks": {
+          "type": "object",
+          "maxProperties": 100,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "required": [
+        "system",
+        "architecture",
+        "python",
+        "ruff",
+        "locks"
+      ]
     }
   },
   "required": [
@@ -113,5 +158,28 @@
     "required_suites",
     "suites",
     "inputs"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reference_environment"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "reference_environment"
+          ]
+        }
+      }
+    }
   ]
 }

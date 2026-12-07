@@ -26,6 +26,12 @@ Use the exact provider's [security procedure](../../guides/public-repository-sec
 
 A public-ready result requires a complete fresh live pass with `public_ready: true`. A local skeleton, policy check, saved snapshot or exit 0 alone is insufficient. Missing permissions or observations remain unverified. Audit does not authorize edits; maintenance verifies authorized remediation and never selects `latest` silently. One eligible code owner's approval satisfies the baseline even when both owners received review requests. External contributors use forks and PRs; no administrative credentials are exposed to fork CI. Release publication and adoption remain separate.
 
+## Private and public validation
+
+For a private repository already using Actions, review the exact provider pin, custom commands, optional and inherited workflows, protections and rollback together. If only the approved CI check changes, reopen Design and then Tasks. If Requirements promise CI, reopen them first. Keep previous approvals and CI records, then rerun the revised local plan.
+
+[Technical procedure](../../guides/project-validation.md#private-pre-pr-validation)
+
 ## References
 
 - [Skill (English)](../../../skills/project-maintenance/SKILL.md)

@@ -3,6 +3,10 @@ set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 : "${VERSAT_HARNESS_ROOT:?Set VERSAT_HARNESS_ROOT to the reviewed exact Harness checkout}"
 validation_python="${PYTHON:-python3}"
+if [[ "${1:-}" == "--pre-pr" ]]; then
+  shift
+  exec "$validation_python" -B "$VERSAT_HARNESS_ROOT/scripts/testing/pre_pr.py" --root "$project_root" "$@"
+fi
 "$validation_python" "$VERSAT_HARNESS_ROOT/scripts/testing/provider.py" --root "$project_root"
 
 quality_args=()

@@ -1,0 +1,18 @@
+{
+  "command": "./scripts/validate/run.sh --quality-base origin/main",
+  "exit_code": 1,
+  "test_groups": [
+    231,
+    55,
+    15,
+    13
+  ],
+  "tests_passed": 314,
+  "failed_test_groups": 0,
+  "open_finding": "FIND-001",
+  "sdd_finding_codes": [
+    "ACCEPTANCE_GAP",
+    "ACCEPTANCE_UNVERIFIED"
+  ],
+  "explanation": "Current local suites pass. Aggregate repository validation remains non-passing because the reviewed live scheduling scenarios are unverified."
+}

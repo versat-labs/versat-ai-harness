@@ -1,0 +1,26 @@
+{
+  "start": "2026-12-07T21:22:12.466263+00:00",
+  "end": "2026-12-07T21:23:52.462796+00:00",
+  "command": [
+    "./scripts/validate/run.sh",
+    "--quality-base",
+    "origin/main"
+  ],
+  "exit_code": 0,
+  "log": "package-02.txt",
+  "records": [
+    {
+      "check": "CHECK-007",
+      "result": "pass",
+      "evidence": "docs/validation/local-pre-pr-validation/package-02.json",
+      "revision": "working-tree inputs 29bc25a14a30434405d7f8cfb700d49192e67e8f9c4d95fa66c640058076d697",
+      "input_digest_before": "29bc25a14a30434405d7f8cfb700d49192e67e8f9c4d95fa66c640058076d697",
+      "input_digest_after": "29bc25a14a30434405d7f8cfb700d49192e67e8f9c4d95fa66c640058076d697",
+      "context": {
+        "execution": "local",
+        "observed": true,
+        "environment": "Darwin arm64, Python 3.11.4"
+      }
+    }
+  ]
+}

@@ -176,3 +176,7 @@ Bootstrap, audit and maintenance invoke the version-matched verifier and disting
 [ADR-0023](../decisions/0023-consumer-documentation-and-pr-reporting.md) keeps consumer layout and documentation obligations in the index-resolved Documentation Standard. Bootstrap provides its shared discovery record and adds reader material when applicable. SDD stages guide documentation planning and verify affected usage with existing evidence. New consumer ADRs can use explicit paths while historical identifier references continue to resolve.
 
 The advisory documentation validator reads two Git commits without reading working-tree document contents. The GitHub PR job publishes mechanical results in its check summary using read access. Content quality, semantic alignment and publication access remain human review items. Product teams own publication. Consumer CI adoption is optional at the exact provider commit, and the required validation jobs keep their existing responsibilities.
+
+## Private consumer project validation
+
+[ADR-0024](../decisions/0024-private-local-pre-pr-validation.md) qualifies the CI requirements above for private consumers. Visibility determines composition. The pre-PR execution adapter observes GitHub refs, verifies the provider, checks the reference environment and executes the full quality and suite path. The candidate verifier compares a bounded, sanitized report with the approved plan, committed archive and observed revisions. Raw attempts remain private. Public hosted checks and independent evidence retain their own authorities.

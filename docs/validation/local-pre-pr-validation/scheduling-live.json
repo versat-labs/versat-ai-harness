@@ -1,0 +1,99 @@
+{
+  "check": "CHECK-006",
+  "input_digest_before": "e5c42c61f28684a4c0e86e33294ea3aed9893407b8e81ca3f08f8675b311eedb",
+  "input_digest_after": "e5c42c61f28684a4c0e86e33294ea3aed9893407b8e81ca3f08f8675b311eedb",
+  "private": {
+    "heads": [
+      {
+        "commit_sha256": "35f7fa163683e1997b1bc3b665fa55e7729f5720bfa55468a497563404282bcf",
+        "tracked_workflows": 0,
+        "actions_runs": 0
+      },
+      {
+        "commit_sha256": "c953d1ba46729e81ea0228a82ceef8793d7af1f74f1d7e79526b7a51f20bd0cb",
+        "tracked_workflows": 0,
+        "actions_runs": 0
+      }
+    ],
+    "standalone_push_observed_before_pr": true,
+    "draft_pr_opened_and_updated": true,
+    "base_tip_preserved": true,
+    "external_rules": "unverified (HTTP 403)"
+  },
+  "public": {
+    "pr": "https://github.com/versat-labs/autonomous-company/pull/27",
+    "base_tip": "c1c2fb325183706c49a701d6cd5ec769bb13dd83",
+    "observed_from": "2026-12-07T21:32:01.174867+00:00",
+    "observed_until": "2026-12-07T21:34:34.353672+00:00",
+    "runs": [
+      {
+        "head": "6383718e99913d66d9fcae4dd83212ee356b9109",
+        "event": "push",
+        "attempt": 1,
+        "created": "2026-12-07T21:31:45Z",
+        "url": "https://github.com/versat-labs/autonomous-company/actions/runs/47923912301",
+        "successful_jobs": [
+          "branch-feedback"
+        ],
+        "skipped_without_runner": [
+          "project-records",
+          "validate"
+        ],
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "head": "6383718e99913d66d9fcae4dd83212ee356b9109",
+        "event": "pull_request",
+        "attempt": 1,
+        "created": "2026-12-07T21:32:13Z",
+        "url": "https://github.com/versat-labs/autonomous-company/actions/runs/47924002645",
+        "successful_jobs": [
+          "project-records",
+          "validate"
+        ],
+        "skipped_without_runner": [
+          "branch-feedback"
+        ],
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "head": "b9e739488b988bed52db50475f276d48d9755b7c",
+        "event": "push",
+        "attempt": 1,
+        "created": "2026-12-07T21:32:47Z",
+        "url": "https://github.com/versat-labs/autonomous-company/actions/runs/47924106389",
+        "successful_jobs": [
+          "branch-feedback"
+        ],
+        "skipped_without_runner": [
+          "project-records",
+          "validate"
+        ],
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      },
+      {
+        "head": "b9e739488b988bed52db50475f276d48d9755b7c",
+        "event": "pull_request",
+        "attempt": 1,
+        "created": "2026-12-07T21:32:50Z",
+        "url": "https://github.com/versat-labs/autonomous-company/actions/runs/47924117874",
+        "successful_jobs": [
+          "project-records",
+          "validate"
+        ],
+        "skipped_without_runner": [
+          "branch-feedback"
+        ],
+        "labels": [
+          "ubuntu-24.04"
+        ]
+      }
+    ]
+  }
+}

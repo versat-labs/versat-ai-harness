@@ -17,3 +17,5 @@ description: Bring an existing Versat repository forward by updating Harness art
 8. Run profile-specific validation and summarize behavior changes, including affected capability references and executor loading. Record integration checks that could not be performed instead of treating package validation as consumer readiness.
 
 Remote updates and Pull Requests require authorization. A successful migration records the exact target version and leaves no hidden local rewrite.
+
+Apply the index-resolved Testing Standard and the [visibility-specific composition procedure](../../project-templates/artifacts/validation/README.md#compose-by-visibility). Use the declared repository visibility and compare it with the actual target before reporting verified setup. Keep unknown remote facts explicit.
