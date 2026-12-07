@@ -78,50 +78,50 @@ validation:
   results:
   - check: CHECK-001
     result: pass
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
-    revision: working-tree inputs 52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb
-    input_digest_before: 52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb
-    input_digest_after: 52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
+    revision: Portable inputs at 69bd28baf146ced5b8afe6af7fdc76e06bf06d60
+    input_digest_before: d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725
+    input_digest_after: d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725
     context:
       execution: local
       observed: true
       environment: Darwin arm64, Python 3.11.4
   - check: CHECK-002
     result: pass
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
-    revision: working-tree inputs 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
-    input_digest_before: 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
-    input_digest_after: 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
+    revision: Portable inputs at 69bd28baf146ced5b8afe6af7fdc76e06bf06d60
+    input_digest_before: fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df
+    input_digest_after: fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df
     context:
       execution: local
       observed: true
       environment: Darwin arm64, Python 3.11.4
   - check: CHECK-003
     result: pass
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
-    revision: working-tree inputs 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
-    input_digest_before: 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
-    input_digest_after: 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
+    revision: Portable inputs at 69bd28baf146ced5b8afe6af7fdc76e06bf06d60
+    input_digest_before: fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df
+    input_digest_after: fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df
     context:
       execution: local
       observed: true
       environment: Darwin arm64, Python 3.11.4
   - check: CHECK-004
     result: pass
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
-    revision: working-tree inputs 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
-    input_digest_before: 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
-    input_digest_after: 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
+    revision: Portable inputs at 69bd28baf146ced5b8afe6af7fdc76e06bf06d60
+    input_digest_before: fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df
+    input_digest_after: fa11320281c03665fcaf798634d36f48fd02f2050751b23027f037f0d67405df
     context:
       execution: local
       observed: true
       environment: Darwin arm64, Python 3.11.4
   - check: CHECK-005
     result: pass
-    evidence: docs/validation/local-pre-pr-validation/supervised-02.json
-    revision: synthetic candidate provider 691a94e40fac3e71029a66d724c11eb509b83957
-    input_digest_before: 52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb
-    input_digest_after: 52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
+    revision: Portable inputs at 69bd28baf146ced5b8afe6af7fdc76e06bf06d60
+    input_digest_before: d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725
+    input_digest_after: d1e9342a0618776a8502cefbf93da6612763e10d7cc2e6570dc771b386e08725
     context:
       execution: local
       observed: true
@@ -129,10 +129,10 @@ validation:
         3.11.4.
   - check: CHECK-006
     result: pass
-    evidence: docs/validation/local-pre-pr-validation/remote-observations.md
-    revision: Authorized event observations on both rehearsal heads, 2026-12-07
-    input_digest_before: e5c42c61f28684a4c0e86e33294ea3aed9893407b8e81ca3f08f8675b311eedb
-    input_digest_after: e5c42c61f28684a4c0e86e33294ea3aed9893407b8e81ca3f08f8675b311eedb
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
+    revision: Portable inputs at 69bd28baf146ced5b8afe6af7fdc76e06bf06d60
+    input_digest_before: c94affead95aa5874a340629efa31dde624c2bead19e4a1c8823ad027b8b4987
+    input_digest_after: c94affead95aa5874a340629efa31dde624c2bead19e4a1c8823ad027b8b4987
     context:
       execution: local
       environment: Local observation through the GitHub REST API and PR checks view, with public jobs on Ubuntu
@@ -140,10 +140,10 @@ validation:
       observed: true
   - check: CHECK-007
     result: pass
-    evidence: docs/validation/local-pre-pr-validation/package-02.json
-    revision: working-tree inputs 29bc25a14a30434405d7f8cfb700d49192e67e8f9c4d95fa66c640058076d697
-    input_digest_before: 29bc25a14a30434405d7f8cfb700d49192e67e8f9c4d95fa66c640058076d697
-    input_digest_after: 29bc25a14a30434405d7f8cfb700d49192e67e8f9c4d95fa66c640058076d697
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
+    revision: Portable inputs at 69bd28baf146ced5b8afe6af7fdc76e06bf06d60
+    input_digest_before: b17e3021b10e391b3f0cecded5892a4c223dfaaf3b51ee7db441c52e34200cc6
+    input_digest_after: b17e3021b10e391b3f0cecded5892a4c223dfaaf3b51ee7db441c52e34200cc6
     context:
       execution: local
       observed: true
@@ -158,7 +158,7 @@ validation:
     - CHECK-001
     - CHECK-005
     - CHECK-006
-    evidence: docs/validation/local-pre-pr-validation/remote-observations.md
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Private bootstrap selected local validation without a mode prompt. Neither rehearsal head contained
       a workflow. Real push, PR open and synchronize events scheduled zero Actions jobs.
   - obligation:
@@ -169,7 +169,7 @@ validation:
     checks:
     - CHECK-001
     - CHECK-006
-    evidence: docs/validation/local-pre-pr-validation/remote-observations.md
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The public standalone and updating pushes each ran only lint. Each corresponding PR event ran the
       native full suite exactly once. Its successful required result was visible on the PR.
   - obligation:
@@ -181,7 +181,7 @@ validation:
     - CHECK-001
     - CHECK-005
     - CHECK-006
-    evidence: docs/validation/local-pre-pr-validation/remote-observations.md
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The supervised migrations preserved custom commands, the pin and rollback, and surfaced external
       checks for review. Removing the private workflow before pushing produced zero Actions jobs. Detailed private
       protection remains unverified, so consumer adoption readiness is pending.
@@ -193,7 +193,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/archive-replay.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The archived fixture ran its quality comparison against the common ancestor of diverged branches
       and executed the full configured suite.
   - obligation:
@@ -204,7 +204,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/maintenance-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The exact reference prerequisite was withheld and restored. The wrapper tests also rejected a dirty
       checkout or mismatched reference and retained the unsuccessful attempt.
   - obligation:
@@ -215,7 +215,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-003
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The runner checks exposed empty, skipped, failing, missing and targeted work as non-passing for
       full delivery.
   - obligation:
@@ -226,7 +226,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-003
-    evidence: docs/validation/local-pre-pr-validation/candidate-example.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The observed candidate export identifies local execution, all three Git revisions, exact provider,
       plan, input hashes, environment, quality, archive result and per-suite test counts.
   - obligation:
@@ -238,7 +238,7 @@ validation:
     - CHECK-003
     - CHECK-004
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: A second clean checkout reproduced stable report fields. Mutating origin, suite scope, plan, snapshots
       or quality invalidated verification.
   - obligation:
@@ -248,7 +248,7 @@ validation:
     result: pass
     checks:
     - CHECK-003
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Independent test assertions scanned the exported passing and failing reports. Synthetic payload
       markers and raw machine paths stayed out of the shareable record.
   - obligation:
@@ -259,7 +259,7 @@ validation:
     checks:
     - CHECK-004
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/archive-replay.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The selected prepared archive passed on its clean commit, generated separate report bytes, and
       passed read-only review against independently supplied synthetic PR observations.
   - obligation:
@@ -270,7 +270,7 @@ validation:
     checks:
     - CHECK-003
     - CHECK-004
-    evidence: docs/validation/local-pre-pr-validation/archive-replay.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Moving the target while holding the merge base constant invalidated the report. Advancing the head
       also invalidated review. New complete runs passed on the changed candidates.
   - obligation:
@@ -282,7 +282,7 @@ validation:
     - CHECK-004
     - CHECK-005
     - CHECK-006
-    evidence: docs/validation/local-pre-pr-validation/remote-observations.md
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Service-evidence and archive-guard tests rejected missing independent results. The public PR still
       required human review after successful validation. Inaccessible private rules and the independent app suite
       remain unverified for that consumer.
@@ -294,7 +294,7 @@ validation:
     checks:
     - CHECK-004
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/maintenance-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The behavior-only fixture reopened Design, while the explicit CI requirement reopened Proposal
       first. Prior approvals and CI evidence remained associated with their original plan.
   - obligation:
@@ -305,7 +305,7 @@ validation:
     checks:
     - CHECK-004
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/supervised-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Gate history, rollback and independent wrapper replay were inspected. The archived fixture separately
       verified new full runs after candidate drift.
   - obligation:
@@ -317,7 +317,7 @@ validation:
     - CHECK-001
     - CHECK-005
     - CHECK-007
-    evidence: docs/validation/local-pre-pr-validation/supervised-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The coordinator reviewed the English, Portuguese and Spanish examples against observed setup, successful
       full runs, missing reference prerequisites and replay behavior.
   - obligation:
@@ -328,7 +328,7 @@ validation:
     checks:
     - CHECK-001
     - CHECK-007
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: A retained regression failed the hosted reference command in the event fixture.
   - obligation:
       regression:
@@ -339,7 +339,7 @@ validation:
     - CHECK-001
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The public Harness archive tests preserved draft and ready event conditions.
   - obligation:
       regression:
@@ -348,7 +348,7 @@ validation:
     result: pass
     checks:
     - CHECK-002
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The failing retained regression produced a failing full run.
   - obligation:
       regression:
@@ -358,7 +358,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-003
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Targeted results were rejected for full readiness.
   - obligation:
       regression:
@@ -367,7 +367,7 @@ validation:
     result: pass
     checks:
     - CHECK-002
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The maintained test suite exercised interrupted, timed-out and empty runs with retained attempts.
   - obligation:
       regression:
@@ -377,7 +377,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-004
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Pure configuration/SDD checks did not execute the configured project commands.
   - obligation:
       regression:
@@ -387,7 +387,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-003
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The current export and runner tests recorded scope, source, environment and snapshots.
   - obligation:
       regression:
@@ -397,7 +397,7 @@ validation:
     checks:
     - CHECK-003
     - CHECK-004
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The replay tests rejected changed inputs, plan and revisions.
   - obligation:
       regression:
@@ -407,7 +407,7 @@ validation:
     checks:
     - CHECK-003
     - CHECK-004
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Mismatched CI origin and missing independent evidence prevented readiness.
   - obligation:
       regression:
@@ -416,7 +416,7 @@ validation:
     result: pass
     checks:
     - CHECK-004
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The committed archive retained verifiable evidence and produced no observed merge claim.
   - obligation:
       regression:
@@ -426,7 +426,7 @@ validation:
     checks:
     - CHECK-001
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/supervised-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The private bootstrap composed shared assets and executed the documented first-use path.
   - obligation:
       regression:
@@ -436,7 +436,7 @@ validation:
     checks:
     - CHECK-001
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/supervised-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The migration retained custom test commands, restored its earlier exact pin and recovered.
   - obligation:
       regression:
@@ -446,7 +446,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/supervised-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The rehearsals and wrapper tests covered a passing run, required regression failure and unavailable
       prerequisites.
   - obligation:
@@ -457,7 +457,7 @@ validation:
     checks:
     - CHECK-001
     - CHECK-002
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Existing quality tests exercised local and CI command paths, including failing diagnostics.
   - obligation:
       regression:
@@ -467,7 +467,7 @@ validation:
     checks:
     - CHECK-002
     - CHECK-007
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: An independent required suite failure remained visible when quality succeeded.
   - obligation:
       regression:
@@ -476,7 +476,7 @@ validation:
     result: pass
     checks:
     - CHECK-002
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Unavailable base and execution prerequisites produced non-passing results.
   - obligation:
       regression:
@@ -487,7 +487,7 @@ validation:
     - CHECK-001
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The Harness tests retained draft/ready/main archive behavior and separate supervised evidence.
   - obligation:
       regression:
@@ -498,7 +498,7 @@ validation:
     - CHECK-001
     - CHECK-002
     - CHECK-007
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The maintained branch/PR translation tests detected a missing locale and recovery.
   - obligation:
       regression:
@@ -509,7 +509,7 @@ validation:
     - CHECK-001
     - CHECK-002
     - CHECK-007
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The same translation scope produced matching diagnostics locally and under the hosted workflow
       command.
   - obligation:
@@ -519,7 +519,7 @@ validation:
     result: pass
     checks:
     - CHECK-004
-    evidence: docs/validation/local-pre-pr-validation/execution-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: The archive lifecycle test required current evidence and rejected an active sibling.
   - obligation:
       regression:
@@ -529,7 +529,7 @@ validation:
     checks:
     - CHECK-004
     - CHECK-005
-    evidence: docs/validation/local-pre-pr-validation/supervised-02.json
+    evidence: docs/validation/local-pre-pr-validation/archive-verification.json
     explanation: Documentary closure and an actual remote merge remained separate in the observed fixtures.
   findings:
   - id: FIND-001
@@ -624,3 +624,5 @@ Implemented the visibility rule, local command, candidate evidence verifier, pri
 ## Validation evidence
 
 The structured results bind the final checked inputs. The synthetic export and independent replay are recorded under `docs/validation/local-pre-pr-validation/`. The first provider snapshot and its observations are retained as superseded after an identifier-compatibility correction. The final package check used the normal Harness working directory and passed all 314 tests. The historical post-assessment records the gap before the live rehearsal. The supplemental fixture package diagnostics used a different working directory or an excluded temporary path.
+
+The final archive checks used the portable Git tree. The earlier reports document the original working checkout. Fresh automated execution, supervised sessions, scheduling readback and package results are in [archive verification](../../../docs/validation/local-pre-pr-validation/archive-verification.json).
