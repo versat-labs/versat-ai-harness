@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "attempt": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "execution": {
+      "const": "local"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "target_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "head": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "target_tip": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "merge_base": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "provider_commit": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "provider_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "change": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "plan_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "config_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_before": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_after": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reference_environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "system": {
+          "enum": [
+            "Darwin",
+            "Linux"
+          ]
+        },
+        "architecture": {
+          "enum": [
+            "arm64",
+            "aarch64",
+            "x86_64"
+          ]
+        },
+        "python": {
+          "type": "string",
+          "pattern": "^3\\.\\d+\\.\\d+$"
+        },
+        "ruff": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "locks_digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "system",
+        "architecture",
+        "python",
+        "ruff",
+        "locks_digest"
+      ]
+    },
+    "required_suites": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "suites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "suite": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "unverified"
+            ]
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "schema_version": {
+                "const": 1
+              },
+              "collected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "executed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "skipped": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "failed": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "errors": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "schema_version",
+              "collected",
+              "executed",
+              "skipped",
+              "failed",
+              "errors"
+            ]
+          }
+        },
+        "required": [
+          "suite",
+          "result"
+        ]
+      }
+    },
+    "quality": {
+      "enum": [
+        "pass",
+        "fail",
+        "unverified"
+      ]
+    },
+    "archive": {
+      "enum": [
+        "pass",
+        "fail",
+        "unverified"
+      ]
+    },
+    "result": {
+      "enum": [
+        "pass",
+        "fail",
+        "unverified"
+      ]
+    },
+    "failure_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "quality",
+          "suites",
+          "archive",
+          "stale",
+          "environment",
+          "refs"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "attempt",
+    "execution",
+    "repository",
+    "target_ref",
+    "head",
+    "target_tip",
+    "merge_base",
+    "provider_commit",
+    "provider_version",
+    "change",
+    "plan_digest",
+    "config_digest",
+    "input_before",
+    "input_after",
+    "reference_environment",
+    "required_suites",
+    "suites",
+    "quality",
+    "archive",
+    "result",
+    "failure_codes"
+  ]
+}

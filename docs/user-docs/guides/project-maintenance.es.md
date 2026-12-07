@@ -26,6 +26,12 @@ Use el [procedimiento de seguridad del proveedor exacto (inglés)](../../guides/
 
 La preparación pública exige una verificación actual y completa en modo live con `public_ready: true`. Un esqueleto local, check de política, snapshot guardado o código de salida 0 aislado es insuficiente. Los permisos u observaciones ausentes siguen sin verificar. La auditoría no autoriza ediciones; el mantenimiento verifica correcciones autorizadas y nunca elige `latest` silenciosamente. Una aprobación de CODEOWNER elegible satisface la regla básica, aunque ambos hayan recibido una solicitud de review. Los contribuidores externos usan forks y PRs; el CI de forks no recibe credenciales administrativas. La publicación de releases y su adopción siguen separadas.
 
+## Validación en proyectos privados y públicos
+
+Si un repositorio privado ya usa Actions, revisa en conjunto la versión exacta del proveedor, los comandos personalizados, los workflows opcionales y heredados, las protecciones y la reversión. Si solo cambia la ejecución del check aprobado, reabre el Diseño y luego las Tareas. Si los Requisitos exigen CI, reábreles la revisión primero. Conserva las aprobaciones y los resultados anteriores y ejecuta el plan local revisado.
+
+[Procedimiento técnico](../../guides/project-validation.md#private-pre-pr-validation)
+
 ## Referencias
 
 - [Skill (inglés)](../../../skills/project-maintenance/SKILL.md)

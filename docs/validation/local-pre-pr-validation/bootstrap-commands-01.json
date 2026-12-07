@@ -1,0 +1,101 @@
+[
+  {
+    "name": "provider",
+    "command": [
+      "<prepared-python>",
+      "-B",
+      "<fixture>/candidate-provider/scripts/testing/provider.py",
+      "--root",
+      "."
+    ],
+    "exit": 0
+  },
+  {
+    "name": "inspect",
+    "command": [
+      "<prepared-python>",
+      "-B",
+      "<fixture>/candidate-provider/scripts/testing/run.py",
+      "inspect",
+      "--root",
+      "."
+    ],
+    "exit": 0
+  },
+  {
+    "name": "instructions",
+    "command": [
+      "<prepared-python>",
+      "-B",
+      "<fixture>/candidate-provider/validators/project/instructions.py",
+      "--root",
+      "."
+    ],
+    "exit": 0
+  },
+  {
+    "name": "planning",
+    "command": [
+      "<prepared-python>",
+      "-B",
+      "<fixture>/candidate-provider/validators/sdd/validate.py",
+      "--root",
+      ".",
+      "--change",
+      "project-bootstrap",
+      "--phase",
+      "planning"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "quickstart",
+    "command": [
+      "<prepared-python>",
+      "-B",
+      "-m",
+      "src.expense_check",
+      "tests/example.json"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "ordinary",
+    "command": [
+      "bash",
+      "scripts/validate/run.sh",
+      "--quality-base",
+      "main"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "pre-pr",
+    "command": [
+      "bash",
+      "scripts/validate/run.sh",
+      "--pre-pr",
+      "--target",
+      "origin/main",
+      "--change",
+      "project-bootstrap"
+    ],
+    "exit": 2
+  },
+  {
+    "name": "archive-diagnostic",
+    "command": [
+      "<prepared-python>",
+      "-B",
+      "<fixture>/candidate-provider/validators/sdd/validate.py",
+      "--root",
+      ".",
+      "--change",
+      "project-bootstrap",
+      "--phase",
+      "delivery",
+      "--require-archive"
+    ],
+    "exit": 1
+  }
+]

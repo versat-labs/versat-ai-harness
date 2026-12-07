@@ -20,6 +20,16 @@ Na raiz do Harness, `./scripts/validate/run.sh --quality-base origin/main` verif
 
 Espere pass, fail ou unable-to-verify com contagens/resultados reais e entradas testadas. Preserve tentativas falhas; falta de acesso, testes vazios ou observações indisponíveis não comprovam sucesso. Avalie cada obrigação de aceitação e regressão; sucesso estrutural não comprova aceitação semântica, identidade humana nem merge remoto.
 
+## Validação em projetos privados e públicos
+
+Em um projeto privado, use a máquina de referência preparada e o checkout exato do provedor. Execute o comando abaixo após commitar o arquivo documental. Em caso de sucesso, ele informa o caminho do JSON compartilhável e o SHA-256. Se a máquina estiver indisponível, restaure o ambiente e execute novamente no local. Preserve a tentativa que falhou.
+
+```sh
+bash scripts/validate/run.sh --pre-pr --target origin/main --change example-change
+```
+
+[Procedimento técnico](../../guides/project-validation.md#private-pre-pr-validation)
+
 ## Referências
 
 - [Project validation (inglês)](../../guides/project-validation.md)

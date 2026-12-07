@@ -132,7 +132,7 @@ class CiTests(unittest.TestCase):
         workflow = yaml.safe_load(
             (
                 PACKAGE
-                / "project-templates/artifacts/validation/python/.github/workflows/validate.yml"
+                / "project-templates/artifacts/validation/public/.github/workflows/validate.yml"
             ).read_text()
         )
         command = next(
@@ -221,3 +221,82 @@ class CiTests(unittest.TestCase):
         self.assertTrue(
             any(f["code"] == "VALIDATION_MISSING" for f in unverified["findings"])
         )
+
+
+class VisibilityCompositionTests(unittest.TestCase):
+    def test_shared_and_public_composition(self):
+        def inspect(root, observed):
+            return subprocess.run(
+                [
+                    sys.executable,
+                    "-B",
+                    str(PACKAGE / "scripts/bootstrap/validation_assets.py"),
+                    "--root",
+                    str(root),
+                    "--observed-visibility",
+                    observed,
+                ],
+                capture_output=True,
+                text=True,
+            )
+
+        import json
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copytree(
+                PACKAGE / "project-templates/base", root, dirs_exist_ok=True
+            )
+            # Supply an actual existing mixed-purpose workflow in the maintenance inventory.
+            workflows = root / ".github/workflows"
+            workflows.mkdir(parents=True)
+            (workflows / "legacy.yml").write_text("jobs: {}\n")
+            identity_path = root / ".versat/project.yaml"
+            identity = yaml.safe_load(identity_path.read_text())
+            for visibility, overlays in (
+                ("private", ["python"]),
+                ("public", ["python", "public"]),
+                ("internal", []),
+            ):
+                identity["project"]["visibility"] = visibility
+                identity_path.write_text(yaml.safe_dump(identity))
+                result = inspect(root, visibility)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                review = json.loads(result.stdout)
+                self.assertEqual(review["assets"], overlays)
+                self.assertEqual(
+                    review["workflow_files_to_review"], [".github/workflows/legacy.yml"]
+                )
+                self.assertEqual(review["readiness"], "requires-review")
+                if visibility == "private":
+                    self.assertTrue(review["private_review"])
+                    for asset in overlays:
+                        self.assertFalse(
+                            list(
+                                (
+                                    PACKAGE
+                                    / "project-templates/artifacts/validation"
+                                    / asset
+                                ).rglob("*.yml")
+                            )
+                        )
+                if visibility == "public":
+                    self.assertNotEqual(inspect(root, "private").returncode, 0)
+            wf = yaml.safe_load(
+                (
+                    PACKAGE
+                    / "project-templates/artifacts/validation/public/.github/workflows/validate.yml"
+                ).read_text()
+            )
+            self.assertEqual(
+                wf["jobs"]["tests"]["if"],
+                "(github.event_name == 'pull_request' && contains(fromJSON('[\"opened\",\"reopened\",\"synchronize\"]'), github.event.action)) || (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && !github.event.deleted)",
+            )
+            self.assertEqual(
+                wf["jobs"]["branch-feedback"]["if"],
+                "github.event_name == 'push' && github.ref_name != github.event.repository.default_branch && !github.event.deleted",
+            )
+            feedback = wf["jobs"]["branch-feedback"]["steps"]
+            self.assertFalse(
+                any("Run every required suite" == s.get("name") for s in feedback)
+            )

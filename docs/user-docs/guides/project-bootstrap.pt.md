@@ -26,6 +26,12 @@ Use o [procedimento de segurança do provedor exato (inglês)](../../guides/publ
 
 A prontidão pública exige uma verificação atual e completa em modo live com `public_ready: true`. Um esqueleto local, check de política, snapshot salvo ou código de saída 0 isolado é insuficiente. Permissões ou observações ausentes permanecem não verificadas. Auditoria não autoriza edições; manutenção verifica correções autorizadas e nunca escolhe `latest` silenciosamente. Uma aprovação de CODEOWNER elegível atende à regra básica, mesmo quando ambos receberam solicitação de review. Contribuidores externos usam forks e PRs; o CI de forks não recebe credenciais administrativas. Publicação de release e adoção continuam separadas.
 
+## Validação em projetos privados e públicos
+
+Consulte a visibilidade antes de compor os arquivos de validação. Para um repositório privado, instale o comando compartilhado e configure a máquina local de referência. O agente dispensa a pergunta sobre runners e os workflows de validação do Actions. Para um repositório público, a configuração pública permite validar o PR com runners hospedados. Confirme a visibilidade remota antes de declarar a configuração pronta.
+
+[Procedimento técnico](../../guides/project-validation.md#private-pre-pr-validation)
+
 ## Referências
 
 - [Skill (inglês)](../../../skills/project-bootstrap/SKILL.md)

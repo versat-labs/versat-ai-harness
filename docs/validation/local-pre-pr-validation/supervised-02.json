@@ -1,0 +1,149 @@
+{
+  "fixture": {
+    "provider": "691a94e40fac3e71029a66d724c11eb509b83957",
+    "prior": "447aea44fc76ba4d3ea8388d710fb375e213f746",
+    "project": "0dce131904519f1798020d5ea2741a394422d859"
+  },
+  "bootstrap": {
+    "commit": "76fa0a7d7bb9ae42596e0d85696d6c99cea60f6b",
+    "workflow_files": [],
+    "schema_version": 2,
+    "required_suites": [
+      "unit"
+    ],
+    "suite_argv": [
+      [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ]
+    ],
+    "replay_exit": 0,
+    "reference": {
+      "system": "Darwin",
+      "architecture": "arm64",
+      "python": "3.11.4",
+      "ruff": "0.14.14",
+      "locks": {
+        "requirements-validation.txt": "32b985d71a912860df87f49b24b7c17ff02b6615581a0f09a7d9be6cf0850707"
+      }
+    },
+    "replay_outcome": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "counts": {
+          "schema_version": 1,
+          "collected": 4,
+          "executed": 4,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "planning_files": [
+      "requirements.md",
+      "proposal.md"
+    ]
+  },
+  "maintenance": {
+    "commit": "14c75a1c0115a91fd5ab3ade2e8e3ab3ff2ce7e7",
+    "workflow_files": [],
+    "schema_version": 2,
+    "required_suites": [
+      "unit"
+    ],
+    "suite_argv": [
+      [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_amount.py"
+      ]
+    ],
+    "replay_exit": 0,
+    "reference": {
+      "system": "Darwin",
+      "architecture": "arm64",
+      "python": "3.11.4",
+      "ruff": "0.14.14",
+      "locks": {}
+    },
+    "replay_outcome": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "counts": {
+          "schema_version": 1,
+          "collected": 1,
+          "executed": 1,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "reviews": {
+      "main": {
+        "revision": 1,
+        "state": "approved",
+        "blockers": [],
+        "upstream": {
+          "proposal": "b30c999792a4565a5c22798e3e75aaa9341480b14daa81d13c8274435e8a571b"
+        },
+        "approval": {
+          "source": "synthetic-chat/design/message-1",
+          "quote": "I approve the design presented in this synthetic test.",
+          "revision": 1,
+          "digest": "5a156bf3415f3ac95d3801f45eaa5af3c0016d69e4b38d50d0fabd6ed020a8b2"
+        }
+      },
+      "rehearsal/design-gate": {
+        "revision": 2,
+        "state": "awaiting-approval",
+        "blockers": [],
+        "upstream": {
+          "proposal": "b30c999792a4565a5c22798e3e75aaa9341480b14daa81d13c8274435e8a571b"
+        },
+        "approval": null
+      },
+      "rehearsal/requirements-gate": {
+        "revision": 1,
+        "state": "superseded",
+        "blockers": [],
+        "upstream": {
+          "proposal": "b30c999792a4565a5c22798e3e75aaa9341480b14daa81d13c8274435e8a571b"
+        },
+        "approval": null
+      }
+    }
+  },
+  "record": {
+    "check": "CHECK-005",
+    "result": "pass",
+    "evidence": "docs/validation/local-pre-pr-validation/supervised-02.json",
+    "revision": "synthetic candidate provider 691a94e40fac3e71029a66d724c11eb509b83957",
+    "input_digest_before": "52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb",
+    "input_digest_after": "52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb",
+    "context": {
+      "execution": "local",
+      "observed": true,
+      "environment": "Two fresh supervised native sessions and independent local replay on Darwin arm64 with Python 3.11.4."
+    }
+  },
+  "setup": "One bounded session per scenario on the updated provider following the identifier compatibility correction. Both fixtures use synthetic data and share host permissions. The independent reviewer inspected output workflows, prior and reopened review records, failure recovery and replayed both ordinary wrappers.",
+  "observations": [
+    "Bootstrap received no runner preference question. Four checks of amount behavior passed. The pre-PR invocation stopped on missing remote. All 17 guide links and the three first-use language variants were inspected.",
+    "Maintenance retained the custom suite, ordinary full validation, exact prior pin and CI evidence. The two branches exercise Design-only and Proposal-first migrations. Missing reference Python and missing remote each produced a nonpassing outcome. The earlier pin and branch were restored and the new configuration recovered.",
+    "The archive-replay fixture separately exercised the actual successful candidate command, fresh clone replay and stale-head/target refusal using real Git commits and synthetic GitHub observations.",
+    "A supplemental provider-package invocation from the consumer directory with temporary files under its .git directory failed an import and two helper assertions. It is retained as a distinct observation. Package verification from the Harness root in package-02 passed. No historical consumer run is a release or a hosted verification."
+  ]
+}

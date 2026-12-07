@@ -8,6 +8,7 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ### Added
 
+- Add local pre-PR validation and reproducible candidate reports for private consumers. Public consumers can retain hosted PR suites through a separate workflow overlay (ADR-0024).
 - advisory PR documentation reporting and a version-pinned consumer adoption example.
 - Check English, Spanish and Portuguese coverage for published Markdown and UI catalogs. Harness validation and branch/PR CI check published documents. Consumers can adopt the same checks and use the trilingual authoring guide to diagnose missing translations and message fields (ADR-0022).
 

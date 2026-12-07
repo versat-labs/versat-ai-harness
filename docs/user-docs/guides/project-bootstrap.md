@@ -26,6 +26,12 @@ Use the exact provider's [security procedure](../../guides/public-repository-sec
 
 A public-ready result requires a complete fresh live pass with `public_ready: true`. A local skeleton, policy check, saved snapshot or exit 0 alone is insufficient. Missing permissions or observations remain unverified. Audit does not authorize edits; maintenance verifies authorized remediation and never selects `latest` silently. One eligible code owner's approval satisfies the baseline even when both owners received review requests. External contributors use forks and PRs; no administrative credentials are exposed to fork CI. Release publication and adoption remain separate.
 
+## Private and public validation
+
+Read the project visibility before composing validation assets. For a private repository, install the shared wrapper and configure the reviewed local machine. Skip all Actions validation workflows and the runner preference question. For a public repository, the public overlay supplies hosted PR validation. Confirm remote visibility before reporting setup ready.
+
+[Technical procedure](../../guides/project-validation.md#private-pre-pr-validation)
+
 ## References
 
 - [Skill (English)](../../../skills/project-bootstrap/SKILL.md)

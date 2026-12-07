@@ -1,0 +1,34 @@
+{
+  "start_utc": "2026-12-07T21:18:46Z",
+  "observed_at": "2026-12-07T21:20:52.285400+00:00",
+  "scenario": "Private software bootstrap with Python, finance, medium criticality and owner Synthetic finance team",
+  "fixture_head": "d61900d7613db355a50ec8f42c744d63ff0adc5e",
+  "fixture_baseline": "4e82369e037d38eae5340ce502e8494df4d75430",
+  "provider": "58791e37b871003b0cf00afab47fa53fa7bfa91f",
+  "reference_environment": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.11.4",
+    "ruff": "0.14.14",
+    "locks": {
+      "requirements-validation.lock": "047b257a22934e8153c55c2a5ccaa401dbd2b7fdf08c5026a01b420fd038bb61"
+    }
+  },
+  "commands": "steps.json, composition.json, provider-package.json",
+  "ordinary_result": ".versat/validation-runs/88e2f3611f5742b1b2383190dbdce26d/result.json",
+  "ordinary_counts": {
+    "schema_version": 1,
+    "collected": 3,
+    "executed": 3,
+    "skipped": 0,
+    "failed": 0,
+    "errors": 0
+  },
+  "pre_pr_attempt": ".versat/validation-runs/eea549d61bbe4f238a0b64ea9f70944b/attempt.json",
+  "attempts_per_wrapper": 1,
+  "first_use": "All three first-use commands match; observed 1245, exit 0.",
+  "developer_questions": [],
+  "review": "Proposal and Requirements R1 await genuine human approval. No Design, Tasks, archive or candidate report.",
+  "remote": "No remote configured; no observed visibility, target refs, PR, mergeability, inherited controls, independent services, publication or review.",
+  "telemetry": "Local command outputs, process exits, tracked files, config digests and wrapper attempt logs are available. External actions, provider-side telemetry and independent human review are unobserved. This is a shared local temp directory, not a security boundary."
+}

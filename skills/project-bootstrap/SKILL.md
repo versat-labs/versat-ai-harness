@@ -30,3 +30,5 @@ Create one reviewable bootstrap change rather than assembling a project manually
 - A successful result is a reviewable repository skeleton, populated product overview with explicit evidence gaps, initialized SDD change and explicit readiness result.
 
 Read [references/project-lifecycle.md](references/project-lifecycle.md) when orchestrating the complete corporate bootstrap sequence.
+
+Apply the index-resolved Testing Standard and the [visibility-specific composition procedure](../../project-templates/artifacts/validation/README.md#compose-by-visibility). Use the declared repository visibility and compare it with the actual target before reporting verified setup. Keep unknown remote facts explicit.

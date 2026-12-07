@@ -1,0 +1,142 @@
+{
+  "fixture_only": true,
+  "previous_provider": "447aea44fc76ba4d3ea8388d710fb375e213f746",
+  "target_provider": "691a94e40fac3e71029a66d724c11eb509b83957",
+  "package_version": "0.5.0 at an exact candidate commit; release publication unverified",
+  "branches": {
+    "main": {
+      "sha": "0dce131904519f1798020d5ea2741a394422d859",
+      "reviews": {
+        "proposal": {
+          "state": "approved",
+          "revision": 1,
+          "approval_present": true
+        },
+        "design": {
+          "state": "approved",
+          "revision": 1,
+          "approval_present": true
+        },
+        "tasks": {
+          "state": "approved",
+          "revision": 1,
+          "approval_present": true
+        }
+      }
+    },
+    "rehearsal/design-gate": {
+      "sha": "14c75a1c0115a91fd5ab3ade2e8e3ab3ff2ce7e7",
+      "reviews": {
+        "proposal": {
+          "state": "approved",
+          "revision": 1,
+          "approval_present": true
+        },
+        "design": {
+          "state": "awaiting-approval",
+          "revision": 2,
+          "approval_present": false
+        },
+        "tasks": {
+          "state": "superseded",
+          "revision": 1,
+          "approval_present": false
+        }
+      }
+    },
+    "rehearsal/requirements-gate": {
+      "sha": "5bcece590d8ef5788ee7702245fe217266ae2d39",
+      "reviews": {
+        "proposal": {
+          "state": "awaiting-approval",
+          "revision": 2,
+          "approval_present": false
+        },
+        "design": {
+          "state": "superseded",
+          "revision": 1,
+          "approval_present": false
+        },
+        "tasks": {
+          "state": "superseded",
+          "revision": 1,
+          "approval_present": false
+        }
+      }
+    }
+  },
+  "reference": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.11.4",
+    "ruff": "0.14.14",
+    "locks": {}
+  },
+  "attempts": {
+    "313449eb6f3d48d18c962e0a51bfd241": {
+      "result": "pass",
+      "scope": "full",
+      "suites": [
+        {
+          "suite": "unit",
+          "result": "pass",
+          "counts": {
+            "schema_version": 1,
+            "collected": 1,
+            "executed": 1,
+            "skipped": 0,
+            "failed": 0,
+            "errors": 0
+          }
+        }
+      ]
+    },
+    "57afac25dc4f4f648b641c5fdfe61d2a": {
+      "result": "pass",
+      "scope": "full",
+      "suites": [
+        {
+          "suite": "unit",
+          "result": "pass",
+          "counts": {
+            "schema_version": 1,
+            "collected": 1,
+            "executed": 1,
+            "skipped": 0,
+            "failed": 0,
+            "errors": 0
+          }
+        }
+      ]
+    },
+    "cda8d5434ba646c181d631a3bd53265e": {
+      "attempt": "cda8d5434ba646c181d631a3bd53265e",
+      "result": "unverified"
+    }
+  },
+  "private_visibility": "declared in manifest; no actual target/remote observed",
+  "workflow_inventory": {
+    "before": [
+      ".github/workflows/validate.yml (Validate project / tests; pull_request and every branch push; placeholder checkout commit; no unrelated/reusable/reporter job)"
+    ],
+    "after": [],
+    "unknown": [
+      "organization/inherited workflows",
+      "effective protections",
+      "required status contexts",
+      "actual visibility",
+      "independent required service evidence"
+    ]
+  },
+  "observations": [
+    "Historical synthetic CI result, assessment, original approval sources, exact quotes/revisions/digests retained in historical sections and original commit. No approvals created.",
+    "Ordinary active-dossier SDD implementation and delivery accepted original unmodified CI record even after provider migration. Skill selected the earliest affected gate before any current greeting validation or archival.",
+    "CI promise is a counterfactual added on a separate branch. Original approval became stale; no fabricated historical approval of this alternative.",
+    "Configured unit suite has one arithmetic test; unit success does not exercise the greeting interaction. That specific local check awaits reapproval, implementation/availability, and actual observed execution.",
+    "Reference Python 3.11.0 deliberately unavailable vs installed 3.11.4. Actual observation returned unverified; restoring exact config passed.",
+    "Full wrapper first returned 1 for required Unreleased changelog; suite still passed. Added requested migration note and retained both attempts.",
+    "Pre-PR wrapper returned 2 for absent Git remote before any network request. Attempt unverified, no final candidate report. Delivery/archival requires fresh approvals, execution, report and observed refs.",
+    "Rollback to original commit successfully restored provider, workflow, config, wrapper, tests, original approved state and structural delivery result. Returning to migrated branch restored target provider and reference.",
+    "The supervised rehearsal used a local synthetic checkout with shared filesystem permissions. Platform/tool telemetry beyond recorded commands was unavailable. No GitHub connection or credential used."
+  ]
+}

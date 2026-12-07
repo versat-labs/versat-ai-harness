@@ -24,3 +24,5 @@ Do not equate an ordinary delivery pass with prepared archival: that phase is al
 ## Execution adapters
 
 For projects adopting explicit execution, follow [project validation](../../docs/guides/project-validation.md). Use a full configured run with an approved automated check/context to obtain a result fragment; inspect it before copying current evidence into Tasks. Manual checks remain actual reviewed procedures. Keep failed attempts and report prerequisite failures as unverified. Assess assertions and retained behavior even when all configured suites pass. Follow [supervised Skill evaluations](../../docs/guides/skill-evaluations.md) for approved agent checks; deterministic helper tests never substitute for observed supervised behavior.
+
+For private adoption, follow the [candidate command and review procedure](../../docs/guides/project-validation.md#private-pre-pr-validation) for final archive submission. Ordinary selected delivery remains the pre-move prerequisite. Verify the current PR refs and separately required service evidence before reporting merge readiness.

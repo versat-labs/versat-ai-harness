@@ -7,3 +7,4 @@ coverage/
 dist/
 build/
 tmp/
+/.versat/validation-runs/

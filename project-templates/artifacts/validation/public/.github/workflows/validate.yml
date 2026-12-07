@@ -1,0 +1,95 @@
+# Authoring reference: populate exact repository/SHA and reviewed dependency setup during adoption.
+name: Validate project
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, converted_to_draft]
+  push:
+    branches: ['**']
+permissions:
+  contents: read
+jobs:
+  tests:
+    if: (github.event_name == 'pull_request' && contains(fromJSON('["opened","reopened","synchronize"]'), github.event.action)) || (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch && !github.event.deleted)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: versat-labs/versat-ai-harness
+          ref: REPLACE_WITH_REVIEWED_FULL_COMMIT_SHA
+          path: .harness-provider
+          persist-credentials: false
+      - name: Prepare dependencies explicitly
+        run: python -m pip install -r .harness-provider/requirements-validation.txt
+      - name: Run every required suite
+        env:
+          VERSAT_HARNESS_ROOT: ${{ github.workspace }}/.harness-provider
+          VERSAT_QUALITY_EVENT: ${{ github.event_path }}
+        run: bash scripts/validate/run.sh --execution ci
+
+  branch-feedback:
+    if: github.event_name == 'push' && github.ref_name != github.event.repository.default_branch && !github.event.deleted
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: versat-labs/versat-ai-harness
+          ref: REPLACE_WITH_REVIEWED_FULL_COMMIT_SHA
+          path: .harness-provider
+          persist-credentials: false
+      - name: Prepare dependencies explicitly
+        run: python -m pip install -r .harness-provider/requirements-validation.txt
+      - name: Verify the pinned provider
+        id: provider
+        run: python .harness-provider/scripts/testing/provider.py --root .
+      - name: Check branch quality
+        env:
+          VERSAT_HARNESS_ROOT: ${{ github.workspace }}/.harness-provider
+        run: |
+          bash .harness-provider/scripts/validate/quality.sh --root . --github-event "$GITHUB_EVENT_PATH"
+      - name: Run configured branch translations
+        if: ${{ !cancelled() && steps.provider.outcome == 'success' }}
+        run: python .harness-provider/scripts/testing/branch_feedback.py --root .
+
+  archive:
+    if: github.event_name == 'pull_request' || (github.ref_name == github.event.repository.default_branch && !github.event.deleted)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: versat-labs/versat-ai-harness
+          ref: REPLACE_WITH_REVIEWED_FULL_COMMIT_SHA
+          path: .harness-provider
+          persist-credentials: false
+      - name: Prepare dependencies explicitly
+        run: python -m pip install -r .harness-provider/requirements-validation.txt
+      - name: Validate SDD records for this event
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          REQUIRE_ARCHIVE: ${{ github.event_name == 'push' || github.event.pull_request.draft == false }}
+        run: |
+          test -n "$BASE"
+          python .harness-provider/scripts/testing/provider.py --root .
+          args=(--root . --baseline "$BASE")
+          if [[ "$REQUIRE_ARCHIVE" == "true" ]]; then args+=(--require-archive); fi
+          python .harness-provider/validators/sdd/validate.py "${args[@]}"

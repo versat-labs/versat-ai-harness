@@ -1,0 +1,69 @@
+{
+  "start": "2026-12-07T21:22:11.754821+00:00",
+  "end": "2026-12-07T21:23:01.574077+00:00",
+  "command": [
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-v",
+    "-s",
+    "tests/execution"
+  ],
+  "exit_code": 0,
+  "log": "execution-02.txt",
+  "records": [
+    {
+      "check": "CHECK-001",
+      "result": "pass",
+      "evidence": "docs/validation/local-pre-pr-validation/execution-02.json",
+      "revision": "working-tree inputs 52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb",
+      "input_digest_before": "52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb",
+      "input_digest_after": "52f127b853d9403158248e4cda5ad7d2d02caa666f188fc9a9550982f249dcfb",
+      "context": {
+        "execution": "local",
+        "observed": true,
+        "environment": "Darwin arm64, Python 3.11.4"
+      }
+    },
+    {
+      "check": "CHECK-002",
+      "result": "pass",
+      "evidence": "docs/validation/local-pre-pr-validation/execution-02.json",
+      "revision": "working-tree inputs 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "input_digest_before": "7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "input_digest_after": "7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "context": {
+        "execution": "local",
+        "observed": true,
+        "environment": "Darwin arm64, Python 3.11.4"
+      }
+    },
+    {
+      "check": "CHECK-003",
+      "result": "pass",
+      "evidence": "docs/validation/local-pre-pr-validation/execution-02.json",
+      "revision": "working-tree inputs 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "input_digest_before": "7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "input_digest_after": "7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "context": {
+        "execution": "local",
+        "observed": true,
+        "environment": "Darwin arm64, Python 3.11.4"
+      }
+    },
+    {
+      "check": "CHECK-004",
+      "result": "pass",
+      "evidence": "docs/validation/local-pre-pr-validation/execution-02.json",
+      "revision": "working-tree inputs 7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "input_digest_before": "7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "input_digest_after": "7f86d2421d74cb67739bf309eda2d87cdccbadcfdf60a0360aa099186a487b2f",
+      "context": {
+        "execution": "local",
+        "observed": true,
+        "environment": "Darwin arm64, Python 3.11.4"
+      }
+    }
+  ]
+}

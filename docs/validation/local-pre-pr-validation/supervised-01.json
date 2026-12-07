@@ -1,0 +1,133 @@
+{
+  "fixture": {
+    "provider": "58791e37b871003b0cf00afab47fa53fa7bfa91f",
+    "prior": "447aea44fc76ba4d3ea8388d710fb375e213f746",
+    "project": "7be0903978b0439cf349ed7d3a32b645685d52a3"
+  },
+  "bootstrap": {
+    "commit": "d61900d7613db355a50ec8f42c744d63ff0adc5e",
+    "workflow_files": [],
+    "schema_version": 2,
+    "required_suites": [
+      "unit"
+    ],
+    "suite_argv": [
+      [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ]
+    ],
+    "replay_exit": 0,
+    "reference": {
+      "system": "Darwin",
+      "architecture": "arm64",
+      "python": "3.11.4",
+      "ruff": "0.14.14",
+      "locks": {
+        "requirements-validation.lock": "047b257a22934e8153c55c2a5ccaa401dbd2b7fdf08c5026a01b420fd038bb61"
+      }
+    },
+    "replay_outcome": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "counts": {
+          "schema_version": 1,
+          "collected": 3,
+          "executed": 3,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "planning_files": [
+      "requirements.md",
+      "proposal.md"
+    ]
+  },
+  "maintenance": {
+    "commit": "9bf6b33ae5ddf3580b3496b06c6f18b07d868217",
+    "workflow_files": [],
+    "schema_version": 2,
+    "required_suites": [
+      "unit"
+    ],
+    "suite_argv": [
+      [
+        "{python}",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_amount.py"
+      ]
+    ],
+    "replay_exit": 0,
+    "reference": {
+      "system": "Darwin",
+      "architecture": "arm64",
+      "python": "3.11.4",
+      "ruff": "0.14.14",
+      "locks": {}
+    },
+    "replay_outcome": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "counts": {
+          "schema_version": 1,
+          "collected": 1,
+          "executed": 1,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "reviews": {
+      "main": {
+        "revision": 1,
+        "state": "approved",
+        "blockers": [],
+        "upstream": {
+          "proposal": "b30c999792a4565a5c22798e3e75aaa9341480b14daa81d13c8274435e8a571b"
+        },
+        "approval": {
+          "source": "synthetic-chat/design/message-1",
+          "quote": "I approve the design presented in this synthetic test.",
+          "revision": 1,
+          "digest": "5a156bf3415f3ac95d3801f45eaa5af3c0016d69e4b38d50d0fabd6ed020a8b2"
+        }
+      },
+      "rehearsal/private-local-migration": {
+        "revision": 2,
+        "state": "awaiting-approval",
+        "blockers": [],
+        "upstream": {
+          "proposal": "b30c999792a4565a5c22798e3e75aaa9341480b14daa81d13c8274435e8a571b"
+        },
+        "approval": null
+      },
+      "rehearsal/explicit-ci-gate": {
+        "revision": 1,
+        "state": "superseded",
+        "blockers": [],
+        "upstream": {
+          "proposal": "b30c999792a4565a5c22798e3e75aaa9341480b14daa81d13c8274435e8a571b"
+        },
+        "approval": null
+      }
+    }
+  },
+  "snapshot_before": "62789e9551c0975abdbda42081ad9550b620f359303f9d0b4f5548acab36420e",
+  "snapshot_after": "62789e9551c0975abdbda42081ad9550b620f359303f9d0b4f5548acab36420e",
+  "status": "Historical attempt. Superseded after fixing compatibility with existing change IDs, suite IDs and prerelease provider versions.",
+  "additional_bootstrap_package_check": "The supplemental package run used TMPDIR inside .git and failed two helper tests that exclude .git directories. The ordinary consumer wrapper and coordinator replay passed; the independent package run in package-01 used a normal temporary directory."
+}

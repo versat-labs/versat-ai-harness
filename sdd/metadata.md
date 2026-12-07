@@ -117,7 +117,7 @@ results:
 
 Use actual records in place of the illustrative evidence and revision. Each check ID must exist in Design and appear at most once in current results. `result` is `pass`, `fail` or `unverified`; explain gaps in the human-readable Validation evidence section. A local `evidence` value is a repository-relative existing file, preferably outside the movable dossier. An HTTPS value may identify an actual run/report, but the local validator does not retrieve or authenticate it. Absolute, escaping or symlink paths are rejected.
 
-For delivery, all required checks must have recorded passes, all tasks must be completed and all reviews must be current with no blockers. Missing/unverified checks yield `unable-to-verify`; actual failures yield `fail`. Neither is readiness. The plan digest detects changed task planning; approval chaining detects upstream changes. An editable revision label cannot establish that the results cover current implementation, so rerun applicable checks after code changes and verify final CI on the delivery revision. Local file existence does not prove that a test was valid or acceptance behavior passed.
+For delivery, all required checks must have recorded passes, all tasks must be completed and all reviews must be current with no blockers. Missing/unverified checks yield `unable-to-verify`; actual failures yield `fail`. Neither is readiness. The plan digest detects changed task planning; approval chaining detects upstream changes. An editable revision label cannot establish that the results cover current implementation, so rerun applicable checks after code changes and verify required results under the applicable visibility policy on the delivery revision. Local file existence does not prove that a test was valid or acceptance behavior passed.
 
 ## Legacy dossiers
 
@@ -229,3 +229,4 @@ The introducing `sdd-acceptance-regression` change finishes under its actual v2 
 
 Baseline selection for this guard includes both `specs/changes/` and `specs/archive/`, including removed paths. Unchanged active/history records remain ordinary inventory. Without the flag, existing planning, implementation and pre-move delivery behavior stays available. Digest-only helper operations cannot substitute for the guard. CI enables it for non-draft PRs, ready-for-review transitions and pushes to main; drafts retain inventory plus the existing live checks for changed archives.
 
+The private candidate report supplements the v3 Tasks results and assessments at live archive submission. Its external file binds the committed archive to current PR refs. See the [candidate procedure](../docs/guides/project-validation.md#private-pre-pr-validation). Historical inventory retains its existing semantics.

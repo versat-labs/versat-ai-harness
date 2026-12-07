@@ -1,0 +1,45 @@
+{
+  "repository": "example/fixture",
+  "target_ref": "main",
+  "head": "fdef4e89559b17b3228c4b7628e6a246f84ae1e6",
+  "target_tip": "a87548bf21aae52471051aff1a04af2290d6d6dd",
+  "merge_base": "1a9e85cfbab70b957b0853e228508ae184b0821a",
+  "provider_commit": "e5f0e666d597e16d7d59a9f9dcafa83849250336",
+  "provider_version": "0.5.0",
+  "change": "greeting-button",
+  "plan_digest": "04d5ba5491f71939390ee6872543ab71bb3e87f6970c2db36fe37f1626990f9f",
+  "config_digest": "3c7115ec47eb3174780e86e675c61116bfe28acfab3a2a58baf26c9b3e83da14",
+  "input_before": "3a826a73645fd5883d8f4930b6ac86ad62fd3f7c1dddf3d4e7cc30b7584c958c",
+  "reference_environment": {
+    "system": "Darwin",
+    "architecture": "arm64",
+    "python": "3.11.4",
+    "ruff": "0.14.14",
+    "locks_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  },
+  "required_suites": [
+    "unit"
+  ],
+  "schema_version": 1,
+  "attempt": "82a83c8ccd204c91a86605d5b7fb0ae7",
+  "execution": "local",
+  "suites": [
+    {
+      "suite": "unit",
+      "result": "pass",
+      "counts": {
+        "schema_version": 1,
+        "collected": 1,
+        "executed": 1,
+        "skipped": 0,
+        "failed": 0,
+        "errors": 0
+      }
+    }
+  ],
+  "input_after": "3a826a73645fd5883d8f4930b6ac86ad62fd3f7c1dddf3d4e7cc30b7584c958c",
+  "quality": "pass",
+  "archive": "pass",
+  "result": "pass",
+  "failure_codes": []
+}
