@@ -1,11 +1,13 @@
 """Release rendering and complete Git comparison on disposable product histories."""
 
+import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 PACKAGE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PACKAGE / "validators/release"))
@@ -66,7 +68,9 @@ class ReleaseTests(unittest.TestCase):
         base = self.consumer()
         self.write_release(base, self.repo, "2.4.0")
         candidate = self.git("rev-parse", "HEAD")
-        self.assertTrue(product.qualifies(self.root, base))
+        # This is the local entry point. Event-bound comparisons have their own fixtures.
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": ""}):
+            self.assertTrue(product.qualifies(self.root, base))
         self.assertEqual(
             (self.root / "package.json").read_bytes(),
             b'{ "name":"billing", "version": "2.4.0" }\r\n',
