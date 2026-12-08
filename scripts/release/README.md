@@ -24,7 +24,7 @@ fields:
 
 For a private ledger product use its own repository and a single `- {path: VERSION}` field for a plain text version. Read visibility from its project manifest. Keep the existing suites and any independent service checks. Restore the old contract, wrapper and exact provider pin together through reviewed maintenance if rollback is needed.
 
-Public products run their normal hosted checks. For private products use the reviewed reference machine on the prepared head. Share the sanitized report and digest in the restricted review channel. Reverify the report on the independently observed open PR. The independent reviewer includes the verified digest on its own line in the final approval as `candidate-report-sha256: <digest>`. Supply the same report to publication after merge.
+Public products run their normal hosted checks. For private products run preparation on the reviewed reference machine. Before opening the PR the CLI validates the winning candidate head and returns the saved report path and SHA-256 digest. To regenerate the report, check out that head and run the first command below. Share the sanitized report and digest in the restricted review channel. Reverify the report on the independently observed open PR. The independent reviewer includes the verified digest on its own line in the final approval as `candidate-report-sha256: <digest>`. Supply the same report to publication after merge.
 
 ```sh
 bash scripts/validate/run.sh --pre-pr --target origin/main --release

@@ -8,6 +8,7 @@ import difflib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -303,6 +304,55 @@ def checkout(root, revision):
         yield work
 
 
+def private_preflight(root, work, product, head):
+    # Keep both successful and failed attempts after the isolated checkout closes.
+    sys.path.insert(0, str(PACKAGE / "scripts/testing"))
+    from common import contract as testing
+
+    output = ".versat/validation-runs"
+    directory = testing.safe_path(root, output)
+    git(root, "check-ignore", "--", output + "/probe")
+    if git(root, "ls-files", "--", output):
+        raise ValueError("Private evidence storage must be untracked")
+    directory.mkdir(exist_ok=True, parents=True, mode=0o700)
+    saved = Path(tempfile.mkdtemp(prefix="release-", dir=directory))
+    git(work, "checkout", "--quiet", "--detach", head)
+    git(
+        work,
+        "remote",
+        "set-url",
+        "origin",
+        "https://github.com/" + product.repo + ".git",
+    )
+    try:
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                PACKAGE / "scripts/testing/pre_pr.py",
+                "--root",
+                work,
+                "--release",
+                "--target",
+                "origin/" + product.branch,
+            ],
+            capture_output=True,
+            text=True,
+        )
+    finally:
+        attempts = (work / output).resolve()
+        if attempts.is_dir():
+            shutil.copytree(attempts, saved, dirs_exist_ok=True, symlinks=True)
+    if result.returncode:
+        (saved / "preflight.stderr").write_text(result.stderr)
+        raise ValueError(
+            f"Private pre-PR validation failed. Inspect the reference environment and local attempt at {saved}"
+        )
+    data = json.loads(result.stdout)
+    relative = Path(data["report"]).relative_to(attempts)
+    return dict(candidate_report=str(saved / relative), report_sha256=data["sha256"])
+
+
 def prepare(root, hub, requested):
     p, preview, files = plan(root, hub, requested)
     if not files:
@@ -339,6 +389,14 @@ def prepare(root, hub, requested):
             raise ValueError("A different release candidate owns the remote branch")
         winner = commit(work, "FETCH_HEAD")
         pull = open_pull(hub, p)
+        evidence = {}
+        if not pull and p.visibility == "private":
+            evidence = private_preflight(root, work, p, winner)
+            if (
+                hub.ref("heads", p.branch)["sha"] != base
+                or hub.ref("heads", branch)["sha"] != winner
+            ):
+                raise ValueError("Private candidate changed during pre-PR validation")
         if not pull:
             body = work.parent / "notes.md"
             body.write_text(preview["notes"] + "\n")
@@ -369,6 +427,7 @@ def prepare(root, hub, requested):
             head=winner,
             version=requested,
             pr=pull["html_url"],
+            **evidence,
         )
 
 

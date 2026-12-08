@@ -235,8 +235,15 @@ class ProductReleaseTests(unittest.TestCase):
         self.assertEqual(len(preview["commits"]), 2)
         self.assertIn("pilot flag", preview["notes"])
         self.assertEqual(self.git("show-ref"), refs)
+        if visibility == "private":
+            self.env["GITHUB_ACTIONS"] = "true"
+            self.cli("prepare", "--version", "2.4.0", success=False)
+            self.assertFalse(json.loads(self.state.read_text()).get("pr"))
+            self.env["GITHUB_ACTIONS"] = ""
         first = self.cli("prepare", "--version", "2.4.0")
-        self.assertEqual(self.cli("prepare", "--version", "2.4.0"), first)
+        resumed = self.cli("prepare", "--version", "2.4.0")
+        self.assertEqual(first["pr"], resumed["pr"])
+        self.assertEqual(first["head"], resumed["head"])
         self.cli("prepare", "--version", "2.5.0", success=False)
         self.assertEqual(self.git("status", "--porcelain"), "")
         self.git("fetch", str(self.bare), "refs/heads/release/main")
@@ -244,7 +251,10 @@ class ProductReleaseTests(unittest.TestCase):
         self.git("switch", "-qc", "reviewed", head)
         report = []
         if visibility == "private":
-            path = Path(self.cli(wrapper=True)["report"])
+            path = Path(first["candidate_report"])
+            self.assertEqual(
+                hashlib.sha256(path.read_bytes()).hexdigest(), first["report_sha256"]
+            )
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             self.cli("--pr", "42", "--candidate-report", str(path), wrapper=True)
             self.update(review_body="candidate-report-sha256: " + digest)
