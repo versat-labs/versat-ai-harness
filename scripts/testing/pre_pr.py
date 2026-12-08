@@ -165,23 +165,24 @@ def execute_candidate(root, target, change, pr, directory):
                     pass  # An unreadable count record stays absent on the failed row.
         rows.append(row)
     archived = archive_status(root, change, expected)
-    atomic_json(directory / "archive.json", archived)
+    gate = "archive" if change is not None else "classification"
+    atomic_json(directory / (gate + ".json"), archived)
     report = dict(
         expected,
-        schema_version=1,
+        schema_version=1 if change is not None else 2,
         attempt=directory.name,
         execution="local",
         suites=rows,
         input_after=raw.get("input_digest_after"),
         quality=quality["result"],
-        archive="pass" if archived["status"] == "pass" else "fail",
+        **{gate: "pass" if archived["status"] == "pass" else "fail"},
         result="fail",
     )
     reasons = []
     for name, result in (
         ("quality", quality["result"]),
         ("suites", raw["result"]),
-        ("archive", archived["status"]),
+        (gate, archived["status"]),
     ):
         if result != "pass":
             reasons.append(name)
@@ -203,7 +204,7 @@ def execute_candidate(root, target, change, pr, directory):
     if not reasons:
         report["result"] = "pass"
         candidate.verify(root, report, expected)
-    contract.schema_check(report, "candidate-report")
+    contract.schema_check(report, candidate.report_schema(expected))
     path = directory / "candidate.json"
     atomic_json(path, report)
     return {
@@ -217,7 +218,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--target", required=True)
-    parser.add_argument("--change", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--change")
+    mode.add_argument("--release", action="store_true")
     parser.add_argument("--pr", type=int)
     parser.add_argument("--candidate-report", type=Path)
     args = parser.parse_args()

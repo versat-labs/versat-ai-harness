@@ -1,0 +1,27 @@
+{
+  "repository": "example/billing",
+  "branch": "main",
+  "visibility": "private",
+  "base": "3b37a1997231544688e1673a0fc01daf7a2141f6",
+  "previous": "bill-2.3.4",
+  "open_pr": null,
+  "commits": [
+    "Merge product delivery"
+  ],
+  "pulls": [
+    {
+      "number": 7,
+      "title": "Correct diagnostic rounding",
+      "url": "https://github.com/example/billing/pull/7"
+    }
+  ],
+  "notes": "### Fixed\n\n- Correct rounding in the internal diagnostic report.",
+  "recommendation": "2.3.5",
+  "reason": "Reviewed notes describe compatible corrections",
+  "status": "ready",
+  "version": "2.3.5",
+  "date": "2026-12-08",
+  "diff": "--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-2.3.4\n+2.3.5\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,4 +1,6 @@\n ## [Unreleased]\n+\n+## [2.3.5] - 2026-12-08\n \n ### Fixed\n \n",
+  "previous_branch": null,
+  "features": []
+}

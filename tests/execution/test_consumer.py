@@ -122,6 +122,7 @@ class ConsumerTests(unittest.TestCase):
             "standards",
             "schemas",
             "scripts/testing",
+            "scripts/release",
             "scripts/validate",
             "validators",
             "sdd",

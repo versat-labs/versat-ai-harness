@@ -28,6 +28,7 @@ class SecurityContractTests(unittest.TestCase):
             "scripts/testing",
             "validators/testing",
             "validators/sdd",
+            "validators/release",
         ):
             shutil.copytree(
                 ROOT / name, path / name, ignore=shutil.ignore_patterns("__pycache__")

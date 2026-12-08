@@ -39,3 +39,4 @@ Do not silently rewrite an accepted decision. Create a new ADR, reference the pr
 - [ADR-0022 — Check translation coverage at the product boundary](0022-translation-coverage.md)
 - [ADR-0023 — Define consumer documentation paths and report mechanical PR checks](0023-consumer-documentation-and-pr-reporting.md)
 - [ADR-0024 — Bind private project validation to a locally tested PR candidate](0024-private-local-pre-pr-validation.md) (accepted)
+- [ADR-0025 — Classify routine product releases by their generated Git changes](0025-routine-product-releases.md) (accepted)

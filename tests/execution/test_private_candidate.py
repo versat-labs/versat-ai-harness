@@ -132,8 +132,7 @@ print(json.dumps(reply))
                 "--pre-pr",
                 "--target",
                 "origin/main",
-                "--change",
-                self.change,
+                *(["--change", self.change] if self.change else ["--release"]),
                 *args,
             ],
             cwd=root,
@@ -156,6 +155,35 @@ print(json.dumps(reply))
         else:
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         return result
+
+    def test_release_report_and_stale_replay(self):
+        import sys
+
+        sys.path.insert(0, str(PACKAGE / "validators/release"))
+        from product import contract, render
+
+        self.change = None
+        (self.root / ".versat/release.yaml").write_text(
+            "schema_version: 1\nrepository: example/fixture\nbranch: main\ntag_pattern: 'v{version}'\nchangelog: CHANGELOG.md\nfields: [{path: VERSION}]\n"
+        )
+        (self.root / "VERSION").write_text("2.3.4\n")
+        self.tip = self.commit("Adopt release contract")
+        p = contract(self.root, self.tip, "example/fixture")
+        for path, data in render(self.root, self.tip, p, "2.4.0", "2026-12-08").items():
+            (self.root / path).write_bytes(data)
+        self.commit("Release")
+        result = json.loads(self.run_command().stdout)
+        path = Path(result["report"])
+        report = json.loads(path.read_text())
+        self.assertEqual(report["schema_version"], 2)
+        self.assertEqual(
+            report["release_tree"], git(self.root, "rev-parse", "HEAD^{tree}")
+        )
+        self.assertNotIn("change", report)
+        self.run_command("--pr", "1", "--candidate-report", str(path))
+        report["contract_digest"] = "0" * 64
+        path.write_text(json.dumps(report))
+        self.run_command("--pr", "1", "--candidate-report", str(path), expected=2)
 
     def test_full_archive_replay_and_ref_freshness(self):
         summary = json.loads(self.run_command().stdout)

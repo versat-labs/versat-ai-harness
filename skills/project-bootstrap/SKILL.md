@@ -32,3 +32,5 @@ Create one reviewable bootstrap change rather than assembling a project manually
 Read [references/project-lifecycle.md](references/project-lifecycle.md) when orchestrating the complete corporate bootstrap sequence.
 
 Apply the index-resolved Testing Standard and the [visibility-specific composition procedure](../../project-templates/artifacts/validation/README.md#compose-by-visibility). Use the declared repository visibility and compare it with the actual target before reporting verified setup. Keep unknown remote facts explicit.
+
+For a project with an established product version, offer adoption of the [reviewed product release contract](../../scripts/release/README.md) with a compatible exact provider. Record its product remote, version fields and visibility-specific checks in the bootstrap PR.
