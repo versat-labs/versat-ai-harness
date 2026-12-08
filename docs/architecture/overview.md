@@ -180,3 +180,7 @@ The advisory documentation validator reads two Git commits without reading worki
 ## Private consumer project validation
 
 [ADR-0024](../decisions/0024-private-local-pre-pr-validation.md) qualifies the CI requirements above for private consumers. Visibility determines composition. The pre-PR execution adapter observes GitHub refs, verifies the provider, checks the reference environment and executes the full quality and suite path. The candidate verifier compares a bounded, sanitized report with the approved plan, committed archive and observed revisions. Raw attempts remain private. Public hosted checks and independent evidence retain their own authorities.
+
+## Product release operations
+
+The operator CLI renders product versions and notes from a reviewed Git base. Quality, archive selection and private candidate verification reuse the release classifier. The exact provider supplies consumer policy, while repository identity, version fields, checks and publication belong to the selected product. Publication binds the annotated tag to the independently reviewed merge. [ADR-0025](../decisions/0025-routine-product-releases.md)

@@ -90,6 +90,7 @@ skill_names=(
   "project-maintenance"
   "sifen-electronic-documentation"
   "github-issue-creation"
+  "project-release"
 )
 
 for skill_name in "${skill_names[@]}"; do

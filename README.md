@@ -26,7 +26,7 @@ For developers, reviewers and maintainers, including external contributors. Main
 
 ## Public repository
 
-The Harness is distributed under Apache-2.0. Version 0.6.0 adds local pre-PR validation for private projects, PR documentation reports, and translation checks for published content.
+The Harness is distributed under Apache-2.0.
 
 Main protection and the internal PR control test have been verified. Private Vulnerability Reporting is enabled; external fork/CI behavior, security-report receipt/confidentiality and native Plugin installation/update/recovery remain pending. The opening write pause has ended; ordinary work follows protected PRs.
 
@@ -36,7 +36,7 @@ Main protection and the internal PR control test have been verified. Private Vul
 
 ## Current state and adoption
 
-The Codex and Claude catalogs select `v0.6.0`. Check [GitHub Releases](https://github.com/versat-labs/versat-ai-harness/releases) for published tags and release notes. Each consumer project adopts its chosen version explicitly.
+Find the selected Harness version in the catalogs and its published notes in GitHub Releases. Each consumer explicitly adopts its chosen provider. [GitHub Releases](https://github.com/versat-labs/versat-ai-harness/releases) · [Release a product](docs/user-docs/guides/product-release.md)
 
 Install in Claude Code:
 

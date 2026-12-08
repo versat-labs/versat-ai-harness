@@ -1,27 +1,37 @@
-# Release scripts
+# Product release operations
 
-Release automation must validate semantic versions, changelog state, Plugin manifests, marketplace references and release provenance.
+Use a complete, current Git checkout, the reviewed provider's validation Python environment, Git and authenticated GitHub CLI. Fetch the target, tags and PR commits before preview or publication. The operator needs PR and branch access for preparation, read access to reviews and applicable checks, and tag and release authority for publication. Existing pushes never trigger this CLI.
 
-The repository root is the Plugin artifact; release automation does not build or maintain a copied distribution tree. Before creating a tag, it must confirm that:
+```sh
+python -B "$provider/scripts/release/release.py" preview --root "$product"
+python -B "$provider/scripts/release/release.py" prepare --root "$product" --version 2.4.0
+python -B "$provider/scripts/release/release.py" publish --root "$product" --pr 42
+```
 
-- `VERSION`, `plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json` and `project-templates/base/.versat/standards.lock` (`harness.version`) contain the same semantic version;
-- `.agents/plugins/marketplace.json` (Codex) and `.claude-plugin/marketplace.json` (Claude) select the same exact `v<VERSION>` Git reference;
-- repository and Plugin validation pass;
-- the release commit contains the canonical Standards, SDD, templates, schemas and validators used by its Skills.
+The Harness uses its canonical GitHub identity and root package. For a consumer, review an exact compatible provider and the following example as `.versat/release.yaml`. Substitute the product's own existing GitHub repository, target branch, established stable version, changelog and fields. Start from an identifiable published product release. A provider published before this feature, including Harness v0.6.0, needs reviewed adoption first.
 
-## Release order
+```yaml
+schema_version: 1
+repository: example/billing
+branch: main
+tag_pattern: 'v{version}'
+changelog: CHANGELOG.md
+fields:
+  - {path: package.json, keys: [version]}
+  - {path: package-lock.json, keys: [version]}
+  - {path: package-lock.json, keys: [packages, '', version]}
+```
 
-Catalogs on main reference the release tag before it exists, because the tag is created on the reviewed merge commit:
+For a private ledger product use its own repository and a single `- {path: VERSION}` field for a plain text version. Read visibility from its project manifest. Keep the existing suites and any independent service checks. Restore the old contract, wrapper and exact provider pin together through reviewed maintenance if rollback is needed.
 
-1. Prepare the version, catalogs and a dated CHANGELOG section in the release PR; pass required CI and review.
-2. Merge the PR.
-3. Immediately create the annotated tag `v<VERSION>` on the merge commit and the GitHub release whose notes are the CHANGELOG section. Tag administration is reserved to administrators by the public GitHub policy.
-4. Record what was actually observed: tag target, Claude marketplace add/install of the new version, and whether existing ChatGPT/Codex and Claude installations offer or apply it. Record anything not observed as unverified.
+Public products run their normal hosted checks. For private products use the reviewed reference machine on the prepared head. Share the sanitized report and digest in the restricted review channel. Reverify the report on the independently observed open PR. The independent reviewer includes the verified digest on its own line in the final approval as `candidate-report-sha256: <digest>`. Supply the same report to publication after merge.
 
-Between steps 2 and 3, main-tracking catalogs point to a missing tag and existing installations keep their previous version. If the tag cannot be created promptly, revert the catalog references in a follow-up PR. Never move or recreate a published tag; fix a defective release with a new patch version.
+```sh
+bash scripts/validate/run.sh --pre-pr --target origin/main --release
+bash scripts/validate/run.sh --pre-pr --target origin/main --release --pr 42 --candidate-report "$report"
+python -B "$provider/scripts/release/release.py" publish --root "$product" --pr 42 --candidate-report "$report"
+```
 
-Release automation must never rewrite consumer repositories directly. It proposes exact version updates through reviewable changes.
+Preview reads GitHub and local Git history and returns JSON with a diff. An optional local `--feature-plan file.json` accepts an array of records with string fields `source`, `audience`, `benefit`, `first_action`, `availability`, `channel` and `decision` (notes-only, guidance, defer or draft). Compare each source and availability with the tracked notes before preparing. The feature plan appears only in local preview output.
 
-## Commit parsing
-
-Before adding changelog generation or version inference from commits, implement the compatibility contract in the canonical [Git Standard](../../standards/core/git.md). A stock Conventional Commits parser cannot be assumed to recognize Versat's leading Shortcut marker. Parser support must preserve Story traceability and breaking-change information. No commit-driven release automation is implemented by this change.
+Preparation stages a dedicated PR from an isolated checkout. Resolve a conflicting candidate or changed base through review, then regenerate from the current base. After independent review and the normal merge, publish from the merged PR number. An interrupted publication resumes by verifying the existing tag and release. If the Harness catalog's reviewed tag cannot be published promptly, revert the catalog selection through a follow-up PR. Record installation separately. Correct a defective published release with a subsequent version. See the [maintainer guide](../../docs/user-docs/guides/product-release.md).

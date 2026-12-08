@@ -103,3 +103,5 @@ Already merged legacy dossiers may be relocated administratively to archive stor
 ## Private consumer delivery
 
 For private projects adopting the visibility policy, the [local pre-PR procedure](../docs/guides/project-validation.md#private-pre-pr-validation) supplies the final automated project results. Apply it in place of the hosted project job described above. Bind the reviewed archive to the current head and target tip. Preserve independent service and human evidence. A previous CI-bound plan follows the existing revision gates before local results can satisfy it.
+
+A dedicated product release PR can package previously delivered work without a version-only dossier when the complete Git delta matches the reviewed release transformation. The archive validator still checks existing dossiers and legacy inventory. A functional edit or a release contract change follows ordinary planning and archival. See the [Git standard](../standards/core/git.md).

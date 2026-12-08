@@ -6,6 +6,10 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ## [Unreleased]
 
+### Added
+
+- Add on-demand releases for the Harness and opted-in consumer products. Preview merged work, prepare an exact version PR, and publish its annotated tag after independent review and validation (ADR-0025).
+
 ### Release preparation
 
 - The Codex and Claude catalogs target v0.6.0. Installation from these catalogs requires the annotated release tag on the reviewed merge commit.

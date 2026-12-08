@@ -28,6 +28,9 @@ CHANGE_ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DIGEST = re.compile(r"^[a-f0-9]{64}$")
 SCHEMA_ROOT = Path(__file__).resolve().parents[2] / "sdd" / "schemas"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
+from eligibility import eligible  # noqa: E402
+
 from sdd_inputs import input_digest, changed_archives, changed_dossiers  # noqa: E402 - resolve modules from the pinned provider tree
 import sdd_assurance  # noqa: E402 - resolve modules from the pinned provider tree
 
@@ -891,7 +894,7 @@ class RepositoryValidator:
                     )
                 except (OSError, ValueError) as exc:
                     self.add("BASELINE", str(exc), self.root)
-            if not self.archive_required:
+            if not self.archive_required and not eligible(self.root, self.baseline):
                 self.add(
                     "ARCHIVE_SELECTION",
                     "No affected dossier selected; declare the delivery change before PR submission",
@@ -968,14 +971,9 @@ def validate_repository(
             identity = yaml.load(manifest.read_text(), Loader=UniqueKeyLoader)
             visibility = identity["project"]["visibility"]
             if visibility == "private":
-                if (
-                    not change_id
-                    or not candidate_report
-                    or not observed_refs
-                    or not all(observed_refs)
-                ):
+                if not candidate_report or not observed_refs or not all(observed_refs):
                     raise ValueError(
-                        "Private delivery requires a candidate report, selected change and observed PR refs"
+                        "Private delivery requires a candidate report and observed PR refs"
                     )
                 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "testing"))
                 import candidate
