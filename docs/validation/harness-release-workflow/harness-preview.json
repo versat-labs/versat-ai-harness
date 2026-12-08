@@ -1,0 +1,27 @@
+{
+  "repository": "versat-labs/versat-ai-harness",
+  "branch": "main",
+  "visibility": "public",
+  "base": "933a1e59ee8ad6d4cec330f1b801cc4f8ce71d3c",
+  "previous": "v0.6.0",
+  "open_pr": null,
+  "commits": [
+    "Merge product delivery"
+  ],
+  "pulls": [
+    {
+      "number": 7,
+      "title": "Export receipts",
+      "url": "https://github.com/versat-labs/versat-ai-harness/pull/7"
+    }
+  ],
+  "notes": "### Added\n\n- Maintainers can export review receipts with the new export command.",
+  "recommendation": "0.7.0",
+  "reason": "Reviewed notes add functionality",
+  "status": "ready",
+  "version": "0.7.0",
+  "date": "2026-12-08",
+  "diff": "--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-0.6.0\n+0.7.0\n--- a/plugin.json\n+++ b/plugin.json\n@@ -1,7 +1,7 @@\n {\n   \"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\",\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.6.0\",\n+  \"version\": \"0.7.0\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/.codex-plugin/plugin.json\n+++ b/.codex-plugin/plugin.json\n@@ -1,6 +1,6 @@\n {\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.6.0\",\n+  \"version\": \"0.7.0\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/.claude-plugin/plugin.json\n+++ b/.claude-plugin/plugin.json\n@@ -1,6 +1,6 @@\n {\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.6.0\",\n+  \"version\": \"0.7.0\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/project-templates/base/.versat/standards.lock\n+++ b/project-templates/base/.versat/standards.lock\n@@ -1,6 +1,6 @@\n schema_version: 1\n harness:\n-  version: 0.6.0\n+  version: 0.7.0\n   commit: unresolved\n resolved_at: unresolved\n standards: []\n--- a/.agents/plugins/marketplace.json\n+++ b/.agents/plugins/marketplace.json\n@@ -9,7 +9,7 @@\n       \"source\": {\n         \"source\": \"url\",\n         \"url\": \"https://github.com/versat-labs/versat-ai-harness.git\",\n-        \"ref\": \"v0.6.0\"\n+        \"ref\": \"v0.7.0\"\n       },\n       \"policy\": {\n         \"installation\": \"AVAILABLE\",\n--- a/.claude-plugin/marketplace.json\n+++ b/.claude-plugin/marketplace.json\n@@ -12,7 +12,7 @@\n       \"source\": {\n         \"source\": \"github\",\n         \"repo\": \"versat-labs/versat-ai-harness\",\n-        \"ref\": \"v0.6.0\"\n+        \"ref\": \"v0.7.0\"\n       }\n     }\n   ]\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -6,13 +6,11 @@\n \n ## [Unreleased]\n \n+## [0.7.0] - 2026-12-08\n+\n ### Added\n \n - Maintainers can export review receipts with the new export command.\n-\n-### Release preparation\n-\n-- The Codex and Claude catalogs target v0.6.0. Installation from these catalogs requires the annotated release tag on the reviewed merge commit.\n \n ## [0.6.0] - 2026-12-07\n \n",
+  "previous_branch": null,
+  "features": []
+}

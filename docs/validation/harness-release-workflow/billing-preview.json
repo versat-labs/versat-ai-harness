@@ -1,0 +1,27 @@
+{
+  "repository": "example/billing",
+  "branch": "main",
+  "visibility": "private",
+  "base": "eae62dfcb0e10de0209130d657aafa2b00515933",
+  "previous": "bill-2.3.4",
+  "open_pr": null,
+  "commits": [
+    "Merge product delivery"
+  ],
+  "pulls": [
+    {
+      "number": 7,
+      "title": "Export receipts",
+      "url": "https://github.com/example/billing/pull/7"
+    }
+  ],
+  "notes": "### Added\n\n- Finance operators can enable overdue alerts after their pilot flag is enabled.\n- Customers can download a receipt from their invoice.\n- Improve legacy search.",
+  "recommendation": "2.4.0",
+  "reason": "Reviewed notes add functionality",
+  "status": "ready",
+  "version": "2.4.0",
+  "date": "2026-12-08",
+  "diff": "--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-2.3.4\n+2.4.0\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,4 +1,6 @@\n ## [Unreleased]\n+\n+## [2.4.0] - 2026-12-08\n \n ### Added\n \n",
+  "previous_branch": null,
+  "features": []
+}

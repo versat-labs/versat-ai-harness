@@ -1,0 +1,7 @@
+{
+  "repository": "versat-labs/versat-ai-harness",
+  "base": "933a1e59ee8ad6d4cec330f1b801cc4f8ce71d3c",
+  "head": "f0a4abbc58868d2f32a8805829de188d97baa803",
+  "version": "0.7.0",
+  "pr": "https://github.com/versat-labs/versat-ai-harness/pull/42"
+}
