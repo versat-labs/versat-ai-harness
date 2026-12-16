@@ -30,6 +30,18 @@ bash scripts/validate/run.sh --pre-pr --target origin/main --change example-chan
 
 [Technical procedure](../../guides/project-validation.md#private-pre-pr-validation)
 
+## Database migrations
+
+When a service owns persistent changes, review an exact provider and update its Standards lock. Follow the [setup](../../guides/project-validation.md#database-migrations) to verify the baseline and register the service. From the consumer root, check a new entry in `.versat/migrations/orders.json` against the trusted base and candidate commits.
+
+```sh
+"$PYTHON" "$VERSAT_HARNESS_ROOT/validators/migrations/validate.py" --root . --base "$BASE_OID" --candidate "$CANDIDATE_OID" --service orders --expect-change
+```
+
+A structural pass lists `address-v2` under `appended`. A declared change without a new entry fails with `migration-required`. Reject a direct rename during review. Removing the old field in the same release as its expansion gives `premature-contract`. If evidence is unavailable, restore the Git history and rerun.
+
+For a table, add a delivery column. For a document, add a nested address field. In both cases rehearse old and new reads and writes on your engine, resume an interrupted backfill and reconcile concurrent edits. The consumer pipeline verifies the release and target before applying pending changes under exclusive access. Keep application rollback safe until old clients and rollback versions retire. Only then authorize removal in a later release with verified recovery. On partial failure stop, reconcile the stored state and correct forward or restore with intervening writes preserved. A structural pass alone cannot authorize deployment.
+
 ## References
 
 - [Project validation (English)](../../guides/project-validation.md)

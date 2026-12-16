@@ -368,6 +368,36 @@ class ConsumerTests(unittest.TestCase):
 
 
 class ProviderContractTests(unittest.TestCase):
+    def test_migration_policy_follows_ownership_without_engine_registration(self):
+        path = "core/database-migrations.md"
+        index = yaml.safe_load((PACKAGE / "standards/index.yaml").read_text())
+        self.assertEqual(index["core"]["always"].count(path), 1)
+        previous = self.package.parent / "previous"
+        core = deepcopy(index["core"])
+        core["always"].remove(path)
+        snapshot(previous, {"core": core})
+        self.lock.write_text(yaml.safe_dump(make_lock(previous, self.identity)))
+        snapshot(self.package)
+        self.assertNotIn(path, provider.verify(self.root, previous)["standards"])
+        with self.assertRaises(ValueError):
+            provider.verify(self.root, self.package)
+        for profile in index["profiles"]:
+            for level in index["criticality"]:
+                for tech in ([], ["python"], ["python", "fastapi", "postgres"]):
+                    with self.subTest(profile=profile, level=level, tech=tech):
+                        self.identity["technologies"] = tech
+                        self.identity["project"].update(
+                            profile=profile, criticality=level
+                        )
+                        self.project.write_text(yaml.safe_dump(self.identity))
+                        self.pin()
+                        paths = provider.verify(self.root, self.package)["standards"]
+                        self.assertEqual(paths.count(path), 1)
+                        self.assertEqual(
+                            "technologies/postgres.md" in paths, "postgres" in tech
+                        )
+        self.assertFalse((self.root / ".versat/migrations").exists())
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

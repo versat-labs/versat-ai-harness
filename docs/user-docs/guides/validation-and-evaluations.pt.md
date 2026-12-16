@@ -30,6 +30,18 @@ bash scripts/validate/run.sh --pre-pr --target origin/main --change example-chan
 
 [Procedimento técnico](../../guides/project-validation.md#private-pre-pr-validation)
 
+## Migrações de banco de dados
+
+Quando o serviço altera dados persistentes, revise uma versão exata do provedor e atualize o arquivo de bloqueio dos padrões. Siga a [configuração](../../guides/project-validation.md#database-migrations) para verificar o estado inicial e registrar o serviço. Na raiz do consumidor, confira uma nova entrada de `.versat/migrations/orders.json` com os commits de referência e candidato verificados.
+
+```sh
+"$PYTHON" "$VERSAT_HARNESS_ROOT/validators/migrations/validate.py" --root . --base "$BASE_OID" --candidate "$CANDIDATE_OID" --service orders --expect-change
+```
+
+Se a verificação estrutural passar, `appended` incluirá `address-v2`. Uma mudança declarada sem nova entrada gera `migration-required`. Rejeite a renomeação direta na revisão. Remover o campo antigo na mesma versão em que se adiciona o novo gera `premature-contract`. Se faltarem evidências, recupere o histórico Git e repita a verificação.
+
+Em uma tabela, adicione uma coluna de entrega. Em um documento, adicione um campo de endereço aninhado. Nos dois casos, teste leituras e gravações das duas versões no motor escolhido, retome uma migração de dados interrompida e reconcilie edições concorrentes. O pipeline do consumidor verifica a versão e o destino antes de aplicar as mudanças pendentes com acesso exclusivo. Mantenha a reversão da aplicação segura até retirar os clientes antigos e as versões de retorno. Só então autorize a remoção em uma versão posterior, com recuperação testada. Em caso de falha parcial, pare, confira o estado persistido e aplique uma correção ou restaure os dados preservando as gravações posteriores. A validação estrutural sozinha não autoriza o deploy.
+
 ## Referências
 
 - [Project validation (inglês)](../../guides/project-validation.md)

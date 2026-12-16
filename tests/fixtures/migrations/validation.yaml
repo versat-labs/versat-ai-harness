@@ -1,0 +1,25 @@
+schema_version: 1
+required_suites: [unit, orders-history, orders-rehearsal]
+suites:
+  - id: unit
+    kind: tests
+    argv: ['{python}', -m, unittest, discover, -s, tests]
+    cwd: .
+    timeout_seconds: 300
+    result: unittest
+  - id: orders-history
+    kind: check
+    argv: ['{python}', scripts/check_orders.py, '{harness_root}']
+    environment: [BASE_OID, CANDIDATE_OID, ORDERS_CHANGED]
+    cwd: .
+    timeout_seconds: 120
+    result: exit-code
+  - id: orders-rehearsal
+    kind: tests
+    argv: ['{python}', -m, unittest, discover, -s, rehearsals]
+    cwd: .
+    timeout_seconds: 300
+    result: unittest
+inputs:
+  include: [.versat/validation.yaml, .versat/standards.lock, .versat/project.yaml, .versat/migrations, scripts, src, tests, orders, rehearsals]
+  exclude: []

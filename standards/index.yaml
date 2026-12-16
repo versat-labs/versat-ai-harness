@@ -12,6 +12,7 @@ core:
     - core/contribution.md
     - core/coding.md
     - core/testing.md
+    - core/database-migrations.md
     - core/observability.md
 
 profiles:

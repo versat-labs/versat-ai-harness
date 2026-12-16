@@ -6,6 +6,10 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ## [Unreleased]
 
+### Added
+
+- Verify service migration histories across database engines with a read-only Git comparison. Adopt the shared [migration policy](standards/core/database-migrations.md) through a reviewed provider and lock update. Consumers keep their own execution tools.
+
 ## [0.7.0] - 2026-12-16
 
 ### Breaking changes
