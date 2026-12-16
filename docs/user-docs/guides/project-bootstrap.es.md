@@ -2,7 +2,9 @@
 
 [English](project-bootstrap.md) | [Português](project-bootstrap.pt.md) | [Español](project-bootstrap.es.md)
 
-Usa bootstrap para un proyecto nuevo o vacío. Proporciona propósito, responsable, perfil, dominio, criticidad, tecnologías y proveedor exacto del Harness. Los repositorios existentes con contenido usan mantenimiento.
+Usa bootstrap para un proyecto nuevo o vacío. Proporciona propósito, responsable, perfil, visibilidad, criticidad, tecnologías y proveedor exacto del Harness. Los repositorios existentes con contenido usan mantenimiento.
+
+El bootstrap genera el manifiesto del proyecto en la versión 2 y el lock en la versión 1. Registra el contexto de negocio en la descripción general del producto. El proveedor selecciona las reglas comunes, de perfil, tecnologías y criticidad. Para proyectos existentes, consulta la [guía de migración](project-maintenance.es.md#actualizar-al-esquema-2-del-proyecto).
 
 ## Pruébalo
 

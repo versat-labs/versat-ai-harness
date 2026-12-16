@@ -20,6 +20,22 @@ Expect a reviewable difference covering Standards snapshots, templates, capabili
 
 If no target is supplied, resolve it before modifying pins; never use latest. Surface conflicts instead of overwriting them. Roll back configuration and provider references together, then run the restored original suite.
 
+## Upgrade to project schema 2
+
+Keep the previous provider and files until you decide to upgrade. A project pinned to the old version can continue using it.
+
+1. Verify the previous checkout and save its exact version, commit, manifest, lock, snapshots and workflow pins. Review the controls below against actual project activities. Record where each applicable obligation is covered in project specifications or policies. Resolve gaps before switching.
+2. In one reviewed change, pin the target release and full commit. Set `schema_version: 2` in `.versat/project.yaml`, remove `project.domain` and preserve all other settings. Keep `internal` if it is the repository visibility.
+3. Regenerate the entire `.versat/standards.lock` in format 1. From the target version 2 index, include core, profile, all declared technologies and criticality. Record each distinct path once with its version and SHA-256 digest. Update snapshots and workflow pins together.
+4. From the clean target checkout, run `python scripts/testing/provider.py --root <consumer>`. Exit 0 confirms the selection. If exit 2 names the old field, revisit step 2. For a stale `domains/` path, repeat step 3. Run the project's full validation for its visibility. To roll back, restore the previous provider and all saved files together and rerun verification and the original suite.
+
+### Controls to review before upgrading
+
+- **Finance** — Keep calculations reproducible and independently reviewable. Require human approval for material transactions and external submissions. Retain audit records of inputs, rules, actor and outcome according to policy.
+- **Marketing** — Use approved sources for claims and brand assets. Record destination, audience, owner and correction or rollback procedure for publication. Respect consent and retention for personal data.
+- **Sales** — Preserve source, owner and access classification for customer and opportunity data. Apply approval, consent and rate limits to outreach. Trace commitments to approved terms.
+- **Customer success** — Restrict access to customer context and retain it only as needed. Define escalation criteria and owners for automated responses. Keep customer commitments traceable.
+
 ## Public GitHub security
 
 Use the exact provider's [security procedure](../../guides/public-repository-security.md). Stage assets with `python scripts/bootstrap/public_security.py --output /tmp/public-security-staging`, then run `python validators/security/validate.py --repository owner/repository --live --output /tmp/public-security-report.json` from that provider. Add `--project-root /absolute/consumer` for an installed consumer with a matching exact lock. Review configuration differences and preserve stronger checks and ownership conflicts; only authorized administrative operations apply them.

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "attempt": "bdaba15819c94abe97c67e3c529c6293",
+  "scope": "full",
+  "readiness": false,
+  "result": "fail",
+  "started_at": "2026-12-16T16:12:56.743787+00:00",
+  "selected_suites": [
+    "unit"
+  ],
+  "required_suites": [
+    "unit"
+  ],
+  "suites": [
+    {
+      "argv": [
+        "<python>",
+        "<fixture>/provider/scripts/testing/unittest_report.py",
+        "--report",
+        "<fixture>/erp/.versat/validation-runs/bdaba15819c94abe97c67e3c529c6293/unit/counts.json",
+        "--",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "<fixture>/erp",
+      "result": "fail",
+      "truncated": {
+        "stdout": false,
+        "stderr": false
+      },
+      "resolved_executable": "<python>",
+      "exit_code": 1,
+      "reason": "Invalid test report: No test cases executed (empty or all skipped)",
+      "duration_seconds": 0.078,
+      "process_reason": "exit",
+      "suite": "unit",
+      "started_at": "2026-12-16T16:12:56.765227+00:00",
+      "ended_at": "2026-12-16T16:12:56.842980+00:00"
+    }
+  ],
+  "input_digest_before": "f3003ae97eaeddd537f34c95ea80a90a25a77eaa2b7c8dd85c480be2a532bc66",
+  "configuration_digest": "1e44d30cbf71536b8f1560bb468230ec79d223284a4eaae1ad6952a2862b9781",
+  "provider_digest": "8baa254d4382877508a156abea09687696f4e0a3ea5f984184ddfbe8bb4084dc",
+  "provider_version": "0.6.0",
+  "environment": "macOS-26.5.2-arm64-arm-64bit; Python 3.11.4",
+  "execution": "local",
+  "input_digest_after": "f3003ae97eaeddd537f34c95ea80a90a25a77eaa2b7c8dd85c480be2a532bc66",
+  "ended_at": "2026-12-16T16:12:56.849522+00:00",
+  "fresh": true
+}

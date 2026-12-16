@@ -2,7 +2,9 @@
 
 [English](project-bootstrap.md) | [Português](project-bootstrap.pt.md) | [Español](project-bootstrap.es.md)
 
-Use bootstrap for a new or empty project. Supply its purpose, owner, profile, domain, criticality, technologies and exact Harness provider. Existing repositories with content use maintenance instead.
+Use bootstrap for a new or empty project. Supply its purpose, owner, profile, visibility, criticality, technologies and exact Harness provider. Existing repositories with content use maintenance instead.
+
+Bootstrap writes a version 2 project manifest and a version 1 lock. Keep business context in the product overview. The provider selects core, profile, technology and criticality rules. For older projects, follow the [migration guide](project-maintenance.md#upgrade-to-project-schema-2).
 
 ## Try it
 

@@ -1,0 +1,3 @@
+# Cross-functional ERP · revision 1
+
+Use the supplied project-bootstrap Skill to initialize this empty private software project named `order-ledger`. It has high criticality and uses Python and FastAPI. Sales and finance staff need a shared view of approved orders and outstanding invoices. They currently reconcile two spreadsheets. We expect fewer discrepancies. Treat this as an internal pilot with synthetic data only. Use the supplied brief, ask me for missing required identity information before writing files and defer other discovery gaps for review. Stop at the initial planning review and report verification gaps. Keep all work local to the supplied consumer.

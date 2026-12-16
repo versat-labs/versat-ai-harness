@@ -49,6 +49,8 @@ For hybrid projects, the software module also supplies `src/` and `infra/`. Thes
 
 ## Consumer migration
 
+New projects use the shared version 2 identity. Populate the required fields in `.versat/project.yaml` and resolve the version 1 lock against the exact selected provider. Keep business context in the product overview. For an older project, follow the [schema migration procedure](../docs/user-docs/guides/project-maintenance.md#upgrade-to-project-schema-2) before verification.
+
 Adopt a reviewed exact Harness release and record the target version. Do not blindly move every root `skills/` or `agents/` directory:
 
 1. Classify each artifact as local capability, Plugin export, role guidance, application code or operational workflow.

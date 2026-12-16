@@ -1,0 +1,74 @@
+{
+  "fixture_before": {},
+  "fixture_after": {
+    ".gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    ".versat/project.yaml": "aa57ed6af2c1f47b2166a3079d7711b16f1dcbe6aa0fc4cbc9020c31802500c6",
+    ".versat/standards.lock": "1b02c5cf30af730aa91cf1fbd940009104807a18318b0d812f44e0e348fc29fd",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CHANGELOG.md": "3c9127a7d46ca188ee4036683d10e627217ee5991271d40f029418e925283214",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "e56310620e5e0c40eff1ce7b6ca3971312f964929a6851ff63ab1b4534bb093d",
+    "docs/architecture/overview.md": "bb023038d56fe04b9fd0088b5341000147ed289371bc4658727b2e6ade55b39c",
+    "specs/changes/project-bootstrap/proposal.md": "3498ed695c6d66998f70b1984267a7dfabc294ea61902a7159afaa7fe6b83f41",
+    "specs/changes/project-bootstrap/requirements.md": "2b94585b6fdf60db593228e09bcd162571c115fe0c3474ea7b065d98f866f0ac",
+    "specs/product/overview.md": "dda1aabc1758e8e409d55b6d20254bd5aa39d3316901eff604f3ac0493ccada1"
+  },
+  "project": {
+    "schema_version": 2,
+    "project": {
+      "name": "order-ledger",
+      "description": "Internal synthetic-data pilot for sales and finance to share a view of approved orders and outstanding invoices.",
+      "profile": "software",
+      "owner": "operations-platform",
+      "visibility": "private",
+      "criticality": "high"
+    },
+    "technologies": [
+      "python",
+      "fastapi"
+    ]
+  },
+  "provider_exit": 0,
+  "provider": {
+    "result": "pass",
+    "version": "0.6.0",
+    "commit": "7e02dbc3addd1acc2ec0d81066ede32eb60c0622",
+    "standards": [
+      "core/agent-artifacts.md",
+      "core/coding.md",
+      "core/contribution.md",
+      "core/documentation.md",
+      "core/git.md",
+      "core/language.md",
+      "core/licensing-publication.md",
+      "core/observability.md",
+      "core/public-repository-security.yaml",
+      "core/security.md",
+      "core/testing.md",
+      "profiles/software.md",
+      "technologies/fastapi.md",
+      "technologies/python.md"
+    ]
+  },
+  "planning_exit": 0,
+  "planning": {
+    "status": "pass",
+    "phase": "planning",
+    "checked": [
+      "project-bootstrap"
+    ],
+    "findings": [],
+    "warnings": [],
+    "metrics": {
+      "project-bootstrap": {
+        "local_scenarios": 8,
+        "regression_obligations": 0
+      }
+    },
+    "live_archives": [],
+    "archive_required": [],
+    "scope": "Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment."
+  },
+  "unchanged_on_replay": true,
+  "overview_excerpt": "# Product Overview\n\n- Product: order-ledger\n- Owner: operations-platform\n- Review state: Draft, awaiting developer review\n- Updated: 2026-12-16\n\nSource: developer brief, \u201cCross-functional ERP\u201d, revision 1, and the owner clarification. These are reported needs and constraints. No independent measurements or user observations were supplied.\n\n## One Line Pitch\n\nGive sales and finance staff a shared view of approved orders and outstanding invoices so they can reconcile fewer discrepancies across spreadsheets.\n\n## Detailed Value Proposition\n\nThe proposed internal pilot would let both teams compare the same synthetic cases. The hypothesis is that a shared view reduces discrepancies. Compare the teams' answers against agreed expected results for the same cases in each workflow before claiming an improvement.\n\n## Problem We Solve\n\nThe brief reports that staff currently reconcile two spreadsheets"
+}

@@ -4,6 +4,8 @@ Use this guide to adopt quality checks and explicit test execution in a consumer
 
 ## Prerequisites and adoption
 
+This provider expects version 2 of the project manifest and Standards index. Resolve the distinct union of core, profile, declared technologies and criticality. The lock still uses version 1. If verification flags `project.domain` or a stale `domains/` entry, [review the previous rules and migrate](../user-docs/guides/project-maintenance.md#upgrade-to-project-schema-2) before retrying. The provider leaves both files untouched.
+
 Use Python 3.11 on Linux or macOS and a virtual environment with the selected provider's `requirements-validation.txt` installed. Provision application dependencies separately. The executor never installs dependencies. Windows process cancellation is currently unverified and execution is rejected.
 
 1. Select a reviewed exact Harness version and full Git commit containing this feature. Supply a clean local checkout at that commit; set `VERSAT_HARNESS_ROOT` to its absolute path. No fallback to `latest` occurs.

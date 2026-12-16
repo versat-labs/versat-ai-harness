@@ -4,10 +4,6 @@ Normative Versat AI Harness documents.
 
 ## Layers
 
-- `core/`: rules that always apply;
-- `profiles/`: rules by artifact type;
-- `domains/`: rules by business area;
-- `technologies/`: stack-specific rules;
-- `index.yaml`: declarative resolution of applicable combinations.
+The [version 2 index](index.yaml) selects core rules, the project profile, all declared technologies and the criticality level. A path selected by multiple layers appears once in the lock. Record applicable business obligations in project specifications or governing policies. See the [migration guide](../docs/user-docs/guides/project-maintenance.md#upgrade-to-project-schema-2).
 
 Use MUST, SHOULD and MAY to distinguish obligations, recommendations and permissions. Skills must consult these files and never maintain copies of the policies.

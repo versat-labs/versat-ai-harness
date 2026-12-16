@@ -36,12 +36,16 @@ Versat AI Harness is the governance runtime that connects agents, Enterprise Sta
 
 ## Context model
 
-Each project declares only its identity:
+Under [ADR-0026](../decisions/0026-remove-business-domains.md), the version 2 project manifest declares the identity and technology inputs. Business requirements belong in product specifications. Visibility determines validation and security procedures.
 
 ```yaml
+schema_version: 2
 project:
+  name: payment-review
+  description: Review payment discrepancies
   profile: agent
-  domain: finance
+  owner: operations
+  visibility: private
   criticality: high
 technologies:
   - python
@@ -50,10 +54,10 @@ technologies:
 The resolver uses `standards/index.yaml` to compose:
 
 ```text
-core + profile + domain + technologies + criticality
+core + profile + technologies + criticality
 ```
 
-The exact resolved versions are recorded in `.versat/standards.lock`. Consumers do not manually select standards packages and do not silently follow `latest`.
+The version 2 index contributes each selected path once. The exact resolved versions are recorded in `.versat/standards.lock`. Consumers do not manually select standards packages and do not silently follow `latest`.
 
 ## Package boundary
 

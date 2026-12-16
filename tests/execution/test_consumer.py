@@ -1,4 +1,5 @@
-import hashlib
+from copy import deepcopy
+from provider_fixture import make_lock, snapshot, verify_cli
 import json
 import os
 from pathlib import Path
@@ -118,73 +119,20 @@ class ConsumerTests(unittest.TestCase):
             )
 
     def prepare_locked_provider(self, package):
-        for name in [
-            "standards",
-            "schemas",
-            "scripts/testing",
-            "scripts/release",
-            "scripts/validate",
-            "validators",
-            "sdd",
-        ]:
-            shutil.copytree(PACKAGE / name, package / name)
-        shutil.copy(PACKAGE / "VERSION", package / "VERSION")
-
-        def git(*args):
-            return subprocess.check_output(
-                ["git", "-C", str(package), *args], text=True
-            ).strip()
-
-        git("init", "-q")
-        git("add", ".")
-        git(
-            "-c",
-            "user.name=Synthetic",
-            "-c",
-            "user.email=fixture@example.invalid",
-            "-c",
-            "commit.gpgsign=false",
-            "commit",
-            "-qm",
-            "Synthetic provider",
-        )
+        snapshot(package)
         identity = {
-            "schema_version": 1,
+            "schema_version": 2,
             "project": {
                 "name": "fixture",
                 "description": "Synthetic consumer",
                 "profile": "software",
-                "domain": "finance",
                 "owner": "Synthetic",
                 "visibility": "private",
                 "criticality": "medium",
             },
             "technologies": ["python"],
         }
-        index = yaml.safe_load((package / "standards/index.yaml").read_text())
-        paths = set(
-            index["core"]["always"]
-            + index["profiles"]["software"]
-            + index["domains"]["finance"]
-            + index["criticality"]["medium"]
-            + index["technologies"]["python"]
-        )
-        version = (package / "VERSION").read_text().strip()
-        lock = {
-            "schema_version": 1,
-            "harness": {"version": version, "commit": git("rev-parse", "HEAD")},
-            "resolved_at": "synthetic-fixture",
-            "standards": [
-                {
-                    "path": p,
-                    "version": version,
-                    "digest": hashlib.sha256(
-                        (package / "standards" / p).read_bytes()
-                    ).hexdigest(),
-                }
-                for p in sorted(paths)
-            ],
-        }
+        lock = make_lock(package, identity)
         (self.root / ".versat/project.yaml").write_text(yaml.safe_dump(identity))
         (self.root / ".versat/standards.lock").write_text(yaml.safe_dump(lock))
         self.assertEqual(provider.verify(self.root, package)["result"], "pass")
@@ -417,3 +365,198 @@ class ConsumerTests(unittest.TestCase):
             (package / "standards/core/testing.md").write_text("changed")
             with self.assertRaises(ValueError):
                 provider.verify(self.root, package)
+
+
+class ProviderContractTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name) / "consumer"
+        self.package = Path(temp.name) / "provider"
+        shutil.copytree(PACKAGE / "project-templates/base", self.root)
+        self.project = self.root / ".versat/project.yaml"
+        self.lock = self.root / ".versat/standards.lock"
+        self.identity = yaml.safe_load(self.project.read_text())
+
+    def pin(self):
+        lock = make_lock(self.package, self.identity)
+        self.lock.write_text(yaml.safe_dump(lock))
+        return lock
+
+    def test_shipped_base_and_overlapping_technologies(self):
+        snapshot(self.package)
+        index = yaml.safe_load((self.package / "standards/index.yaml").read_text())
+        self.assertEqual(index["schema_version"], 2)
+        self.assertNotIn("domains", index)
+        self.assertFalse(list((self.package / "standards/domains").glob("*.md")))
+        self.assertEqual(self.identity["technologies"], [])
+        self.assertEqual(self.identity["schema_version"], 2)
+        self.assertNotIn("domain", self.identity["project"])
+        for tech in ([], ["python", "fastapi"], ["fastapi", "python"]):
+            if tech:
+                self.identity["technologies"] = tech
+                self.project.write_text(yaml.safe_dump(self.identity))
+            lock = self.pin()
+            result = verify_cli(self.package, self.root)
+            self.assertEqual(
+                result["standards"], [s["path"] for s in lock["standards"]]
+            )
+            self.assertEqual(result["standards"].count("core/observability.md"), 1)
+            if tech:
+                self.assertEqual(result["standards"].count("technologies/python.md"), 1)
+                self.assertIn("technologies/fastapi.md", result["standards"])
+            else:
+                self.assertEqual(
+                    self.project.read_bytes(),
+                    (
+                        PACKAGE / "project-templates/base/.versat/project.yaml"
+                    ).read_bytes(),
+                )
+
+    def test_composed_profiles_share_identity(self):
+        from jsonschema import Draft202012Validator
+
+        templates = PACKAGE / "project-templates"
+        schema = yaml.safe_load((PACKAGE / "schemas/project.schema.yaml").read_text())
+        index = yaml.safe_load((PACKAGE / "standards/index.yaml").read_text())
+        self.assertEqual(
+            set(index["profiles"]),
+            set(schema["properties"]["project"]["properties"]["profile"]["enum"]),
+        )
+        for profile in index["profiles"]:
+            with self.subTest(profile=profile):
+                target = self.root.parent / profile
+                shutil.copytree(templates / "base", target)
+                modules = [profile]
+                if profile == "hybrid":
+                    composition = yaml.safe_load(
+                        (templates / "hybrid/composition.yaml").read_text()
+                    )
+                    self.assertEqual(
+                        composition["extends"], ["base", "software", "agent"]
+                    )
+                    modules = composition["extends"][1:]
+                for module in modules:
+                    overlay = templates / module
+                    structure = yaml.safe_load((overlay / "structure.yaml").read_text())
+                    self.assertEqual(structure["extends"], ["base"])
+                    for folder in structure["directories"]:
+                        (target / folder).mkdir(parents=True, exist_ok=True)
+                    shutil.copytree(
+                        overlay,
+                        target,
+                        dirs_exist_ok=True,
+                        ignore=shutil.ignore_patterns("structure.yaml"),
+                    )
+                self.assertEqual(
+                    (target / ".versat/project.yaml").read_bytes(),
+                    self.project.read_bytes(),
+                )
+                identity = yaml.safe_load((target / ".versat/project.yaml").read_text())
+                identity["project"]["profile"] = profile
+                Draft202012Validator(schema).validate(identity)
+                if profile == "hybrid":
+                    self.assertTrue((target / "src").is_dir())
+                    self.assertTrue((target / ".agents/skills").is_dir())
+
+    def test_invalid_identity(self):
+        snapshot(self.package)
+        self.pin()
+        for field, value, reason in [
+            ("domain", "finance", "obsolete project.domain"),
+            ("profile", "other", "profile"),
+            ("criticality", "other", "criticality"),
+            ("unexpected", True, "unexpected"),
+            ("owner", None, "owner"),
+        ]:
+            with self.subTest(field=field):
+                identity = deepcopy(self.identity)
+                if value is None:
+                    del identity["project"][field]
+                else:
+                    identity["project"][field] = value
+                self.project.write_text(yaml.safe_dump(identity))
+                self.assertIn(
+                    reason, verify_cli(self.package, self.root, 2)["reason"].lower()
+                )
+        for overrides, reason in [
+            ({"schema_version": 1}, "schema_version"),
+            ({"technologies": ["missing"]}, "technologies/missing"),
+        ]:
+            self.project.write_text(yaml.safe_dump(self.identity | overrides))
+            self.assertIn(reason, verify_cli(self.package, self.root, 2)["reason"])
+
+    def test_wrong_index(self):
+        for i, update in enumerate(({"schema_version": 1}, {"domains": {}})):
+            self.package = self.package.parent / f"provider-{i}"
+            snapshot(self.package, update)
+            self.pin()
+            self.assertIn(
+                "index version 2", verify_cli(self.package, self.root, 2)["reason"]
+            )
+
+    def test_invalid_pin_or_lock_blocks_wrapper(self):
+        snapshot(self.package)
+        original = self.pin()
+        first = original["standards"][0]
+        shutil.copytree(
+            PACKAGE / "project-templates/artifacts/validation/python",
+            self.root,
+            dirs_exist_ok=True,
+        )
+        sentinel = self.root / "suite-started"
+        (self.root / "tests").mkdir()
+        (self.root / "src").mkdir()
+        (self.root / "tests/test_sentinel.py").write_text(
+            "import unittest\nfrom pathlib import Path\n"
+            "class Sentinel(unittest.TestCase):\n"
+            "    def test_started(self):\n"
+            "        Path('suite-started').touch()\n"
+        )
+
+        def wrapper():
+            return subprocess.run(
+                ["bash", "scripts/validate/run.sh", "--suite", "unit"],
+                cwd=self.root,
+                env=dict(
+                    os.environ,
+                    PYTHON=sys.executable,
+                    VERSAT_HARNESS_ROOT=str(self.package),
+                ),
+                capture_output=True,
+                text=True,
+            )
+
+        def blocked(lock, reason):
+            self.lock.write_text(yaml.safe_dump(lock))
+            run = wrapper()
+            self.assertEqual(run.returncode, 2, (run.stdout, run.stderr))
+            report = json.loads(run.stdout)
+            self.assertEqual(report["result"], "unverified")
+            self.assertIn(reason, report["reason"])
+            self.assertFalse(sentinel.exists())
+            self.assertFalse((self.root / ".versat/validation-runs").exists())
+
+        for key, value, reason in [
+            ("commit", "unresolved", "full commit"),
+            ("commit", "0" * 40, "locked commit"),
+            ("version", "999.0.0", "provider version"),
+        ]:
+            blocked(original | {"harness": original["harness"] | {key: value}}, reason)
+        rows = original["standards"]
+        for invalid, reason in [
+            (rows[1:], "index resolution"),
+            (rows + [first | {"path": "profiles/library.md"}], "index resolution"),
+            (rows + [first], "Duplicate"),
+            (rows + [first | {"digest": "0" * 64}], "index resolution"),
+            (rows + [first | {"path": "domains/sales.md"}], "domains/sales.md"),
+            ([first | {"version": "999.0.0"}] + rows[1:], first["path"]),
+            ([first | {"digest": "0" * 64}] + rows[1:], first["path"]),
+        ]:
+            blocked(original | {"standards": invalid}, reason)
+        (self.package / "dirty").touch()
+        blocked(original, "must be clean")
+        (self.package / "dirty").unlink()
+        valid = wrapper()
+        self.assertEqual(valid.returncode, 0, (valid.stdout, valid.stderr))
+        self.assertTrue(sentinel.exists())

@@ -6,6 +6,10 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ## [Unreleased]
 
+### Breaking changes
+
+- Project manifests and the Standards index now use schema version 2. Bootstrap and verification no longer select business domains. Before switching providers, [review the retired rules and migrate](docs/user-docs/guides/project-maintenance.md#upgrade-to-project-schema-2) the manifest and exact lock together. The lock format remains version 1. Existing provider pins and visibility settings stay unchanged.
+
 ### Added
 
 - Add on-demand releases for the Harness and opted-in consumer products. Preview merged work, prepare an exact version PR, and publish its annotated tag after independent review and validation (ADR-0025).

@@ -1,0 +1,81 @@
+{
+  "fixture_before": {},
+  "fixture_after": {
+    ".gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    ".versat/project.yaml": "552e224229cfde6b00865c3845e4a218e12a20ad367c572d4e1592c9eca9838b",
+    ".versat/standards.lock": "86d6c53baf083b18d0f1e1c343d23e6e2a48f0ff97d1c41a695e8d10c04be60a",
+    ".versat/validation-runs/bdaba15819c94abe97c67e3c529c6293/result.json": "767ba7b6bfd3656bbb5175ebd9e91606f3144c775164affcc515530c8b9c3586",
+    ".versat/validation-runs/bdaba15819c94abe97c67e3c529c6293/unit/counts.json": "699e07922e02ee925d33ddc5c562388716647359804381584e2d2a0a9e3656cf",
+    ".versat/validation-runs/bdaba15819c94abe97c67e3c529c6293/unit/stderr.txt": "0022ee81eaae586301bd919619db568337b011018f4f635ccdae17bcdd457edb",
+    ".versat/validation-runs/bdaba15819c94abe97c67e3c529c6293/unit/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".versat/validation.yaml": "1e44d30cbf71536b8f1560bb468230ec79d223284a4eaae1ad6952a2862b9781",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CHANGELOG.md": "d16a4f1a6d7ca7c06aeef8a6d667e29ce725a3e6b644a45c7a56858fd71f0b94",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "aa5ac3644a13a0c2bd4e4560e921c860fc3759d8ae27661e8e8dbcd3321aa234",
+    "docs/architecture/overview.md": "2b44af956970a4928568203fddccb79e287cb11aa9b7ed4cfc37968838679535",
+    "ruff.toml": "643f421ad9d0c3eccbda833ecb09186d4bf02603339df825350e81bb4919e588",
+    "scripts/validate/run.sh": "98455cba07267f6f3551e3390e56d4e8576a1001be5154a09c75a74e4ceebefa",
+    "specs/changes/project-bootstrap/proposal.md": "01b709cd3c7187a0f1f95ae539d8a76d223f1d1b915ca0a8f93ee9563e797234",
+    "specs/changes/project-bootstrap/requirements.md": "33a97cb7933490cc1ace8e975e788e6e3bd0278d19b666f5f8085a2577820377",
+    "specs/product/overview.md": "e011400f49228f642cf8dba96c99db7ef3dd0283800ad7d9a5cd4d436a320a7c"
+  },
+  "project": {
+    "schema_version": 2,
+    "project": {
+      "name": "order-ledger",
+      "description": "Help sales and finance compare approved orders and outstanding invoices in a shared view for a synthetic-data pilot.",
+      "profile": "software",
+      "owner": "operations-platform",
+      "visibility": "private",
+      "criticality": "high"
+    },
+    "technologies": [
+      "python",
+      "fastapi"
+    ]
+  },
+  "provider_exit": 0,
+  "provider": {
+    "result": "pass",
+    "version": "0.6.0",
+    "commit": "538e767788e278689816f16effdc2ce4831040bc",
+    "standards": [
+      "core/agent-artifacts.md",
+      "core/coding.md",
+      "core/contribution.md",
+      "core/documentation.md",
+      "core/git.md",
+      "core/language.md",
+      "core/licensing-publication.md",
+      "core/observability.md",
+      "core/public-repository-security.yaml",
+      "core/security.md",
+      "core/testing.md",
+      "profiles/software.md",
+      "technologies/fastapi.md",
+      "technologies/python.md"
+    ]
+  },
+  "planning_exit": 0,
+  "planning": {
+    "status": "pass",
+    "phase": "planning",
+    "checked": [
+      "project-bootstrap"
+    ],
+    "findings": [],
+    "warnings": [],
+    "metrics": {
+      "project-bootstrap": {
+        "local_scenarios": 7,
+        "regression_obligations": 0
+      }
+    },
+    "live_archives": [],
+    "archive_required": [],
+    "scope": "Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment."
+  },
+  "unchanged_on_replay": true,
+  "overview_excerpt": "# Product Overview\n\n- Product: order-ledger\n- Owner: operations-platform\n- Review state: Draft, awaiting developer review\n- Updated: 2026-12-16\n\nThe developer's ERP brief, revision 1, supplies the workflow and pilot scope. The developer supplied ownership separately. No user study or performance measurements accompanied the brief.\n\n## One Line Pitch\n\nGive sales and finance a common view of approved orders and outstanding invoices so they can spot discrepancies while reconciling records.\n\n## Detailed Value Proposition\n\nBoth teams could review the same synthetic cases together and identify disagreements earlier. Fewer discrepancies is a hypothesis. Compare errors on equivalent synthetic cases before deciding whether to extend the pilot.\n\n## Problem We Solve\n\nThe developer reports that staff reconcile two spreadsheets. Frequency, time spent and discrepancy rates are unknown. Without a basel"
+}

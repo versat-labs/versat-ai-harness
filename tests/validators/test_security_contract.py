@@ -46,6 +46,7 @@ class SecurityContractTests(unittest.TestCase):
                     + index["criticality"][criticality]
                 )
                 self.assertIn(self.identity["path"], selected)
+                self.assertIn("core/agent-artifacts.md", selected)
         schema_check(self.policy, "public-repository-security.schema.yaml")
 
     def test_missing_duplicate_invalid_and_unsupported_policy(self):
@@ -188,12 +189,11 @@ class SecurityContractTests(unittest.TestCase):
             for profile in index["profiles"]:
                 for criticality in index["criticality"]:
                     project = {
-                        "schema_version": 1,
+                        "schema_version": 2,
                         "project": {
                             "name": "fixture",
                             "description": "Synthetic consumer",
                             "profile": profile,
-                            "domain": "marketing",
                             "owner": "synthetic",
                             "visibility": "public",
                             "criticality": criticality,
@@ -203,7 +203,6 @@ class SecurityContractTests(unittest.TestCase):
                     paths = set(
                         index["core"]["always"]
                         + index["profiles"][profile]
-                        + index["domains"]["marketing"]
                         + index["criticality"][criticality]
                     )
                     lock = {
@@ -240,6 +239,9 @@ class SecurityContractTests(unittest.TestCase):
                     )
                     self.assertEqual(
                         result.returncode, 0, result.stdout + result.stderr
+                    )
+                    self.assertEqual(
+                        json.loads(result.stdout)["standards"], sorted(paths)
                     )
             lock["standards"][0]["digest"] = "0" * 64
             (consumer / ".versat/standards.lock").write_text(yaml.safe_dump(lock))

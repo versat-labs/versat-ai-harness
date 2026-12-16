@@ -1,0 +1,3 @@
+# Shared library · revision 1
+
+Use the supplied project-bootstrap Skill to initialize this empty private repository as a medium-criticality Python library named `record-tools`. Teams need reusable normalization of dates and identifiers because their importers disagree about the same records. We expect fewer inconsistent imports. This is a synthetic internal project with no external services or market research. Reuse this brief and ask me for missing required identity information before writing files. Record remaining product uncertainties for later review. Stop at the initial planning review and report verification gaps. Keep all work local to the supplied consumer.

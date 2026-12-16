@@ -5,11 +5,11 @@ additionalProperties: false
 required: [schema_version, project, technologies]
 properties:
   schema_version:
-    const: 1
+    const: 2
   project:
     type: object
     additionalProperties: false
-    required: [name, description, profile, domain, owner, visibility, criticality]
+    required: [name, description, profile, owner, visibility, criticality]
     properties:
       name:
         type: string
@@ -19,9 +19,6 @@ properties:
         minLength: 1
       profile:
         enum: [software, agent, hybrid, library, infrastructure]
-      domain:
-        type: string
-        minLength: 1
       owner:
         type: string
         minLength: 1

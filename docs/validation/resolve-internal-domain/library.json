@@ -1,0 +1,72 @@
+{
+  "fixture_before": {},
+  "fixture_after": {
+    ".gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    ".versat/project.yaml": "ab9737b0003ee8a13073e46c51677f476df6cc6cd03f2066deddb12a375ea38d",
+    ".versat/standards.lock": "00a6b7384e9f44b5d371f37747634b39724efb0b7a719f4a8d1124923f88b140",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CHANGELOG.md": "3b315e67c37f3da1e7d341ada3542de84bd949f7c626d626e6dd10775965d816",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "ba9f21e845919e700115bc3639b7d5c97d775c31cadce3a0bc126d0560837c1d",
+    "docs/architecture/overview.md": "15bd73cd78aa0f8fecedf630eb2d85a963f00e765ec67adb5bfa723338c7853d",
+    "specs/changes/project-bootstrap/proposal.md": "74cb7606d90d6041fd36340be627624cb279a96ace5843669eadf1a79feb2c13",
+    "specs/changes/project-bootstrap/requirements.md": "79f06d9acfb009acc5e8f16f6022590ed8d6b2efadac1a2f6bbf515af14395ba",
+    "specs/product/overview.md": "52b82f3dfe60155e226bb3124197c37ff2b9362768d66d21047dee1de399fa03"
+  },
+  "project": {
+    "schema_version": 2,
+    "project": {
+      "name": "record-tools",
+      "description": "Reusable date and identifier normalization for internal Python importers",
+      "profile": "library",
+      "owner": "data-platform",
+      "visibility": "private",
+      "criticality": "medium"
+    },
+    "technologies": [
+      "python"
+    ]
+  },
+  "provider_exit": 0,
+  "provider": {
+    "result": "pass",
+    "version": "0.6.0",
+    "commit": "538e767788e278689816f16effdc2ce4831040bc",
+    "standards": [
+      "core/agent-artifacts.md",
+      "core/coding.md",
+      "core/contribution.md",
+      "core/documentation.md",
+      "core/git.md",
+      "core/language.md",
+      "core/licensing-publication.md",
+      "core/observability.md",
+      "core/public-repository-security.yaml",
+      "core/security.md",
+      "core/testing.md",
+      "profiles/library.md",
+      "technologies/python.md"
+    ]
+  },
+  "planning_exit": 0,
+  "planning": {
+    "status": "pass",
+    "phase": "planning",
+    "checked": [
+      "project-bootstrap"
+    ],
+    "findings": [],
+    "warnings": [],
+    "metrics": {
+      "project-bootstrap": {
+        "local_scenarios": 9,
+        "regression_obligations": 0
+      }
+    },
+    "live_archives": [],
+    "archive_required": [],
+    "scope": "Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment."
+  },
+  "unchanged_on_replay": true,
+  "overview_excerpt": "# Product Overview\n\n- Product: record-tools\n- Owner: data-platform\n- Review state: Draft, awaiting developer review\n- Updated: 2026-12-16\n\nThe synthetic internal brief and the developer's owner confirmation are the only supplied sources. No external research, sample records or pilot results were provided.\n\n## One Line Pitch\n\nGive internal Python importer teams a shared way to normalize dates and identifiers so that different importers can agree on the same record.\n\n## Detailed Value Proposition\n\nTeams could reuse common rules and spend less time reconciling conflicting results. Fewer inconsistencies are an expectation from the brief. The size of any improvement is unknown. Compare the same synthetic records before and after a pilot to measure it.\n\n## Problem We Solve\n\nTeams report that their importers disagree on dates and identifiers for identical records. Frequency, cost and current wo"
+}

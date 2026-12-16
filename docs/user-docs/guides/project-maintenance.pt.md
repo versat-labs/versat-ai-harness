@@ -20,6 +20,22 @@ Espere um diff revisável de snapshots de Standards, templates, referências de 
 
 Se nenhum alvo foi fornecido, resolva-o antes de alterar pins; nunca use latest. Apresente conflitos em vez de sobrescrevê-los. Reverta configurações e referências do provedor em conjunto e execute a suíte original restaurada.
 
+## Atualizar para o esquema 2 do projeto
+
+Mantenha o provedor e os arquivos anteriores até decidir pela atualização. Projetos que usam a versão anterior podem continuar com ela.
+
+1. Verifique o provedor anterior e guarde a versão exata, o commit, o manifesto, o lock, as cópias dos padrões e as referências dos workflows. Confira os controles abaixo conforme as atividades do projeto. Registre onde as especificações ou políticas cobrem cada obrigação aplicável. Resolva as lacunas antes da troca.
+2. Em uma única alteração revisada, fixe a versão de destino e o commit completo. Defina `schema_version: 2` em `.versat/project.yaml`, remova `project.domain` e preserve as demais configurações. Mantenha `internal` se for a visibilidade do repositório.
+3. Gere novamente todo o `.versat/standards.lock` no formato 1. Use o índice de destino na versão 2 para incluir regras comuns, perfil, todas as tecnologias declaradas e criticidade. Registre cada caminho uma única vez com a versão e o hash SHA-256. Atualize as cópias dos padrões e as referências dos workflows em conjunto.
+4. Na cópia limpa do provedor de destino, execute `python scripts/testing/provider.py --root <consumer>`. O código 0 confirma a seleção. Se o código 2 indicar o campo antigo, reveja o passo 2. Para um caminho obsoleto em `domains/`, repita o passo 3. Execute a validação completa conforme a visibilidade do projeto. Para reverter, restaure o provedor anterior e todos os arquivos salvos em conjunto e repita a verificação e a suíte original.
+
+### Controles a revisar antes da atualização
+
+- **Finanças** — Mantenha os cálculos reproduzíveis e sujeitos a revisão independente. Exija aprovação humana para transações relevantes e envios externos. Guarde entradas, regras, responsável e resultado na trilha de auditoria conforme a política de retenção.
+- **Marketing** — Use fontes aprovadas para afirmações e materiais de marca. Registre destino, público, responsável e procedimento de correção ou reversão da publicação. Respeite consentimento e retenção de dados pessoais.
+- **Vendas** — Preserve origem, responsável e classificação de acesso dos dados de clientes e oportunidades. Respeite aprovação, consentimento e limites de frequência nos contatos. Vincule compromissos aos termos aprovados.
+- **Sucesso do cliente** — Restrinja o acesso ao contexto do cliente e guarde-o apenas pelo tempo necessário. Defina critérios de escalonamento e responsáveis pelas respostas automáticas. Mantenha os compromissos com clientes rastreáveis.
+
 ## Segurança de repositórios públicos no GitHub
 
 Use o [procedimento de segurança do provedor exato (inglês)](../../guides/public-repository-security.md). Prepare os arquivos com `python scripts/bootstrap/public_security.py --output /tmp/public-security-staging` e execute `python validators/security/validate.py --repository owner/repository --live --output /tmp/public-security-report.json` a partir desse provedor. Para consumidores instalados, acrescente `--project-root /absolute/consumer` com o lock exato correspondente. Revise as diferenças e preserve checks mais fortes e conflitos de ownership; somente operações administrativas autorizadas aplicam a configuração.

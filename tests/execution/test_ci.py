@@ -253,6 +253,8 @@ class VisibilityCompositionTests(unittest.TestCase):
             (workflows / "legacy.yml").write_text("jobs: {}\n")
             identity_path = root / ".versat/project.yaml"
             identity = yaml.safe_load(identity_path.read_text())
+            self.assertEqual(identity["schema_version"], 2)
+            self.assertNotIn("domain", identity["project"])
             for visibility, overlays in (
                 ("private", ["python"]),
                 ("public", ["python", "public"]),

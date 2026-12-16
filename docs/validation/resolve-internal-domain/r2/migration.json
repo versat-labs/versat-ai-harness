@@ -1,0 +1,48 @@
+{
+  "previous": {
+    "result": "pass",
+    "version": "0.6.0",
+    "commit": "0e8c64ffa1897aa1142f74fb769edd802872a90a",
+    "standards": [
+      "core/agent-artifacts.md",
+      "core/coding.md",
+      "core/contribution.md",
+      "core/documentation.md",
+      "core/git.md",
+      "core/language.md",
+      "core/licensing-publication.md",
+      "core/observability.md",
+      "core/public-repository-security.yaml",
+      "core/security.md",
+      "core/testing.md",
+      "domains/finance.md",
+      "profiles/software.md",
+      "technologies/python.md"
+    ]
+  },
+  "obsolete_field": "Obsolete project.domain: review prior business rules, remove the field, set project schema_version to 2 and regenerate standards.lock",
+  "obsolete_path": "Obsolete Standard domains/finance.md: review its rules and regenerate standards.lock from the pinned provider",
+  "candidate": {
+    "result": "pass",
+    "version": "0.6.0",
+    "commit": "65a5693cdf0d651b027b025f3e55e2f264c898df",
+    "standards": [
+      "core/agent-artifacts.md",
+      "core/coding.md",
+      "core/contribution.md",
+      "core/documentation.md",
+      "core/git.md",
+      "core/language.md",
+      "core/licensing-publication.md",
+      "core/observability.md",
+      "core/public-repository-security.yaml",
+      "core/security.md",
+      "core/testing.md",
+      "profiles/software.md",
+      "technologies/python.md"
+    ]
+  },
+  "control": "unchanged",
+  "rollback": "byte-identical",
+  "result": "pass"
+}

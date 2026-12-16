@@ -1,0 +1,48 @@
+ui: inapplicable (Harness has no product UI)
+docs: en/es/pt coverage passed
+Quality comparison base: 0e8c64ffa1897aa1142f74fb769edd802872a90a
+Changelog: required by 24 path(s), including 'docs/architecture/overview.md'.
+Changelog: found a new Unreleased entry.
+Ruff: checking 6 changed Python source file(s).
+All checks passed!
+6 files already formatted
+Portable Plugin package validation passed.
+{"schema_version": 1, "repository": "", "mode": "policy", "applicability": "unknown", "result": "pass", "public_ready": false, "policy": {"id": "versat-public-github", "version": "2.0.0", "path": "core/public-repository-security.yaml", "digest": "babd93d88981ea3b92fb88f53575e46038f4871cd9a874620fc506e6835affc6"}, "provider": {"version": "0.6.0", "commit": "0e8c64ffa1897aa1142f74fb769edd802872a90a", "dirty": true, "mode": "source"}, "controls": [], "evidence": {}}
+SDD validation: pass
+Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment.
+Historical inventory and intermediate dossier metrics omitted. Historical compatibility warnings retained.
+WARNING LEGACY_EXEMPT: <checkout>/specs/archive/agent-project-layout: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <checkout>/specs/archive/agent-project-layout: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: <checkout>/specs/archive/align-language-standard: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <checkout>/specs/archive/align-language-standard: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: <checkout>/specs/archive/bootstrap-product-context: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <checkout>/specs/archive/bootstrap-product-context: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: <checkout>/specs/archive/consolidate-sdd-workflow: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <checkout>/specs/archive/consolidate-sdd-workflow: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING V2_COMPATIBILITY: <checkout>/specs/archive/quickstart-scenario-coverage: Reviewed v2 contract only; v3 acceptance/regression assurance not verified
+WARNING LEGACY_EXEMPT: <checkout>/specs/archive/root-plugin-package: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <checkout>/specs/archive/root-plugin-package: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING V2_COMPATIBILITY: <checkout>/specs/archive/sdd-acceptance-regression: Reviewed v2 contract only; v3 acceptance/regression assurance not verified
+WARNING LEGACY_EXEMPT: <checkout>/specs/archive/shortcut-git-convention: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <checkout>/specs/archive/shortcut-git-convention: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+.......................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 231 tests in 49.150s
+
+OK
+............................................................
+----------------------------------------------------------------------
+Ran 60 tests in 46.655s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 1.751s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.286s
+
+OK
+Versat AI Harness package, SDD contract and validator tests passed.
