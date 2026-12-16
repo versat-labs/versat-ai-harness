@@ -30,6 +30,18 @@ bash scripts/validate/run.sh --pre-pr --target origin/main --change example-chan
 
 [Procedimiento técnico](../../guides/project-validation.md#private-pre-pr-validation)
 
+## Migraciones de bases de datos
+
+Cuando un servicio modifica datos persistentes, revisa una versión exacta del proveedor y actualiza el archivo de bloqueo de estándares. Sigue la [configuración](../../guides/project-validation.md#database-migrations) para verificar el estado inicial y registrar el servicio. Desde la raíz del consumidor, comprueba una nueva entrada en `.versat/migrations/orders.json` con los commits de referencia y candidato verificados.
+
+```sh
+"$PYTHON" "$VERSAT_HARNESS_ROOT/validators/migrations/validate.py" --root . --base "$BASE_OID" --candidate "$CANDIDATE_OID" --service orders --expect-change
+```
+
+Si la comprobación estructural pasa, `appended` incluirá `address-v2`. Un cambio declarado sin entrada nueva genera `migration-required`. Rechaza el cambio directo de nombre durante la revisión. Eliminar el campo anterior en la misma versión que incorpora el nuevo genera `premature-contract`. Si faltan evidencias, recupera el historial de Git y repite la comprobación.
+
+En una tabla, agrega una columna de entrega. En un documento, agrega un campo de dirección anidado. En ambos casos prueba lecturas y escrituras de ambas versiones en el motor elegido, reanuda una migración de datos interrumpida y concilia las ediciones concurrentes. El proceso de despliegue del consumidor verifica la versión y el destino antes de aplicar los cambios pendientes con acceso exclusivo. Mantén segura la reversión de la aplicación hasta retirar los clientes antiguos y las versiones de retorno. Solo entonces autoriza la eliminación en una versión posterior con recuperación probada. Ante un fallo parcial, detén el despliegue, comprueba el estado persistido y aplica una corrección o restaura los datos conservando las escrituras posteriores. La validación estructural por sí sola no autoriza el despliegue.
+
 ## Referencias
 
 - [Project validation (inglés)](../../guides/project-validation.md)

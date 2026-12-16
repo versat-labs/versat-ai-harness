@@ -188,3 +188,7 @@ The advisory documentation validator reads two Git commits without reading worki
 ## Product release operations
 
 The operator CLI renders product versions and notes from a reviewed Git base. Quality, archive selection and private candidate verification reuse the release classifier. The exact provider supplies consumer policy, while repository identity, version fields, checks and publication belong to the selected product. Publication binds the annotated tag to the independently reviewed merge. [ADR-0025](../decisions/0025-routine-product-releases.md)
+
+## Database migration governance
+
+[ADR-0027](../decisions/0027-engine-independent-database-migrations.md) assigns ownership to each service. The [shared Standard](../../standards/core/database-migrations.md) resolves through core even when a store has no technology entry. A stateless consumer needs no migration tools. The [validator](../../validators/migrations/README.md) checks the service record and referenced Git blobs against a trusted comparison revision. Consumers use their own test environments, native migration histories and deployment controls to establish compatibility, exclusive execution and recovery. The Harness has no database access or deployment authority.

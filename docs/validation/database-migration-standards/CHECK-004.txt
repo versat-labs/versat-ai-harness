@@ -1,0 +1,13 @@
+CHECK-004 local working tree based on 810dde74be87a6495310cb3b460233b9d12de017
+Before 4953b1825493bb8d220cff32e2cc88e43699938e06ef57615f45d7d0cfcf30ac
+After  4953b1825493bb8d220cff32e2cc88e43699938e06ef57615f45d7d0cfcf30ac
+Command python -m unittest discover -s tests/execution -p test_migration_rehearsal.py -v
+Exit 0
+test_coexistence_and_reconciliation (test_migration_rehearsal.RolloutTests.test_coexistence_and_reconciliation) ... ok
+test_exclusion_failure_and_reconciliation (test_migration_rehearsal.RolloutTests.test_exclusion_failure_and_reconciliation) ... ok
+test_later_removal_and_forward_recovery (test_migration_rehearsal.RolloutTests.test_later_removal_and_forward_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.031s
+
+OK

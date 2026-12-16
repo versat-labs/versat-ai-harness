@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "service": "orders",
+  "scope": "order-records",
+  "owner": "fulfillment",
+  "baseline": "orders-v1",
+  "migrations": [
+    {
+      "id": "address-v2",
+      "sequence": 1,
+      "phase": "expand",
+      "artifacts": ["orders/changes/add-address.v2"],
+      "recovery": "orders/recovery/address-v2.md",
+      "destructive": false
+    }
+  ]
+}

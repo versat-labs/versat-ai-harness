@@ -1,0 +1,14 @@
+CHECK-003 local working tree based on 810dde74be87a6495310cb3b460233b9d12de017
+Before 7d396d5de32e8ece1804be385137bb9784e180a68ccfad0e0e41c9c07ebde7f8
+After  7d396d5de32e8ece1804be385137bb9784e180a68ccfad0e0e41c9c07ebde7f8
+Command python -m unittest discover -s tests/execution -p test_migration_integration.py -v
+Exit 0
+test_exact_candidate_and_freshness (test_migration_integration.MigrationIntegration.test_exact_candidate_and_freshness) ... ok
+test_required_suite_failures (test_migration_integration.MigrationIntegration.test_required_suite_failures) ... ok
+test_shared_and_public_composition (test_ci.VisibilityCompositionTests.test_shared_and_public_composition) ... ok
+test_full_archive_replay_and_ref_freshness (test_private_candidate.CandidateTests.test_full_archive_replay_and_ref_freshness) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 16.814s
+
+OK

@@ -41,3 +41,4 @@ Do not silently rewrite an accepted decision. Create a new ADR, reference the pr
 - [ADR-0024 — Bind private project validation to a locally tested PR candidate](0024-private-local-pre-pr-validation.md) (accepted)
 - [ADR-0025 — Classify routine product releases by their generated Git changes](0025-routine-product-releases.md) (accepted)
 - [ADR-0026 — Resolve Standards without business domains](0026-remove-business-domains.md) (accepted)
+- [ADR-0027 — Separate migration history checks from database execution](0027-engine-independent-database-migrations.md) (accepted)

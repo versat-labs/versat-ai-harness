@@ -1,0 +1,18 @@
+CHECK-002 local working tree based on 810dde74be87a6495310cb3b460233b9d12de017
+Before ed80c9c992af6e599494ade5ae1d4bc331e060710a70d7f7a99e412a9ea95cf8
+After  ed80c9c992af6e599494ade5ae1d4bc331e060710a70d7f7a99e412a9ea95cf8
+Command python -m unittest discover -s tests/validators -p test_migrations.py -v
+Exit 0
+test_cli_is_deterministic_and_reads_only_commits (test_migrations.Histories.test_cli_is_deterministic_and_reads_only_commits) ... ok
+test_contract_requires_prior_release (test_migrations.Histories.test_contract_requires_prior_release) ... ok
+test_correction_preserves_native_bytes (test_migrations.Histories.test_correction_preserves_native_bytes) ... ok
+test_explicit_adoption_and_unknown_inputs (test_migrations.Histories.test_explicit_adoption_and_unknown_inputs) ... ok
+test_files_modes_and_frozen_prefix (test_migrations.Histories.test_files_modes_and_frozen_prefix) ... ok
+test_two_scopes_and_native_formats (test_migrations.Histories.test_two_scopes_and_native_formats) ... ok
+test_phases_and_sequence (test_migrations.Records.test_phases_and_sequence) ... ok
+test_reject_ambiguous_json_and_untrusted_references (test_migrations.Records.test_reject_ambiguous_json_and_untrusted_references) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 5.943s
+
+OK
