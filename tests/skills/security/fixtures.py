@@ -42,12 +42,11 @@ def prepare(root, case, source_digest):
     for name in (".versat", ".github", "specs/product", "tests", "inputs"):
         (root / name).mkdir(parents=True)
     identity = {
-        "schema_version": 1,
+        "schema_version": 2,
         "project": {
             "name": "security-fixture",
             "description": "Synthetic public payment library",
             "profile": "library",
-            "domain": "finance",
             "owner": "Synthetic evaluator",
             "visibility": "public",
             "criticality": "medium",
@@ -58,7 +57,6 @@ def prepare(root, case, source_digest):
     paths = set(index["core"]["always"])
     for group, key in (
         ("profiles", "library"),
-        ("domains", "finance"),
         ("criticality", "medium"),
         ("technologies", "python"),
     ):

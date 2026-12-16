@@ -1,4 +1,4 @@
-schema_version: 1
+schema_version: 2
 
 core:
   always:
@@ -28,16 +28,6 @@ profiles:
     - profiles/library.md
   infrastructure:
     - profiles/infrastructure.md
-
-domains:
-  marketing:
-    - domains/marketing.md
-  sales:
-    - domains/sales.md
-  finance:
-    - domains/finance.md
-  customer-success:
-    - domains/customer-success.md
 
 technologies:
   python:

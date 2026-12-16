@@ -4,7 +4,7 @@ Validation is the deterministic enforcement layer. Validators must emit machine-
 
 The Harness entry point validates repository structure, the portable root Plugin package and the [SDD contract](sdd/README.md). It also runs SDD regression tests through `scripts/validate/run.sh`. Install `requirements-validation.txt` in a virtual environment first.
 
-SDD checks validate local schemas, recorded approval freshness, traceability and documentary closure prerequisites. They do not authenticate approval records, run product acceptance tests automatically, or prove remote review, CI, merge or deployment. Exact legacy exceptions remain explicitly unverified for the new gates. Other domain and technology validators remain contracts for incremental implementation.
+SDD checks validate local schemas, recorded approval freshness, traceability and documentary closure prerequisites. They do not authenticate approval records, run product acceptance tests automatically, or prove remote review, CI, merge or deployment. Exact legacy exceptions remain explicitly unverified for the new gates. The [provider verifier](../scripts/testing/provider.py) checks the four index layers and exact lock. It cannot verify project-specific business obligations.
 
 The current source also implements [v3 acceptance/regression validation](../sdd/metadata.md), declared-input freshness and trusted baseline selection of changed archives. Historical inventory remains separate from live delivery. This source change does not publish a release or update consumers.
 
