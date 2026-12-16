@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "attempt": "a8b81a3aaeca4b06baba9d7a5fbb1564",
+  "scope": "full",
+  "readiness": false,
+  "result": "fail",
+  "started_at": "2026-12-16T17:06:31.703994+00:00",
+  "selected_suites": [
+    "unit"
+  ],
+  "required_suites": [
+    "unit"
+  ],
+  "suites": [
+    {
+      "argv": [
+        "<python>",
+        "<fixture>/provider/scripts/testing/unittest_report.py",
+        "--report",
+        "<fixture>/library/.versat/validation-runs/a8b81a3aaeca4b06baba9d7a5fbb1564/unit/counts.json",
+        "--",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "cwd": "<fixture>/library",
+      "result": "fail",
+      "truncated": {
+        "stdout": false,
+        "stderr": false
+      },
+      "resolved_executable": "<python-realpath>",
+      "exit_code": 1,
+      "reason": "Invalid test report: No test cases executed (empty or all skipped)",
+      "duration_seconds": 0.077,
+      "process_reason": "exit",
+      "suite": "unit",
+      "started_at": "2026-12-16T17:06:31.723383+00:00",
+      "ended_at": "2026-12-16T17:06:31.800562+00:00"
+    }
+  ],
+  "input_digest_before": "83bef0f4a24744e2881350fbbf080f29b329eeb3b3a73ee0b4c4e3df7a44609d",
+  "configuration_digest": "1e44d30cbf71536b8f1560bb468230ec79d223284a4eaae1ad6952a2862b9781",
+  "provider_digest": "c4c04311a3b50a992b19971c0c8090c51db64792281e0ccd296e6b0795a2c6d6",
+  "provider_version": "0.6.0",
+  "environment": "macOS-26.5.2-arm64-arm-64bit; Python 3.11.4",
+  "execution": "local",
+  "input_digest_after": "83bef0f4a24744e2881350fbbf080f29b329eeb3b3a73ee0b4c4e3df7a44609d",
+  "ended_at": "2026-12-16T17:06:31.806873+00:00",
+  "fresh": true
+}

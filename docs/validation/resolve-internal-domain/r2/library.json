@@ -1,0 +1,79 @@
+{
+  "fixture_before": {},
+  "fixture_after": {
+    ".gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    ".versat/project.yaml": "0a4170a8d44b4dbb212f064e23c504036041b0cd2a91d521f0ebff58fea01f71",
+    ".versat/standards.lock": "d7310cef53ee01e85c71f1afd75d466a0cad6923851789a5dc5dd64a17a60c67",
+    ".versat/validation-runs/a8b81a3aaeca4b06baba9d7a5fbb1564/result.json": "2e62def0d830dce654d1b998489d7553e5c1779d7f54e1d01dbda9e790485765",
+    ".versat/validation-runs/a8b81a3aaeca4b06baba9d7a5fbb1564/unit/counts.json": "699e07922e02ee925d33ddc5c562388716647359804381584e2d2a0a9e3656cf",
+    ".versat/validation-runs/a8b81a3aaeca4b06baba9d7a5fbb1564/unit/stderr.txt": "0022ee81eaae586301bd919619db568337b011018f4f635ccdae17bcdd457edb",
+    ".versat/validation-runs/a8b81a3aaeca4b06baba9d7a5fbb1564/unit/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".versat/validation.yaml": "1e44d30cbf71536b8f1560bb468230ec79d223284a4eaae1ad6952a2862b9781",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CHANGELOG.md": "772f237e6763b320bc5afb72ad3753961050093943a7aa68fa3089d1a0425897",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "35ae1fcb022e7cb6c033f8bda0ee7a4f3628862c286bfaaa12d694ae2f14d675",
+    "docs/architecture/overview.md": "68e7157b53b17b59e4c0d22234807619cba43bb04a3d61d768e666c2dfa9f79a",
+    "ruff.toml": "643f421ad9d0c3eccbda833ecb09186d4bf02603339df825350e81bb4919e588",
+    "scripts/validate/run.sh": "98455cba07267f6f3551e3390e56d4e8576a1001be5154a09c75a74e4ceebefa",
+    "specs/changes/project-bootstrap/proposal.md": "4c7641c1136799fddbaac961d80508fdc4f3b75f75a89df7525ad67cf767e750",
+    "specs/changes/project-bootstrap/requirements.md": "ede989cdf8a91c674092c8cd9af0ef64c12dae2ec9f1815f437563edb09d1c97",
+    "specs/product/overview.md": "316bc30827f9febd86ff4f60c9dd17bf205f009d19c79c217d5e8a463c76cc86"
+  },
+  "project": {
+    "schema_version": 2,
+    "project": {
+      "name": "record-tools",
+      "description": "Help importer teams normalize dates and identifiers consistently across records.",
+      "profile": "library",
+      "owner": "data-platform",
+      "visibility": "private",
+      "criticality": "medium"
+    },
+    "technologies": [
+      "python"
+    ]
+  },
+  "provider_exit": 0,
+  "provider": {
+    "result": "pass",
+    "version": "0.6.0",
+    "commit": "7e02dbc3addd1acc2ec0d81066ede32eb60c0622",
+    "standards": [
+      "core/agent-artifacts.md",
+      "core/coding.md",
+      "core/contribution.md",
+      "core/documentation.md",
+      "core/git.md",
+      "core/language.md",
+      "core/licensing-publication.md",
+      "core/observability.md",
+      "core/public-repository-security.yaml",
+      "core/security.md",
+      "core/testing.md",
+      "profiles/library.md",
+      "technologies/python.md"
+    ]
+  },
+  "planning_exit": 0,
+  "planning": {
+    "status": "pass",
+    "phase": "planning",
+    "checked": [
+      "project-bootstrap"
+    ],
+    "findings": [],
+    "warnings": [],
+    "metrics": {
+      "project-bootstrap": {
+        "local_scenarios": 8,
+        "regression_obligations": 0
+      }
+    },
+    "live_archives": [],
+    "archive_required": [],
+    "scope": "Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment."
+  },
+  "unchanged_on_replay": true,
+  "overview_excerpt": "# Product Overview\n\n- Product: record-tools\n- Owner: data-platform\n- Review state: Draft\n- Updated: 2026-12-16\n\nThe source is the synthetic internal project brief and the developer's ownership confirmation. No importer samples, benchmarks or market research were supplied. Product behavior remains a proposal.\n\n## One Line Pitch\n\nImporter teams could use one Python library to interpret dates and identifiers consistently when processing the same record.\n\n## Detailed Value Proposition\n\nMaintainers could reuse agreed conversion rules across importers. The team expects fewer inconsistent imports. A useful pilot would compare disagreements on the same synthetic records before and after adoption, counting rejected records separately so that blanket rejection cannot look like improvement.\n\n## Problem We Solve\n\nThe developer reports that importers disagree about the same records. Frequency, cost a"
+}
