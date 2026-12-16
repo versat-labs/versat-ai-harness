@@ -26,7 +26,7 @@ Para quem desenvolve, revisa e mantém projetos, incluindo contribuidores extern
 
 ## Repositório público
 
-O Harness é distribuído sob a licença Apache-2.0. A versão 0.6.0 inclui validação local antes de abrir PRs em projetos privados, relatórios de documentação em PRs e verificações de tradução para conteúdo publicado.
+O Harness é distribuído sob a licença Apache-2.0.
 
 A proteção da main e o teste interno de controles de PR foram verificados. Private Vulnerability Reporting está habilitado; comportamento de fork/CI externo, recebimento/confidencialidade de relatos e instalação/atualização/recuperação nativa do Plugin permanecem pendentes. A pausa de escritas terminou; o trabalho normal segue por PRs protegidas.
 
@@ -36,7 +36,7 @@ A proteção da main e o teste interno de controles de PR foram verificados. Pri
 
 ## Estado atual e adoção
 
-Os catálogos do Codex e do Claude selecionam `v0.6.0`. Consulte as tags publicadas e as notas de versão em [GitHub Releases](https://github.com/versat-labs/versat-ai-harness/releases). Cada projeto consumidor adota explicitamente a versão escolhida.
+Consulte nos catálogos a versão selecionada do Harness e no GitHub Releases as notas publicadas. Cada consumidor adota explicitamente o provedor escolhido. [GitHub Releases](https://github.com/versat-labs/versat-ai-harness/releases) · [Publicar uma versão do produto](docs/user-docs/guides/product-release.pt.md)
 
 Instale no Claude Code:
 

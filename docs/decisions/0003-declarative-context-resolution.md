@@ -1,6 +1,6 @@
 # ADR-0003 — Resolve context through declarative metadata
 
-- Status: Superseded by [ADR-0025](0025-remove-business-domains.md)
+- Status: Superseded by [ADR-0026](0026-remove-business-domains.md)
 - Date: 2026-08-28
 
 ## Context

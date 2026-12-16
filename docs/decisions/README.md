@@ -17,7 +17,7 @@ Do not silently rewrite an accepted decision. Create a new ADR, reference the pr
 
 - [ADR-0001 — Use a single repository as the source of truth](0001-single-source-repository.md) (superseded by ADR-0011)
 - [ADR-0002 — Separate policy, capability, process and enforcement](0002-separate-policy-capability-process-enforcement.md) (superseded by ADR-0011)
-- [ADR-0003 — Resolve context through declarative metadata](0003-declarative-context-resolution.md) (superseded by ADR-0025)
+- [ADR-0003 — Resolve context through declarative metadata](0003-declarative-context-resolution.md) (superseded by ADR-0026)
 - [ADR-0004 — Distribute versioned snapshots with a lockfile](0004-versioned-snapshots-and-lockfiles.md)
 - [ADR-0005 — Govern knowledge at three levels](0005-three-level-knowledge-governance.md)
 - [ADR-0006 — Adopt one SDD lifecycle for all profiles](0006-unified-sdd-lifecycle.md)
@@ -39,4 +39,5 @@ Do not silently rewrite an accepted decision. Create a new ADR, reference the pr
 - [ADR-0022 — Check translation coverage at the product boundary](0022-translation-coverage.md)
 - [ADR-0023 — Define consumer documentation paths and report mechanical PR checks](0023-consumer-documentation-and-pr-reporting.md)
 - [ADR-0024 — Bind private project validation to a locally tested PR candidate](0024-private-local-pre-pr-validation.md) (accepted)
-- [ADR-0025 — Resolve Standards without business domains](0025-remove-business-domains.md) (accepted)
+- [ADR-0025 — Classify routine product releases by their generated Git changes](0025-routine-product-releases.md) (accepted)
+- [ADR-0026 — Resolve Standards without business domains](0026-remove-business-domains.md) (accepted)

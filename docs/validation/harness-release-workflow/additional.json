@@ -1,0 +1,34 @@
+[
+  {
+    "check": "Missing notes on a nonempty range",
+    "diagnostic": "Release stopped: Merged work lacks substantive Unreleased notes. Review the changelog before preparing."
+  },
+  {
+    "check": "Uncertain compatibility",
+    "status": "choose-version",
+    "reason": "Choose an explicit version after reviewing compatibility"
+  },
+  {
+    "check": "Advanced target invalidates an otherwise identical prepared tree",
+    "original_base": "2f1127d79978eea990a12031d6be05b16d83bb6d",
+    "new_tip": "24e7fb364d562e3f646e29d9a79947cc9a0f7f56",
+    "preserved_head": "9f226a69ca39524e3954e200201632a0e27a7092",
+    "diagnostic": "Release stopped: Existing release branch conflicts. Review its base and version."
+  },
+  {
+    "check": "Mixed release through sdd",
+    "exit": 1,
+    "reason": "ARCHIVE_SELECTION"
+  },
+  {
+    "check": "Mixed release through quality",
+    "exit": 1,
+    "reason": "Add a new entry"
+  },
+  {
+    "check": "Skill discovery from package copy",
+    "result": "Portable Plugin package validation passed.",
+    "skill": "skills/project-release/SKILL.md",
+    "declared_name": "name: project-release"
+  }
+]

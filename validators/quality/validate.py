@@ -8,6 +8,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release"))
+from eligibility import eligible  # noqa: E402
+
 RUFF_VERSION = "0.14.14"
 CHANGELOG = "CHANGELOG.md"
 EXEMPT_PREFIXES = ("specs/changes/", "specs/archive/", "tests/", "docs/validation/")
@@ -176,6 +179,9 @@ def check_changelog(root: Path, base: str, affected: set[str]) -> None:
         )
         return
     print(f"Changelog: required by {len(required)} path(s), including {required[0]!r}.")
+    if eligible(root, base):
+        print("Changelog: verified exact release rollover.")
+        return
     if CHANGELOG not in affected:
         raise ValueError(f"Add a new entry under {UNRELEASED} in {CHANGELOG}.")
     current = regular_file(root, CHANGELOG).read_text(encoding="utf-8")

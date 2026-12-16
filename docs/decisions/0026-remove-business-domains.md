@@ -1,7 +1,8 @@
-# ADR-0025 — Resolve Standards without business domains
+# ADR-0026 — Resolve Standards without business domains
 
-- Status: Accepted with Design R1
-- Decision evidence: Developer reply in the issue #77 conversation, “Aprovo o Design R1 e a ADR-0025. Avance para as Tasks.”
+- Status: Accepted with Design R2
+- Decision evidence: Developer reply in the PR #78 conversation, “Aprovo o Design R2 e a ADR-0026. Avance para a resolução dos conflitos do PR #78.”
+- Prior review: The same decision was approved on the issue branch as ADR-0025 before [PR #76](https://github.com/versat-labs/versat-ai-harness/pull/76) assigned that number to product releases. The developer wrote “Aprovo o Design R1 e a ADR-0025. Avance para as Tasks.”
 - Change: [Issue #77](https://github.com/versat-labs/versat-ai-harness/issues/77), `resolve-internal-domain`
 - Supersedes [ADR-0003](0003-declarative-context-resolution.md)
 - Preserves [exact adoption](0004-versioned-snapshots-and-lockfiles.md), [template composition](0007-composable-project-templates.md) and [visibility-based validation](0024-private-local-pre-pr-validation.md)

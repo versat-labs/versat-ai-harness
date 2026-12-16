@@ -1,0 +1,15 @@
+{
+  "repository": "versat-labs/versat-ai-harness",
+  "branch": "main",
+  "visibility": "public",
+  "base": "b73ee6882ef8bd825f1e084a7526886399dce5eb",
+  "previous": "v0.6.0",
+  "open_pr": null,
+  "commits": [],
+  "pulls": [],
+  "notes": "",
+  "recommendation": null,
+  "reason": "Choose an explicit version after reviewing compatibility",
+  "status": "nothing-to-release",
+  "features": []
+}

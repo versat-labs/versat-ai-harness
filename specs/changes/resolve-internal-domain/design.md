@@ -2,7 +2,7 @@
 sdd_version: 3
 change: resolve-internal-domain
 requirements: [REQ-001, REQ-002, REQ-003, REQ-004]
-adrs: [docs/decisions/0025-remove-business-domains.md]
+adrs: [docs/decisions/0026-remove-business-domains.md]
 validation:
   - id: CHECK-001
     description: Verify project composition, exact resolution, rejection paths and the complete package suite.
@@ -122,16 +122,16 @@ regression:
     checks: [CHECK-001, CHECK-003]
     rationale: Retain Python wrapper success and failure observations and independently verify both exact providers.
 review:
-  revision: 1
+  revision: 2
   state: approved
   blockers: []
   upstream:
     proposal: 52c19113289295adfdbeb0c4460701e2f4e3f6c0163fc6ec53a46e1594e91f23
   approval:
-    source: "Developer reply in the issue #77 conversation following the joint Design R1 and ADR-0025 review"
-    quote: "Aprovo o Design R1 e a ADR-0025. Avance para as Tasks."
-    revision: 1
-    digest: e8f5659fee48f03de87e2ed0b8fc7c8718990594b4e1364c8923c6e847eb043d
+    source: "Developer reply following the Design R2 and ADR-0026 preview for PR #78"
+    quote: "Aprovo o Design R2 e a ADR-0026. Avance para a resolução dos conflitos do PR #78."
+    revision: 2
+    digest: ed5316f825c56982e5f0476706231bed3e13f974611e81e5e8d9497dcee3c4b1
 ---
 
 # Resolve Standards without business domains
@@ -140,7 +140,13 @@ review:
 
 Harness 0.6.0 requires `project.domain` in the schema, supplies `internal` in the base template and looks it up in an index that lacks that key. The provider verifies a clean pinned checkout before resolving the selection. Existing positive fixtures supply finance or marketing. Copying the base unchanged with an exact lock exposes a gap in that coverage.
 
-The design follows the 0.6.0 [Standards index](../../../standards/index.yaml), including its core testing, documentation, security, Git, language and coding rules and the Python requirements for changed tooling. [Proposed ADR-0025](../../../docs/decisions/0025-remove-business-domains.md) replaces the model in ADR-0003. The design keeps exact adoption and base composition under ADRs 0004 and 0007.
+The design follows the 0.6.0 [Standards index](../../../standards/index.yaml), including its core testing, documentation, security, Git, language and coding rules and the Python requirements for changed tooling. [Proposed ADR-0026](../../../docs/decisions/0026-remove-business-domains.md) replaces the model in ADR-0003. The design keeps exact adoption and base composition under ADRs 0004 and 0007.
+
+## Integration with the release workflow
+
+[PR #76](https://github.com/versat-labs/versat-ai-harness/pull/76) assigned ADR-0025 to the release workflow on main at `e55cc15`. Use ADR-0026 for the same business-domain decision approved in R1. Keep both changelog entries, the release guidance in bootstrap, the release decision and its index entry. Preserve support for the release scripts and validators in the updated test fixtures. The consumer test now uses the shared snapshot helper, so that helper must include `scripts/release`. The security test package must include `validators/release`.
+
+The scope, four checks, migration baseline and acceptance criteria remain unchanged. Repeat the four checks on the integrated tree, including the new release tests in the package command. Keep the original branch evidence as history. No product version change or release is part of this integration.
 
 ## Proposed design
 
@@ -233,3 +239,7 @@ Compare the guidance with each former document at the same fixed Git commit. Tra
 ## Planning review
 
 The developer approved Design R1 and ADR-0025 together against Proposal and Requirements R2 and requested Tasks. The reviewed ADR file had SHA-256 `cec1cafc9f326dea8d5242d2d367c2b8f7d4ce50450b00dc761c5ee7c8719972` before recording its acceptance.
+
+R1 used Design digest `e8f5659fee48f03de87e2ed0b8fc7c8718990594b4e1364c8923c6e847eb043d`. The developer replied “Aprovo o Design R1 e a ADR-0025. Avance para as Tasks.” in the issue #77 chat. See [the archived R1](https://github.com/versat-labs/versat-ai-harness/blob/514e94ec1fefa3fcc01d1107566c34f3efeea08b/specs/archive/resolve-internal-domain/design.md).
+
+The developer approved Design R2 and ADR-0026 together and requested resolution of the PR #78 conflicts. The reviewed ADR had SHA-256 `5b36605db390a8a31644c59395d9da8264c267df12fd7075058b99e0be76d10d` before recording acceptance. Proposal and Requirements R2 remain approved.

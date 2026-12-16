@@ -31,3 +31,5 @@ change requires an entry if any affected path is in scope. Review both sides
 of a rename and the effects of any deletion. A reviewer MUST ask for an entry
 when the effect is notable despite an automated path exemption. Changes to
 these rules or their enforcement require governed PR review.
+
+A mechanically verified routine release moves the reviewed Unreleased entries into the dated product section. The exact transformation defined in the [Git standard](git.md#routine-product-releases) satisfies the changelog check for that PR.

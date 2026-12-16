@@ -111,3 +111,11 @@ The typed portion follows [Conventional Commits 1.0.0](https://www.conventionalc
 The branch pattern and a bare `#ID` in a PR title do not by themselves prove automatic Shortcut association. Verify branch, commit and PR linkage in the configured workspace; preserve the Story URL in the PR for explicit traceability. This policy does not change Shortcut event handlers or claim that their behavior has been tested.
 
 Adopt these rules for new work without rewriting existing history or renaming historical branches. Keep the current delivery lifecycle and merge strategy. Initially, review the convention in PRs; the Harness structural validator does not enforce branch or commit syntax. Automated enforcement and additional commit types require subsequent governed changes.
+
+## Routine product releases
+
+A maintainer MAY initiate a release of merged work on demand or accept one offer after a confirmed delivery. Each release MUST use the product's reviewed remote, branch, exact provider and version contract. Consumer adoption and rollback use a separate reviewed update. Classify the entire candidate against the reviewed base, including file modes and bytes. Only an exact version update and changelog rollover qualify for delivery without a version-only SDD dossier. Keep all other validation and independent review. Ordinary pushes do not publish releases.
+
+For stable X.Y.Z versions, compatible fixes normally increase patch, additive features increase minor and incompatible changes require an explicit compatibility decision. Before 1.0 apply patch to compatible fixes and minor to additive work. Choosing 1.0 requires an explicit decision. Reconcile the reviewed notes against all merged work, including Shortcut-prefixed and arbitrary squash subjects.
+
+Publish an annotated tag on the approved PR's actual merged commit after checking final review, required checks, product identity and merged notes. Verify the release remotely. Resume partial publication only when the existing objects match. Never move a published tag. Feature communication uses actual rollout and existing audience decisions. Channel delivery requires separate authority. See [ADR-0025](../../docs/decisions/0025-routine-product-releases.md).

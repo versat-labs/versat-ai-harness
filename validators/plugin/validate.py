@@ -33,6 +33,7 @@ EXPECTED_SKILLS = {
     "versat-sdd",
     "sifen-electronic-documentation",
     "github-issue-creation",
+    "project-release",
 }
 CANONICAL_DIRECTORIES = {
     "agents",

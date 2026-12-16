@@ -1,7 +1,7 @@
 ---
 sdd_version: 3
 change: resolve-internal-domain
-status: archived
+status: accepted
 owner: Versat
 summary: Remove business domains from project identity and Standards selection across all Harness profiles.
 risk: high

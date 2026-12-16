@@ -79,7 +79,7 @@ def environment(root, config, observe=False):
 
 def identity(root, change, repo, branch, head, tip):
     if (
-        not sdd.CHANGE_ID.fullmatch(change)
+        (change is not None and not sdd.CHANGE_ID.fullmatch(change))
         or not OID.fullmatch(head)
         or not OID.fullmatch(tip)
     ):
@@ -91,9 +91,28 @@ def identity(root, change, repo, branch, head, tip):
     bases = git(root, "merge-base", "--all", head, tip).splitlines()
     if len(bases) != 1 or git(root, "rev-parse", "--is-shallow-repository") == "true":
         raise ValueError("Fetch complete history and resolve a unique merge base")
-    if change not in sdd.changed_dossiers(root, bases[0]):
-        raise ValueError("Named change is absent from the candidate comparison")
-    directory = contract.safe_path(root, "specs/archive/" + change)
+    if change is not None:
+        if change not in sdd.changed_dossiers(root, bases[0]):
+            raise ValueError("Named change is absent from the candidate comparison")
+        directory = contract.safe_path(root, "specs/archive/" + change)
+        binding = dict(change=change, plan_digest=sdd.stage_digest(directory, "tasks"))
+    else:
+        sys.path.insert(0, str(PACKAGE / "validators/release"))
+        from product import classify, contract as release_contract, slug
+
+        if (
+            slug(root) != repo.lower()
+            or tip != bases[0]
+            or git(root, "show", "-s", "--format=%P", head) != tip
+            or release_contract(root, tip, repo).branch != branch
+        ):
+            raise ValueError("Stale release comparison or incorrect target branch")
+        release = classify(root, tip, head, repo)
+        binding = dict(
+            release_version=release["version"],
+            contract_digest=release["contract_digest"],
+            release_tree=release["tree"],
+        )
     config = contract.load_config(root)
     manifest = contract.read_yaml(contract.safe_path(root, ".versat/project.yaml"))
     if manifest["project"]["visibility"] != "private":
@@ -130,8 +149,7 @@ def identity(root, change, repo, branch, head, tip):
         merge_base=bases[0],
         provider_commit=provider["commit"],
         provider_version=provider["version"],
-        change=change,
-        plan_digest=sdd.stage_digest(directory, "tasks"),
+        **binding,
         config_digest=digest_file(root / ".versat/validation.yaml"),
         input_before=snapshot,
         reference_environment=environment(root, config),
@@ -139,8 +157,12 @@ def identity(root, change, repo, branch, head, tip):
     )
 
 
+def report_schema(expected):
+    return "candidate-report" if "change" in expected else "release-candidate-report"
+
+
 def verify(root, report, expected):
-    contract.schema_check(report, "candidate-report")
+    contract.schema_check(report, report_schema(expected))
     if any(report[k] != v for k, v in expected.items()):
         raise ValueError(
             "Candidate report does not match current refs, inputs, environment or plan"
@@ -149,7 +171,14 @@ def verify(root, report, expected):
         raise ValueError("Execution inputs changed")
     if report["failure_codes"]:
         raise ValueError("Candidate has unresolved failure codes")
-    if any(report[k] != "pass" for k in ("quality", "archive", "result")):
+    if any(
+        report[k] != "pass"
+        for k in (
+            "quality",
+            "archive" if "change" in expected else "classification",
+            "result",
+        )
+    ):
         raise ValueError("Candidate quality, archive and execution must all pass")
     config = contract.load_config(root)
     suites = {s["id"]: s for s in config["suites"]}
@@ -166,7 +195,7 @@ def verify(root, report, expected):
             raise ValueError("Exit-status checks cannot declare test counts")
 
 
-def read_report(path):
+def read_report(path, *, with_digest=False):
     if not path or path.is_symlink() or not path.is_file():
         raise ValueError("Supply the regular, sanitized candidate report file")
     with path.open("rb") as stream:
@@ -180,4 +209,5 @@ def read_report(path):
             raise ValueError("Duplicate candidate report key")
         return result
 
-    return json.loads(blob, object_pairs_hook=unique)
+    report = json.loads(blob, object_pairs_hook=unique)
+    return (report, hashlib.sha256(blob).hexdigest()) if with_digest else report
