@@ -42,3 +42,4 @@ Do not silently rewrite an accepted decision. Create a new ADR, reference the pr
 - [ADR-0025 — Classify routine product releases by their generated Git changes](0025-routine-product-releases.md) (accepted)
 - [ADR-0026 — Resolve Standards without business domains](0026-remove-business-domains.md) (accepted)
 - [ADR-0027 — Separate migration history checks from database execution](0027-engine-independent-database-migrations.md) (accepted)
+- [ADR-0028 — Separate package resolution and advisory collection from dependency policy](0028-dependency-validation.md) (accepted)

@@ -1,7 +1,7 @@
 # Python Standard
 
 - Supported Python versions MUST be explicit and pinned in automation.
-- Dependencies MUST use a lockfile or equivalent reproducible resolution.
+- Dependencies MUST use a lockfile or equivalent reproducible resolution under the [managed dependency policy](../core/dependencies.md).
 - Public functions and complex domain logic SHOULD use type annotations.
 - Formatting, linting and tests MUST run through a single documented entry point.
 - The Harness Python reference uses pinned Ruff with lint families `E4`, `E7`,

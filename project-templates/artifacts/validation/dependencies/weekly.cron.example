@@ -1,0 +1,2 @@
+# Inactive. Use a trusted local job with the environment from the maintenance guide.
+# 15 9 * * 1 cd /path/to/clean/consumer && "$PYTHON" "$VERSAT_HARNESS_ROOT/project-templates/artifacts/validation/dependencies/propose.py" requirements.in --uv /absolute/path/to/uv > /private/path/update.patch

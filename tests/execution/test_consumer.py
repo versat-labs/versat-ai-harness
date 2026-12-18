@@ -393,6 +393,7 @@ class ProviderContractTests(unittest.TestCase):
                         self.pin()
                         paths = provider.verify(self.root, self.package)["standards"]
                         self.assertEqual(paths.count(path), 1)
+                        self.assertEqual(paths.count("core/dependencies.md"), 1)
                         self.assertEqual(
                             "technologies/postgres.md" in paths, "postgres" in tech
                         )

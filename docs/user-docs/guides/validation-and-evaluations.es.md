@@ -42,6 +42,12 @@ Si la comprobación estructural pasa, `appended` incluirá `address-v2`. Un camb
 
 En una tabla, agrega una columna de entrega. En un documento, agrega un campo de dirección anidado. En ambos casos prueba lecturas y escrituras de ambas versiones en el motor elegido, reanuda una migración de datos interrumpida y concilia las ediciones concurrentes. El proceso de despliegue del consumidor verifica la versión y el destino antes de aplicar los cambios pendientes con acceso exclusivo. Mantén segura la reversión de la aplicación hasta retirar los clientes antiguos y las versiones de retorno. Solo entonces autoriza la eliminación en una versión posterior con recuperación probada. Ante un fallo parcial, detén el despliegue, comprueba el estado persistido y aplica una corrección o restaura los datos conservando las escrituras posteriores. La validación estructural por sí sola no autoriza el despliegue.
 
+## Paquetes gestionados
+
+Elige una versión exacta del proveedor que incluya la función, actualiza el lock de los Standards y conserva los controles personalizados. Sigue la [configuración de Python](../../guides/project-validation.md#managed-dependencies) para autorizar nombres públicos y preparar los wheels aprobados. Para una actualización compatible, cambia la versión directa en `requirements.in`, regenera `requirements.txt` con hashes y ejecuta `bash scripts/validate/run.sh --quality-base origin/main`. Una versión discrepante produce un fallo. Concilia las restricciones, regenera el archivo y repite. Usa controles locales aprobados para paquetes privados. En proyectos privados, mantén la validación previa al PR en local.
+
+Exige Mac y Linux juntos solo en la homologación inicial y en cambios relevantes de compatibilidad. Usa Linux nativo o un contenedor Linux en Docker local, incluso en Windows. No hace falta aprovisionar máquinas virtuales.
+
 ## Referencias
 
 - [Project validation (inglés)](../../guides/project-validation.md)

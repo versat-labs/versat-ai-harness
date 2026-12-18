@@ -142,6 +142,19 @@ def execute_candidate(root, target, change, pr, directory):
         600,
         clean_environment(),
     )
+    dependency_summary = None
+    try:
+        status, dependency_summary = candidate.dependencies.assess(root, refs[3])
+        dependency_failure = status != 0
+    except (
+        ValueError,
+        OSError,
+        KeyError,
+        TypeError,
+        AttributeError,
+        subprocess.SubprocessError,
+    ):
+        dependency_failure = True
     raw, suite_dir = run_project(root)
     atomic_json(directory / "suite-attempt.json", {"attempt": suite_dir.name})
     rows = []
@@ -178,7 +191,9 @@ def execute_candidate(root, target, change, pr, directory):
         **{gate: "pass" if archived["status"] == "pass" else "fail"},
         result="fail",
     )
-    reasons = []
+    if dependency_summary:
+        report["dependencies"] = dependency_summary
+    reasons = ["dependencies"] if dependency_failure else []
     for name, result in (
         ("quality", quality["result"]),
         ("suites", raw["result"]),

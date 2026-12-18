@@ -1,0 +1,308 @@
+{
+  "plan_digest": "4826f5ec214865405644e7821ad72916640f84a8619ecb7de0091ff4250e4bfb",
+  "base": "ff9a98f23e64bbb612d6837b0273700cccf2336f",
+  "revision": "Local source on ff9a98f with uncommitted changes identified by the per-check input digests",
+  "environment": "macOS 26.5.2 arm64, CPython 3.11.4, pip 23.1.2, uv 0.13.10 from Homebrew",
+  "earlier_attempts": [
+    "Offline proposal lookup missed the cached result because package and coordinate sort orders differed. Repaired the key order and replayed twice.",
+    "Execution discovery loaded the validators test module first. Fixed search precedence and repeated discovery.",
+    "A bare YAML command containing the pip binary option broke workflow parsing. Quoted the option and reran the checks. Discarded intermediate attempts whose inputs changed."
+  ],
+  "checks": {
+    "CHECK-001": {
+      "started": "Fri Dec 18 18:19:56 UTC 2026",
+      "ended": "Fri Dec 18 18:25:35 UTC 2026",
+      "input_digest_before": "4b885ac4fb3c7f817a2e70d5563ae38139f830b4daadf436ab16209e597b7b98",
+      "input_digest_after": "4b885ac4fb3c7f817a2e70d5563ae38139f830b4daadf436ab16209e597b7b98",
+      "result": "pass",
+      "command": "./scripts/validate/run.sh --quality-base origin/main",
+      "exit": 0,
+      "suites": {
+        "validators": 249,
+        "execution": 81,
+        "sifen_documentation": 15,
+        "issue_creation": 13
+      },
+      "total": 358,
+      "dependency_summary": {
+        "result": "pass",
+        "inputs": "6cea194e63d3577870ff79c0d9590821dde6473e7ad02636d87adb837f0c228c",
+        "base_graph": "be7a67ed23df9198d22dd9a0041d26c75dc788e9c80028a4945c45c7c095e401",
+        "candidate_graph": "94a7bd0f874d2fb035a7c6d210f968a8a6068c4b28715877fc2461aa8367590b",
+        "policy": "db80a1b82f04c45bb4e4f0a13af3f768c7e2791f0cb881313aff42cd5af2be38",
+        "target": "Darwin/arm64/3.11.4",
+        "source": "github-reviewed-pip",
+        "observation": "07affa6a6256f6a6ff6d2e98d06831bc4eae28a791dcac1376219bede0e9a075",
+        "observed": 1797610127,
+        "expires": 1797696527,
+        "coverage": 9,
+        "findings": 0
+      }
+    },
+    "CHECK-002": {
+      "started": "Fri Dec 18 16:21:24 UTC 2026",
+      "ended": "Fri Dec 18 16:39:11 UTC 2026",
+      "input_digest_before": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+      "input_digest_after": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+      "result": "pass",
+      "command": "python tests/execution/check_dependency_adoption.py --base origin/main",
+      "macos": {
+        "target": "Darwin/arm64/3.11.4",
+        "provider": "601b20567e8c56be846e3072682582437a3f24b4",
+        "base": "ff9a98f23e64bbb612d6837b0273700cccf2336f",
+        "harness": "57d58c45588ed07deec940fef7a298b4786e1c3a8067427513e60c88524c6d92",
+        "consumer": "ce641c1b00ab7a7be60de32ae2559c3ef564f5e1bedf067fbc7e5c233088e1e8",
+        "installations": 4,
+        "proposal": "stable",
+        "rollback": "identical",
+        "observations": "synthetic",
+        "started": "Fri Dec 18 16:21:24 UTC 2026",
+        "ended": "Fri Dec 18 16:23:14 UTC 2026"
+      },
+      "macos_exit": 0,
+      "linux": {
+        "target": "Linux/aarch64/3.11.18",
+        "provider": "8deb66f631b3ff7ae48bb08142152ea63e25d3bc",
+        "base": "ff9a98f23e64bbb612d6837b0273700cccf2336f",
+        "harness": "4b5f72d6db8799b5d3082e54594fdee58009e7a805364ee532dcd3ad7d0beabd",
+        "consumer": "ceab9ae8ed43d8da439feaf40c8d211e27698df8af6a63684b8e655e3ebd8f80",
+        "installations": 4,
+        "proposal": "stable",
+        "rollback": "identical",
+        "observations": "synthetic",
+        "started": "Fri Dec 18 16:37:48 UTC 2026",
+        "ended": "Fri Dec 18 16:39:11 UTC 2026",
+        "exit": 0,
+        "input_digest_before": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+        "input_digest_after": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+        "snapshot_commit": "439537ec21805ead1d1fea28ada03328b839b6eb",
+        "kernel": "Linux 7.0.14-linuxkit aarch64",
+        "distribution": "Debian GNU/Linux 12 (bookworm)",
+        "pip": "24.0",
+        "uv": "0.13.10",
+        "git": "2.39.5",
+        "engine": "Docker Desktop 4.103.0 with Docker Engine 29.10.2",
+        "image": "docker.io/library/python:3.11-bookworm",
+        "digest": "sha256:44a0a52367a650db49c0a09d2ecf3abf3940061538a3ec6ae456ba251bd3b149",
+        "image_id": "sha256:a727c8a1b77935c62f3733ff908b90fdbdea8aff7fd23cbc7159f4c9ec29f88d",
+        "platform": "linux/arm64",
+        "isolation": "Disposable non-root container on the existing local Docker environment with no network or host mounts.",
+        "components": "components-linux.json"
+      },
+      "additional_private_replay": {
+        "started": "Fri Dec 18 16:23:18 UTC 2026",
+        "ended": "Fri Dec 18 16:23:42 UTC 2026",
+        "input_digest_before": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+        "input_digest_after": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+        "reports": [
+          "change OK",
+          "release OK"
+        ],
+        "service": "Simulated GitHub refs. Authorized public package observations from the reviewed cache.",
+        "coverage": 8
+      },
+      "previous_linux_status": "Unavailable. No native Linux or running local Docker installation. No VM provisioned.",
+      "macos_archive_replay": {
+        "started": "Fri Dec 18 18:20:10 UTC 2026",
+        "ended": "Fri Dec 18 18:22:16 UTC 2026",
+        "input_digest_before": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+        "input_digest_after": "a162e2571b1facc26f9440fa12682a488831cd21b83bb2c2292806cef0135d80",
+        "target": "Darwin/arm64/3.11.4",
+        "provider": "3cbf732bd161ec50195750a96b3098d6cd57f44f",
+        "base": "ff9a98f23e64bbb612d6837b0273700cccf2336f",
+        "harness": "57d58c45588ed07deec940fef7a298b4786e1c3a8067427513e60c88524c6d92",
+        "consumer": "ce641c1b00ab7a7be60de32ae2559c3ef564f5e1bedf067fbc7e5c233088e1e8",
+        "installations": 4,
+        "proposal": "stable",
+        "rollback": "identical",
+        "observations": "synthetic",
+        "exit": 0
+      }
+    },
+    "CHECK-003": {
+      "started": "Fri Dec 18 16:21:31 UTC 2026",
+      "ended": "Fri Dec 18 16:21:34 UTC 2026",
+      "input_digest_before": "e1c205e4803c290e315b8c7acb832790566362c4143e0797d15ed1d1355f1bad",
+      "input_digest_after": "e1c205e4803c290e315b8c7acb832790566362c4143e0797d15ed1d1355f1bad",
+      "result": "pass",
+      "command": "python scripts/dependencies/check.py --root <checkout> --base origin/main",
+      "harness": {
+        "result": "pass",
+        "inputs": "6cea194e63d3577870ff79c0d9590821dde6473e7ad02636d87adb837f0c228c",
+        "base_graph": "be7a67ed23df9198d22dd9a0041d26c75dc788e9c80028a4945c45c7c095e401",
+        "candidate_graph": "94a7bd0f874d2fb035a7c6d210f968a8a6068c4b28715877fc2461aa8367590b",
+        "policy": "db80a1b82f04c45bb4e4f0a13af3f768c7e2791f0cb881313aff42cd5af2be38",
+        "target": "Darwin/arm64/3.11.4",
+        "source": "github-reviewed-pip",
+        "observation": "07affa6a6256f6a6ff6d2e98d06831bc4eae28a791dcac1376219bede0e9a075",
+        "observed": 1797610127,
+        "expires": 1797696527,
+        "coverage": 9,
+        "findings": 0
+      },
+      "public_example": {
+        "result": "pass",
+        "inputs": "9eb1c0424053afdb8022729e7444732bbdeb01df5d29818a1aab0b43550d2094",
+        "base_graph": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "candidate_graph": "b6b4bfef1849356d43ada4cae039d50872bd5ae10872471c23d0732baac9feda",
+        "policy": "db80a1b82f04c45bb4e4f0a13af3f768c7e2791f0cb881313aff42cd5af2be38",
+        "target": "Darwin/arm64/3.11.4",
+        "source": "github-reviewed-pip",
+        "observation": "4e6b11302b324739511ab761ea7d1488220d80720ea3f3820b1c38f80813dadd",
+        "observed": 1797610741,
+        "expires": 1797697141,
+        "coverage": 8,
+        "findings": 0
+      },
+      "control": {
+        "observed": 1797610125,
+        "observation": "d8159bb087d9c0eb33022dd92b3cff0cf3826804ef03f931dd2ed101521cc7bc",
+        "coverage": 2,
+        "public_control": "GHSA-8q59-q68h-6hv4",
+        "severity": "critical",
+        "fixed_in": "5.4",
+        "comparisons": {
+          "6.0.2 to 5.3.1": [
+            1,
+            "blocked"
+          ],
+          "5.3.1 to 5.3.1": [
+            0,
+            "inherited"
+          ],
+          "5.3.1 to 6.0.2": [
+            0,
+            "resolved"
+          ]
+        }
+      },
+      "source": "Time-limited local observations collected from GitHub reviewed pip advisories for authorized public packages. No affected wheel installed."
+    },
+    "CHECK-004": {
+      "started": "Fri Dec 18 18:19:55 UTC 2026",
+      "ended": "Fri Dec 18 18:22:39 UTC 2026",
+      "input_digest_before": "67e52dd670142898ffb45cc28048feea4b408f19de6df645d43f98c6c329c1b1",
+      "input_digest_after": "67e52dd670142898ffb45cc28048feea4b408f19de6df645d43f98c6c329c1b1",
+      "result": "pass",
+      "guides": [
+        {
+          "language": "en",
+          "baseline": 0,
+          "drift": 1,
+          "restored": 0,
+          "missing_policy": 2
+        },
+        {
+          "language": "pt",
+          "baseline": 0,
+          "drift": 1,
+          "restored": 0,
+          "missing_policy": 2
+        },
+        {
+          "language": "es",
+          "baseline": 0,
+          "drift": 1,
+          "restored": 0,
+          "missing_policy": 2
+        }
+      ],
+      "controls": {
+        "bad hash": 1,
+        "missing transitive": 1,
+        "embedded index": 1,
+        "private coordinate": 2,
+        "restored": 0
+      },
+      "review": "review.md",
+      "distribution": "defer",
+      "archive_review": "Verified the archived dossier links, accepted ADR, Standard, architecture, Unreleased entry and all guide variants. Replayed the public fixture, checked the disabled schedule, and matched wheel hashes and notices on both targets against the qualification records."
+    }
+  },
+  "before_archive": {
+    "CHECK-001": {
+      "started": "Fri Dec 18 16:21:23 UTC 2026",
+      "ended": "Fri Dec 18 16:26:54 UTC 2026",
+      "input_digest_before": "7bec665c385088d19df3b74449102a5022857617218b9a94253f0bfbb2dbecfe",
+      "input_digest_after": "7bec665c385088d19df3b74449102a5022857617218b9a94253f0bfbb2dbecfe",
+      "result": "pass",
+      "command": "./scripts/validate/run.sh --quality-base origin/main",
+      "exit": 0,
+      "suites": {
+        "validators": 249,
+        "execution": 81,
+        "sifen_documentation": 15,
+        "issue_creation": 13
+      },
+      "total": 358,
+      "dependency_summary": {
+        "result": "pass",
+        "inputs": "6cea194e63d3577870ff79c0d9590821dde6473e7ad02636d87adb837f0c228c",
+        "base_graph": "be7a67ed23df9198d22dd9a0041d26c75dc788e9c80028a4945c45c7c095e401",
+        "candidate_graph": "94a7bd0f874d2fb035a7c6d210f968a8a6068c4b28715877fc2461aa8367590b",
+        "policy": "db80a1b82f04c45bb4e4f0a13af3f768c7e2791f0cb881313aff42cd5af2be38",
+        "target": "Darwin/arm64/3.11.4",
+        "source": "github-reviewed-pip",
+        "observation": "07affa6a6256f6a6ff6d2e98d06831bc4eae28a791dcac1376219bede0e9a075",
+        "observed": 1797610127,
+        "expires": 1797696527,
+        "coverage": 9,
+        "findings": 0
+      },
+      "repeat": {
+        "started": "Fri Dec 18 16:35:18 UTC 2026",
+        "ended": "Fri Dec 18 16:39:53 UTC 2026",
+        "exit": 0,
+        "input_digest_before": "7bec665c385088d19df3b74449102a5022857617218b9a94253f0bfbb2dbecfe",
+        "input_digest_after": "7bec665c385088d19df3b74449102a5022857617218b9a94253f0bfbb2dbecfe",
+        "suites": {
+          "validators": 249,
+          "execution": 81,
+          "sifen_documentation": 15,
+          "issue_creation": 13
+        },
+        "total": 358
+      }
+    },
+    "CHECK-004": {
+      "started": "Fri Dec 18 16:21:30 UTC 2026",
+      "ended": "Fri Dec 18 16:23:49 UTC 2026",
+      "input_digest_before": "96655df63b46fb0e3a380200815f9550a5a8b92403e06ee3b9b38bf0a4651fce",
+      "input_digest_after": "96655df63b46fb0e3a380200815f9550a5a8b92403e06ee3b9b38bf0a4651fce",
+      "result": "pass",
+      "guides": [
+        {
+          "language": "en",
+          "baseline": 0,
+          "drift": 1,
+          "restored": 0,
+          "missing_policy": 2
+        },
+        {
+          "language": "pt",
+          "baseline": 0,
+          "drift": 1,
+          "restored": 0,
+          "missing_policy": 2
+        },
+        {
+          "language": "es",
+          "baseline": 0,
+          "drift": 1,
+          "restored": 0,
+          "missing_policy": 2
+        }
+      ],
+      "controls": {
+        "bad hash": 1,
+        "missing transitive": 1,
+        "embedded index": 1,
+        "private coordinate": 2,
+        "restored": 0
+      },
+      "review": "review.md",
+      "distribution": "defer"
+    }
+  },
+  "before_archive_note": "Earlier results retained for traceability. The current checks include a rerun of CHECK-001 and CHECK-004 after the ADR status was aligned with the implementation and the dossier was archived."
+}

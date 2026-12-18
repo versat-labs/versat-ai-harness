@@ -10,7 +10,7 @@ import unittest
 import yaml
 from support import PACKAGE, sdd, write_config, simple_test
 
-sys.path.insert(0, str(PACKAGE / "tests/validators"))
+sys.path.append(str(PACKAGE / "tests/validators"))
 import test_sdd_v3
 
 
@@ -302,3 +302,22 @@ class VisibilityCompositionTests(unittest.TestCase):
             self.assertFalse(
                 any("Run every required suite" == s.get("name") for s in feedback)
             )
+
+
+class DependencyWorkflowTests(unittest.TestCase):
+    def test_dependency_assessment_runs_once_on_reviewed_events(self):
+        jobs = yaml.safe_load((PACKAGE / ".github/workflows/validate.yml").read_text())[
+            "jobs"
+        ]
+        checks = [
+            (job, step)
+            for job, config in jobs.items()
+            for step in config["steps"]
+            if "scripts/dependencies/check.py" in step.get("run", "")
+        ]
+        self.assertEqual(len(checks), 1)
+        job, step = checks[0]
+        self.assertIn("--github-event", step["run"])
+        self.assertIn("pull_request", jobs[job]["if"])
+        self.assertIn("refs/heads/main", jobs[job]["if"])
+        self.assertNotIn("secrets.", str(step))

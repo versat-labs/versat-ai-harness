@@ -192,3 +192,7 @@ The operator CLI renders product versions and notes from a reviewed Git base. Qu
 ## Database migration governance
 
 [ADR-0027](../decisions/0027-engine-independent-database-migrations.md) assigns ownership to each service. The [shared Standard](../../standards/core/database-migrations.md) resolves through core even when a store has no technology entry. A stateless consumer needs no migration tools. The [validator](../../validators/migrations/README.md) checks the service record and referenced Git blobs against a trusted comparison revision. Consumers use their own test environments, native migration histories and deployment controls to establish compatibility, exclusive execution and recovery. The Harness has no database access or deployment authority.
+
+## Dependency validation
+
+[ADR-0028](../decisions/0028-dependency-validation.md) applies the [shared policy](../../standards/core/dependencies.md) to managed packages. Git discovery, pip and advisory requests run in explicit adapters under `scripts/dependencies/`. Validators under `validators/dependencies/` compare normalized graphs and observations without execution. The Standards lock pins policy and the package manager locks build inputs. Private execution retains local candidate verification. The optional update example produces local patches independently of full validation.

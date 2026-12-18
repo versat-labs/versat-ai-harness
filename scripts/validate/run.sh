@@ -48,6 +48,9 @@ if [[ "${VERSAT_STRUCTURAL_ONLY:-}" != "1" ]]; then
   elif ! bash "${repo_root}/scripts/validate/quality.sh" --root "$repo_root" --base "$quality_base"; then
     failures=$((failures + 1))
   fi
+  if [[ -n "$quality_base" ]] && ! "$validation_python" -B "$repo_root/scripts/dependencies/check.py" --root "$repo_root" --base "$quality_base"; then
+    failures=$((failures + 1))
+  fi
 fi
 
 required_files=(

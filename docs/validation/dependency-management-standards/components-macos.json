@@ -1,0 +1,167 @@
+{
+  "scope": "Artifact metadata and notice SHA-256 values for local test wheels. No distribution approval.",
+  "source": "PyPI",
+  "wheels": [
+    {
+      "name": "PyYAML",
+      "version": "6.0.1",
+      "scopes": [
+        "consumer"
+      ],
+      "sha256": "f003ed9ad21d6a4713f0a9b5a7a0a79e08dd0f221aff4525a2be4c346ee60aab",
+      "metadata": "MIT",
+      "notices": {
+        "LICENSE": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+      }
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.2",
+      "scopes": [
+        "harness"
+      ],
+      "sha256": "1e2120ef853f59c7419231f3bf4e7021f1b936f6ebd222406c3b60212205d2ee",
+      "metadata": "MIT",
+      "notices": {
+        "LICENSE": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+      }
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "scopes": [
+        "harness",
+        "consumer"
+      ],
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "metadata": "MIT",
+      "notices": {
+        "licenses/LICENSE": "882115c95dfc2af1eeb6714f8ec6d5cbcabf667caff8729f42420da63f714e9f"
+      }
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.22.0",
+      "scopes": [
+        "consumer"
+      ],
+      "sha256": "ff4cfd6b1367a40e7bc6411caec72effadd3db0bbe5017de188f2d6108335802",
+      "metadata": "MIT",
+      "notices": {
+        "licenses/COPYING": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+      }
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.23.0",
+      "scopes": [
+        "harness"
+      ],
+      "sha256": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566",
+      "metadata": "MIT",
+      "notices": {
+        "licenses/COPYING": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+      }
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "scopes": [
+        "harness",
+        "consumer"
+      ],
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "metadata": "MIT",
+      "notices": {
+        "licenses/COPYING": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+      }
+    },
+    {
+      "name": "packaging",
+      "version": "24.2",
+      "scopes": [
+        "consumer"
+      ],
+      "sha256": "09abb1bccd265c01f4a3aa3f7a7db064b36514d2cba19a2f694fe6150451a759",
+      "metadata": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: BSD License"
+      ],
+      "notices": {
+        "LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      }
+    },
+    {
+      "name": "packaging",
+      "version": "25.0",
+      "scopes": [
+        "harness"
+      ],
+      "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+      "metadata": [
+        "License :: OSI Approved :: Apache Software License",
+        "License :: OSI Approved :: BSD License"
+      ],
+      "notices": {
+        "licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5"
+      }
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "scopes": [
+        "harness",
+        "consumer"
+      ],
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "metadata": "MIT",
+      "notices": {
+        "licenses/COPYING": "42dcd63495f87b4eb7c7757afa379bb55a53f94afd7a5f657d9adf57236e515c"
+      }
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "scopes": [
+        "harness",
+        "consumer"
+      ],
+      "sha256": "3231c4c0e521dafa5be0c9f114ee2c2ad46650836f2d72caa86801950c3e7044",
+      "metadata": "MIT",
+      "notices": {
+        "licenses/LICENSE": "314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909"
+      }
+    },
+    {
+      "name": "ruff",
+      "version": "0.14.14",
+      "scopes": [
+        "harness"
+      ],
+      "sha256": "026c1d25996818f0bf498636686199d9bd0d9d6341c9c2c3b62e2a0198b758de",
+      "metadata": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "notices": {
+        "licenses/LICENSE": "2597d854122b77ddc71971564ca2350a37608575ce324adc5650a2b2051c8f18"
+      }
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "scopes": [
+        "harness",
+        "consumer"
+      ],
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "metadata": "PSF-2.0",
+      "notices": {
+        "licenses/LICENSE": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+      }
+    }
+  ]
+}

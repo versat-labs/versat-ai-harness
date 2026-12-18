@@ -42,6 +42,12 @@ A structural pass lists `address-v2` under `appended`. A declared change without
 
 For a table, add a delivery column. For a document, add a nested address field. In both cases rehearse old and new reads and writes on your engine, resume an interrupted backfill and reconcile concurrent edits. The consumer pipeline verifies the release and target before applying pending changes under exclusive access. Keep application rollback safe until old clients and rollback versions retire. Only then authorize removal in a later release with verified recovery. On partial failure stop, reconcile the stored state and correct forward or restore with intervening writes preserved. A structural pass alone cannot authorize deployment.
 
+## Managed packages
+
+Choose an exact provider containing this feature, refresh its Standards lock and preserve custom checks. Follow the [Python setup](../../guides/project-validation.md#managed-dependencies) to authorize public names and prepare approved wheels. For a compatible update, change the direct pin in `requirements.in`, regenerate `requirements.txt` with hashes and run `bash scripts/validate/run.sh --quality-base origin/main`. A stale pin fails. Reconcile the constraints, regenerate and repeat. Use approved local checks for private packages. Private projects keep pre-PR validation local.
+
+Use the Mac and Linux together only for initial qualification and changes affecting compatibility. Use native Linux or a local Linux Docker container, including on Windows. No VM provisioning is needed.
+
 ## References
 
 - [Project validation (English)](../../guides/project-validation.md)
