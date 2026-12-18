@@ -46,6 +46,7 @@ else
   else
     PYTHON="$validation_python" bash "$VERSAT_HARNESS_ROOT/scripts/validate/quality.sh" \
       --root "$project_root" "${quality_args[@]}" >&2 || quality_status=$?
+    "$validation_python" -B "$VERSAT_HARNESS_ROOT/scripts/dependencies/check.py" --root "$project_root" "${quality_args[@]}" >&2 || quality_status=$?
   fi
 fi
 

@@ -48,6 +48,12 @@ Se um repositório privado já usa Actions, revise em conjunto a versão exata d
 
 [Procedimento técnico](../../guides/project-validation.md#private-pre-pr-validation)
 
+## Atualizações opcionais
+
+Experimente o [exemplo de proposta](../../guides/project-validation.md#managed-dependencies) em uma cópia limpa. Revise o patch local e o resultado da validação completa. Agrupe atualizações compatíveis, separe mudanças de versão principal ou anteriores à 1.0 e priorize correções de segurança. Se a resolução falhar, confira as restrições e os wheels aprovados antes de repetir.
+
+Para habilitar verificações semanais, adapte o exemplo inativo `weekly.cron.example` em um agendador local autorizado. Só considere o monitoramento ativo após confirmar uma execução bem-sucedida com a configuração atual no último intervalo programado. Remova o agendamento para desativá-lo. As verificações obrigatórias continuam. Para reverter a adoção, restaure em conjunto a versão exata anterior do provedor, o lock dos Standards, os manifestos, os locks de pacotes, o ambiente, o script de validação e o verificador de relatórios correspondente. Repita a validação e confira as proteções existentes.
+
 ## Referências
 
 - [Skill (inglês)](../../../skills/project-maintenance/SKILL.md)

@@ -315,3 +315,27 @@ class RunnerTests(unittest.TestCase):
         )
         self.assertEqual(result["result"], "pass", (output / "stderr.txt").read_text())
         self.assertIn("venv-preserved", (output / "stdout.txt").read_text())
+
+
+class DependencyInspectionTests(unittest.TestCase):
+    def test_inspection_does_not_launch_dependency_adapter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = write_config(root)
+            simple_test(root)
+            (root / "requirements.in").write_text("synthetic==1")
+            config["inputs"]["include"].append("requirements.in")
+            (root / ".versat/validation.yaml").write_text(yaml.safe_dump(config))
+            status = subprocess.run(
+                [
+                    sys.executable,
+                    str(PACKAGE / "scripts/testing/run.py"),
+                    "inspect",
+                    "--root",
+                    root,
+                ],
+                capture_output=True,
+                env={**os.environ, "VERSAT_DEPENDENCY_POLICY": str(root / "missing")},
+            )
+            self.assertEqual(status.returncode, 0, status.stderr)
+            self.assertFalse((root / ".versat/validation-runs").exists())

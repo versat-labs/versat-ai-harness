@@ -8,6 +8,8 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ### Added
 
+- Verify managed dependency resolution and newly introduced vulnerabilities with the existing validation command. Review the [adoption guide](docs/guides/project-validation.md#managed-dependencies) before updating the provider and Standards lock.
+
 - Verify service migration histories across database engines with a read-only Git comparison. Adopt the shared [migration policy](standards/core/database-migrations.md) through a reviewed provider and lock update. Consumers keep their own execution tools.
 
 ## [0.7.0] - 2026-12-16

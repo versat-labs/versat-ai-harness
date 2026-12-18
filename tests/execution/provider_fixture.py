@@ -21,6 +21,7 @@ def snapshot(package, index_update=None):
         "standards",
         "schemas",
         "scripts/testing",
+        "scripts/dependencies",
         "scripts/release",
         "scripts/validate",
         "validators",

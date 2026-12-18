@@ -313,3 +313,55 @@ print(json.dumps(reply))
                 "failure_codes"
             ],
         )
+
+
+class DependencyEvidenceTests(unittest.TestCase):
+    def test_reject_missing_and_stale_for_both_report_types(self):
+        from unittest.mock import patch
+        import time
+
+        sys.path.insert(0, str(PACKAGE / "validators/testing"))
+        import candidate
+        from common import contract
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            info = ("a" * 40, {}, {"requirements.in": "demo==1"})
+            (root / "requirements.in").write_text("demo==1")
+            cfg = {"inputs": {"include": ["requirements.in"], "exclude": []}}
+            trusted = candidate.dependencies.settings(root)
+            now = int(time.time())
+            result = dict(
+                result="pass",
+                inputs=candidate.dependencies.binding(root, info, trusted),
+                base_graph="a" * 64,
+                candidate_graph="b" * 64,
+                target=candidate.dependencies.TARGET,
+                policy=candidate.dependencies.policy_digest(trusted),
+                source="github-reviewed-pip",
+                observation="c" * 64,
+                observed=now,
+                expires=now + 3600,
+                coverage=1,
+                findings=0,
+            )
+            with patch.object(candidate.dependencies, "discover", return_value=info):
+                candidate.verify_dependencies(root, info[0], cfg, result)
+                for bad in (
+                    None,
+                    result | {"inputs": "0" * 64},
+                    result | {"expires": now},
+                    result | {"expires": now + 86401},
+                    result | {"coverage": 0},
+                    result | {"source": "reviewed-native"},
+                    result | {"result": "fail"},
+                ):
+                    with self.assertRaises(ValueError):
+                        candidate.verify_dependencies(root, info[0], cfg, bad)
+            for kind in ("candidate-report", "release-candidate-report"):
+                schema = contract.read_yaml(
+                    PACKAGE / "schemas" / (kind + ".schema.yaml")
+                )
+                v = contract.Draft202012Validator(schema["properties"]["dependencies"])
+                self.assertTrue(v.is_valid(result))
+                self.assertFalse(v.is_valid(result | {"raw": "private"}))

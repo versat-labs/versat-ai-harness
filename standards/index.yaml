@@ -13,6 +13,7 @@ core:
     - core/coding.md
     - core/testing.md
     - core/database-migrations.md
+    - core/dependencies.md
     - core/observability.md
 
 profiles:

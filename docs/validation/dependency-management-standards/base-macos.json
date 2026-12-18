@@ -1,0 +1,91 @@
+{
+  "commit": "ff9a98f23e64bbb612d6837b0273700cccf2336f",
+  "manifest_sha256": "32b985d71a912860df87f49b24b7c17ff02b6615581a0f09a7d9be6cf0850707",
+  "source": "https://pypi.org/simple",
+  "environment": [
+    "Darwin",
+    "arm64",
+    "3.11.4"
+  ],
+  "pip": "23.1.2",
+  "purpose": "Observed pre-migration resolution on macOS, reconciled with the installed versions. No historical or Linux installation claim.",
+  "packages": [
+    {
+      "name": "PyYAML",
+      "version": "6.0.2",
+      "sha256": "1e2120ef853f59c7419231f3bf4e7021f1b936f6ebd222406c3b60212205d2ee",
+      "requires": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.23.0",
+      "sha256": "fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566",
+      "requires": [
+        "attrs>=22.2.0",
+        "importlib-resources>=1.4.0; python_version < '3.9'",
+        "jsonschema-specifications>=2023.03.6",
+        "pkgutil-resolve-name>=1.3.10; python_version < '3.9'",
+        "referencing>=0.28.4",
+        "rpds-py>=0.7.1",
+        "fqdn; extra == 'format'",
+        "idna; extra == 'format'",
+        "isoduration; extra == 'format'",
+        "jsonpointer>1.13; extra == 'format'",
+        "rfc3339-validator; extra == 'format'",
+        "rfc3987; extra == 'format'",
+        "uri-template; extra == 'format'",
+        "webcolors>=1.11; extra == 'format'",
+        "fqdn; extra == 'format-nongpl'",
+        "idna; extra == 'format-nongpl'",
+        "isoduration; extra == 'format-nongpl'",
+        "jsonpointer>1.13; extra == 'format-nongpl'",
+        "rfc3339-validator; extra == 'format-nongpl'",
+        "rfc3986-validator>0.1.0; extra == 'format-nongpl'",
+        "uri-template; extra == 'format-nongpl'",
+        "webcolors>=24.6.0; extra == 'format-nongpl'"
+      ]
+    },
+    {
+      "name": "ruff",
+      "version": "0.14.14",
+      "sha256": "026c1d25996818f0bf498636686199d9bd0d9d6341c9c2c3b62e2a0198b758de",
+      "requires": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "requires": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "requires": [
+        "referencing>=0.31.0"
+      ]
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "requires": [
+        "attrs>=22.2.0",
+        "rpds-py>=0.7.0",
+        "typing-extensions>=4.4.0; python_version < '3.13'"
+      ]
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "sha256": "3231c4c0e521dafa5be0c9f114ee2c2ad46650836f2d72caa86801950c3e7044",
+      "requires": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "requires": []
+    }
+  ]
+}

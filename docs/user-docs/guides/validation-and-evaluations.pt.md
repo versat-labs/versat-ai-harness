@@ -42,6 +42,12 @@ Se a verificação estrutural passar, `appended` incluirá `address-v2`. Uma mud
 
 Em uma tabela, adicione uma coluna de entrega. Em um documento, adicione um campo de endereço aninhado. Nos dois casos, teste leituras e gravações das duas versões no motor escolhido, retome uma migração de dados interrompida e reconcilie edições concorrentes. O pipeline do consumidor verifica a versão e o destino antes de aplicar as mudanças pendentes com acesso exclusivo. Mantenha a reversão da aplicação segura até retirar os clientes antigos e as versões de retorno. Só então autorize a remoção em uma versão posterior, com recuperação testada. Em caso de falha parcial, pare, confira o estado persistido e aplique uma correção ou restaure os dados preservando as gravações posteriores. A validação estrutural sozinha não autoriza o deploy.
 
+## Pacotes gerenciados
+
+Escolha uma versão exata do provedor que contenha o recurso, atualize o lock dos Standards e preserve as verificações personalizadas. Siga a [configuração Python](../../guides/project-validation.md#managed-dependencies) para autorizar nomes públicos e preparar os wheels aprovados. Para uma atualização compatível, altere a versão direta em `requirements.in`, regenere `requirements.txt` com hashes e execute `bash scripts/validate/run.sh --quality-base origin/main`. Uma versão divergente causa falha. Reconcilie as restrições, regenere o arquivo e repita. Use verificações locais aprovadas para pacotes privados. Em projetos privados, mantenha a validação pré-PR local.
+
+Exija Mac e Linux juntos apenas na homologação inicial e em alterações relevantes de compatibilidade. Use Linux nativo ou um contêiner Linux no Docker local, inclusive no Windows. Não é preciso provisionar VMs.
+
 ## Referências
 
 - [Project validation (inglês)](../../guides/project-validation.md)

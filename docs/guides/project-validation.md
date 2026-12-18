@@ -143,3 +143,49 @@ Run the full wrapper in the appropriate [validation environment](#private-pre-pr
 Repeat the comparison against the last approved service release and bind the rehearsal to the exact release inputs. Verify provenance and digests or an attested build mapping. Under exclusive access, recheck the physical target, authority, recognized baseline and the native record of applied IDs and digests. Verify completed work and automatically apply only the remaining ordered suffix. Persist each attempt before writing and verify postconditions before advancement. Stop if authority is lost. Hold dependent rollout on unknown or divergent state. Reacquire exclusion and inspect actual effects before retrying.
 
 Keep the old address readable while both versions run. Reconcile old-only writes and changed or deleted records during bounded backfill. Verify application rollback with new writes. Retire dependent clients and rollback versions before any later removal. Check recovery rehearsal, release-specific authorization and reconciliation again at removal. Record stop limits, alert owner, recovery time and tolerable data loss in each recovery plan. Beyond the rollback boundary, correct forward or restore and replay intervening writes. Log safe attempt identifiers, outcomes and authorization references in restricted storage. Reverting the provider, lock and wrapper together restores the integration only. Preserve history and equivalent controls or suspend promotion.
+
+## Managed dependencies
+
+The [shared Standard](../../standards/core/dependencies.md) applies when the project manages packages. Verify an exact provider including [ADR-0028](../decisions/0028-dependency-validation.md), refresh the Standards lock and merge the updated wrapper with existing commands. Keep the previous combination for rollback. Projects with no managed inputs need no package inventory or monitor.
+
+### Python setup
+
+Use CPython 3.11 with the provider's hash-locked `requirements-validation.txt`. Prepare the interpreter and approved wheels separately. Keep application dependencies in their own environment. The reference compiler is uv 0.13.10. Only explicit regeneration edits the lock. For the Harness substitute `requirements-validation` for `requirements` in this example.
+
+```sh
+uv pip compile --no-config --no-header --no-annotate --generate-hashes --only-binary :all: --python-version 3.11.4 requirements.in -o requirements.txt
+git add -- requirements.in requirements.txt
+bash scripts/validate/run.sh --quality-base origin/main
+```
+
+Review sources and supported wheel hashes before installing. Add every native input and source configuration to the existing suite input scope. For private projects also include the reviewed lock digests in the reference environment and use the [local pre-PR path](#private-pre-pr-validation). The wrapper checks each pair named `requirements.in` or `requirements-<name>.in` with its adjacent `.txt`. It detects standalone locks and other known formats such as npm, Maven, NuGet and Dart. A detected unsupported input needs reviewed equivalent coverage. A new package set is introduced only when the trusted target confirms its absence. For first adoption from an existing unpaired manifest, establish the trusted baseline before switching. The Harness migration includes a separate [resolution](../../validators/dependencies/ff9a98f.pins) restricted to the original manifest at `ff9a98f`. It describes adoption, without claiming historical installations.
+
+### Trust and recovery
+
+Set `VERSAT_DEPENDENCY_POLICY` in the trusted launcher to an absolute, externally controlled JSON file outside the project. Use owner-only write access. For an example containing only public PyYAML, use `{"public":["pyyaml"]}`. Include the normalized names of all authorized direct and transitive public packages. Consumers start with no public lookup authorization. The Harness defaults to its reviewed validation tools. Keep the file and its provisioning outside candidate control. A project file, proposed workflow or submitted report cannot authenticate a decision.
+
+Set `VERSAT_WHEELS` to a trusted absolute wheelhouse outside the checkout for local verification. Populate it from approved sources, including both revisions. Without it the reference resolves against PyPI. Use the Python adapter only for approved public packages. For private packages, custom formats or private mirrors configure the equivalent check below. The reference rejects embedded indexes, source builds, nested includes, editable installs and direct URLs.
+
+The GitHub reviewed advisory query uses package metadata spellings alongside normalized names. It excludes unreviewed advisories and malware. To reuse complete responses set `VERSAT_ADVISORY_CACHE` to an owner-only directory outside the checkout. Never share writable caches across trust boundaries. Refresh on advisory changes with `VERSAT_REFRESH_ADVISORIES=1`. Incomplete pagination, rate limits, unknown severity, source errors or expiry at 24 hours prevent a current pass. Restore authorized access or refresh the trusted data and rerun. A missing trusted base requires complete Git history.
+
+For an authorized local diagnosis run the following command. Keep detailed output restricted. Exit 0 means complete acceptable coverage or no managed inputs, 1 means a violation, and 2 means unverified. The full wrapper returns nonzero for either problem. Existing CI and private candidate controls still apply.
+
+```sh
+"$PYTHON" "$VERSAT_HARNESS_ROOT/scripts/dependencies/check.py" --root . --base origin/main --details
+```
+
+An optional `stricter` list names advisories that must always block. Exceptions are disabled by default. If organizational policy allows them, the trusted launcher can provision an `authority` object with an external absolute `path`, reviewed file `sha256` and allowed `issuers`. Verify decision authority independently before pinning the file. Each authorized JSON array entry supplies `authorized` set to true, `issuer`, `reason`, `mitigation`, UTC epoch `expires` and ordered `scope` values for advisory, pip, normalized name, version, source, manifest path and target. An invalid authority record cannot grant a pass. Do not let a PR replace the launcher, policy or approved hashes.
+
+For an existing equivalent native check set `equivalent` to a trusted executable's absolute `path` and reviewed `sha256`. This adapter owns the entire comparison, including stricter controls and advisory coverage. It receives JSON on stdin with `base`, `previous` and `candidate` path-to-content maps and `target`. It runs outside the project with a clean environment. Return 1 for violations and 2 for unavailable evidence. For 0, return JSON with `result` equal to `pass`, `inputs` equal to the canonical request digest from `validators/dependencies/policy.py`, complete `paths`, integer `coverage` and `findings` counts, and UTC epoch `observed` and `expires`. Only use this route after reviewing the adapter's behavior against the Standard.
+
+### Qualification and maintenance
+
+Run the two-platform rehearsal on initial adoption of the mechanism and changes affecting platform compatibility. Use a Mac for macOS and existing native Linux or a local Linux Docker container, including on Windows hosts. No new VMs are required. Ordinary PRs run the normal checks once in the project's environment. For the dedicated rehearsal, supply the approved wheelhouse with both sets of Harness wheels plus PyYAML 6.0.1, jsonschema 4.22.0 and packaging 24.2, and place pinned uv on PATH. Run `python tests/execution/check_dependency_adoption.py --base origin/main`. Fixture advisories exercise behavior independently of live verification.
+
+For optional updates, run the [proposal example](../../project-templates/artifacts/validation/dependencies/propose.py) in a clean trusted consumer with the provider, Python, policy and wheelhouse configured above. The wheelhouse supplies reviewed newer versions. Keep the output outside the checkout.
+
+```sh
+"$PYTHON" "$VERSAT_HARNESS_ROOT/project-templates/artifacts/validation/dependencies/propose.py" requirements.in --uv /absolute/path/to/uv > /private/path/update.patch
+```
+
+Review the selected group, patch and full command outcome together. A patch can still require a changelog entry or other review work. Regenerate for other supported wheel targets where needed. Only activate the weekly example in an authorized environment. Removing the scheduled invocation leaves mandatory validation intact.

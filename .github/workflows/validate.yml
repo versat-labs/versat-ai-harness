@@ -24,7 +24,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-validation.txt
       - name: Install validation dependencies
-        run: python -m pip install -r requirements-validation.txt
+        run: python -m pip install --require-hashes --only-binary=':all:' -r requirements-validation.txt
       - name: Validate repository contracts
         env:
           SDD_REQUIRE_ARCHIVE: ${{ github.event_name == 'push' || github.event.pull_request.draft == false }}
@@ -37,6 +37,9 @@ jobs:
           else
             ./scripts/validate/run.sh --baseline "$SDD_BASELINE"
           fi
+      - name: Verify managed dependencies
+        if: ${{ !cancelled() }}
+        run: python -B scripts/dependencies/check.py --root . --github-event "$GITHUB_EVENT_PATH"
   quality:
     if: github.event_name == 'pull_request' || !github.event.deleted
     runs-on: ubuntu-latest
@@ -51,7 +54,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-validation.txt
       - name: Install validation dependencies
-        run: python -m pip install -r requirements-validation.txt
+        run: python -m pip install --require-hashes --only-binary=':all:' -r requirements-validation.txt
       - name: Check coding conventions and changelog
         run: bash scripts/validate/quality.sh --root . --github-event "$GITHUB_EVENT_PATH"
       - name: Check published translations

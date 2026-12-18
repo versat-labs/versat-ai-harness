@@ -6,6 +6,7 @@ import platform
 import re
 import subprocess
 import sys
+import time
 from importlib.metadata import version
 from pathlib import Path
 
@@ -15,6 +16,9 @@ PACKAGE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PACKAGE / "scripts/testing"))
 from common import contract, digest_file, sdd  # noqa: E402 - resolve modules from the pinned provider tree
 from provider import verify as verify_provider  # noqa: E402 - resolve modules from the pinned provider tree
+
+sys.path.insert(0, str(PACKAGE / "scripts/dependencies"))
+import check as dependencies  # noqa: E402
 
 OUTPUT = ".versat/validation-runs"
 OID = re.compile(r"(?:[a-f0-9]{40}|[a-f0-9]{64})")
@@ -181,6 +185,9 @@ def verify(root, report, expected):
     ):
         raise ValueError("Candidate quality, archive and execution must all pass")
     config = contract.load_config(root)
+    verify_dependencies(
+        root, expected["target_tip"], config, report.get("dependencies")
+    )
     suites = {s["id"]: s for s in config["suites"]}
     if [s["suite"] for s in report["suites"]] != config["required_suites"]:
         raise ValueError("Candidate does not contain the full required suite list")
@@ -193,6 +200,40 @@ def verify(root, report, expected):
                 raise ValueError("Required test assertions failed")
         elif "counts" in row:
             raise ValueError("Exit-status checks cannot declare test counts")
+
+
+def verify_dependencies(root, tip, config, summary):
+    info = dependencies.discover(root, tip)
+    if not info[1] and not info[2]:
+        if summary is not None:
+            raise ValueError("Unexpected dependency result")
+        return
+    if not summary or summary["result"] != "pass":
+        raise ValueError("Missing passing dependency evidence")
+    for filename in info[2]:
+        if not contract.covered(root, root / filename, config["inputs"]):
+            raise ValueError("Include package inputs in the validation scope")
+    trusted = dependencies.settings(root)
+    if "equivalent" in trusted:
+        from native import verified_file
+
+        verified_file(root, trusted["equivalent"])
+    else:
+        # Detect revoked or replaced external authority even when policy is unchanged.
+        dependencies.decisions(root, trusted)
+    if (
+        summary["inputs"] != dependencies.binding(root, info, trusted)
+        or summary["source"]
+        != ("reviewed-native" if "equivalent" in trusted else dependencies.policy.FEED)
+        or summary["target"] != dependencies.TARGET
+        or summary["policy"] != dependencies.policy_digest(trusted)
+        or summary["coverage"] < 1
+        or not summary["observed"]
+        <= time.time()
+        < summary["expires"]
+        <= summary["observed"] + dependencies.policy.TTL
+    ):
+        raise ValueError("Stale dependency evidence. Rerun local validation")
 
 
 def read_report(path, *, with_digest=False):

@@ -48,6 +48,12 @@ For a private repository already using Actions, review the exact provider pin, c
 
 [Technical procedure](../../guides/project-validation.md#private-pre-pr-validation)
 
+## Optional updates
+
+Try the [proposal example](../../guides/project-validation.md#managed-dependencies) in a clean checkout. Review the local patch and full validation outcome. Group compatible updates, isolate major or pre-1.0 changes and address security fixes first. If resolution fails, review constraints and approved wheels before retrying.
+
+To enable weekly checks, adapt the inactive `weekly.cron.example` in an authorized local scheduler. Confirm a successful run with the current settings within the last scheduled interval before claiming active monitoring. Remove the job to disable it. Required checks continue. To roll back adoption, restore the previous exact provider, Standards lock, manifests, package locks, environment, wrapper and matching report verifier together. Rerun validation and check existing protections.
+
 ## References
 
 - [Skill (English)](../../../skills/project-maintenance/SKILL.md)

@@ -193,7 +193,8 @@
           "classification",
           "stale",
           "environment",
-          "refs"
+          "refs",
+          "dependencies"
         ]
       }
     },
@@ -214,6 +215,76 @@
         "pass",
         "fail",
         "unverified"
+      ]
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "base_graph": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "candidate_graph": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policy": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observation": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expires": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail",
+            "unverified"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "source": {
+          "enum": ["github-reviewed-pip", "reviewed-native"]
+        }
+      },
+      "required": [
+        "inputs",
+        "base_graph",
+        "candidate_graph",
+        "policy",
+        "observation",
+        "observed",
+        "expires",
+        "coverage",
+        "findings",
+        "result",
+        "target",
+        "source"
       ]
     }
   },
