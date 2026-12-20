@@ -1,0 +1,24 @@
+{
+  "CHECK-002": {
+    "start": "2026-12-19T20:39:36Z",
+    "end": "2026-12-19T20:40:56Z",
+    "seconds": 80,
+    "before": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+    "after": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b"
+  },
+  "CHECK-006": {
+    "start": "2026-12-19T20:36:37Z",
+    "end": "2026-12-19T20:38:09Z",
+    "seconds": 92,
+    "before": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+    "after": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b"
+  },
+  "focused_first": [
+    "2026-12-19T20:36:12Z\nc112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+    "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b"
+  ],
+  "focused_bytecode": [
+    "2026-12-19T20:37:52Z\nc112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+    "2026-12-19T20:39:12Z\nc98cd4c795658c0b699e888d5d89954295d889b446571c28eefd70240386260e"
+  ]
+}

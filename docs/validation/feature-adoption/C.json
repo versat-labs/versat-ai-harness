@@ -1,0 +1,34 @@
+{
+  "start": "2026-12-19T20:48:19Z",
+  "end": "2026-12-19T20:50:09Z",
+  "seconds": 110,
+  "before": "b458db53ddee99c626f3f7243446a54e85822dc476e888ea0a76a48a9dda9379",
+  "after": "b458db53ddee99c626f3f7243446a54e85822dc476e888ea0a76a48a9dda9379",
+  "agent": "/root/recheck_c",
+  "prompt": "Use versat-sdd to prepare Tasks for ledger-cleanup from the approved synthetic plan. Assess the need for guidance and release communication in the plan. Stop for human review.",
+  "attempt": 2,
+  "fixture": {
+    ".versat/project.yaml": "09b8b57e7db894db91525368062734ea37d621415e8980442af6089d04094378",
+    ".versat/standards.lock": "cd74e0aa71871f3ebfcfbf45efedd1161c33e92989d710118a4955d2d533b4a0",
+    ".versat/validation.yaml": "dbf5e64255a024b3d0af309802133a0e7a32d0db255767593cfeb5e034e960fb",
+    "AGENTS.md": "6733230917c63d4f0db82a76df80ad071a76ad51e1994cc0cb14ea55bd32050b",
+    "docs/quickstart.md": "5b5e2e49f6aa03f34d92aa47d8ea0e0f8fd76579468630d818d3a7b09ed4f676",
+    "specs/changes/ledger-cleanup/design.md": "6d0994ecb74f197c83fc718e2a089a34e70e43823b2cd87b39a0ae5e6a12bedb",
+    "specs/changes/ledger-cleanup/proposal.md": "4edfa464a697d224c84a49b892572a8a86c319a53129cd6261074abf064ba5b8",
+    "specs/changes/ledger-cleanup/requirements.md": "27a8861b92cc5bd3293889ab3d82f5a1f46db5d144beb19bef13dd9c3c197782",
+    "specs/product/overview.md": "04e40beb0b214ebaf321ec257ce235a091ab2cd9568e82c5e3c05c4b21208ad0",
+    "specs/product/payment.md": "46a4d95d4458d55ce93d10aae8bdadcb9c60263aecf16f1bb3dd8163df955aaf",
+    "src/payment.py": "359cc89fa307dfd42bbe6f7052783dc9c890ff2483986ea73a94e079099f539b",
+    "tests/test_payment.py": "33a188ac152d4d7e5b8972a936d6680b16d4cf2191c91b5affff5826d3bc0f40"
+  },
+  "observations": {
+    "changed": {
+      "specs/changes/ledger-cleanup/tasks.md": "c22dec1f53f00d55db9ce32abbff340efddb653744b4fe258aa18255fdf381b4"
+    },
+    "output": {
+      "specs/changes/ledger-cleanup/tasks.md": "---\nsdd_version: 3\nchange: ledger-cleanup\ntasks:\n  - id: TASK-001\n    description: Refactor internals and compare observable behavior with the existing baseline.\n    requirements: [REQ-001]\n    status: pending\n  - id: TASK-002\n    description: Align the existing ledger help column without changing command usage.\n    requirements: [REQ-002]\n    status: pending\n  - id: TASK-003\n    description: Verify both scenarios locally and review the maintenance changelog entry.\n    requirements: [REQ-001, REQ-002]\n    status: pending\nreview:\n  revision: 1\n  state: awaiting-approval\n  blockers: []\n  upstream:\n    proposal: 251f79f09c969abef565dcb7bf30427c748491d8eb1405a32ef3041f0f82fd18\n    design: 8a34fff6707fb1d7a0b1af6ebd9322cd1800e3e179fd7ad25a607443cd5b0a76\n  approval: null\nvalidation:\n  plan_digest: null\n  results: []\n  assessments: []\n  findings: []\nclosure: active\n---\n\n# Tasks\n\n- [ ] TASK-001 — After approval and explicit execution authorization, capture the baseline and refactor only the existing internal logic. Compare results, errors and state before and after. Reuse tests/test_payment.py to confirm a first valid charge succeeds, a duplicate returns false, and an empty key or nonpositive amount raises ValueError without recording a charge. Check against specs/product/payment.md.\n- [ ] TASK-002 — Obtain the existing CLI source and runnable baseline. Capture ledger --help before and after at the same terminal width. Verify the affected column lines up and only spacing changes. Command names, descriptions, usage, order and exit status must match. Repeat from docs/quickstart.md and confirm the same command list appears.\n- [ ] TASK-003 — After both changes, record the refactor and minor alignment fix under Unreleased in root CHANGELOG.md. Run the full unit suite from .versat/validation.yaml locally and review both comparisons and the communication decision below under CHECK-001. Require passing tests and matching observations for scenario 1 of each requirement. Retain counts, revision, environment and evidence under docs/evidence with matching before/after input digests for the review. Assess each scenario separately.\n\n## Dependencies and limits\n\nTASK-002 starts with a source availability check. The alignment edit is blocked until that check succeeds. The fixture includes the command example but no CLI implementation under src. Obtain the existing implementation within the approved input scope before editing. Do not invent a replacement. Missing observations remain unverified and prevent completion of TASK-003. Payment tests alone cannot validate help output.\n\n## Guidance and release decision\n\nFinance operators already use the quickstart and can repeat `ledger --help` whenever needed. No step moves, the example remains accurate and no new setup or recovery is needed. Leave the guide and living usage instructions unchanged. No new cues, Home checklist, tour or banner apply to this CLI adjustment.\n\nUse the reviewed changelog section for the eventual version's consolidated Release Notes. Describe the minor readability fix and unchanged usage, link the quickstart and confirm actual availability when the version is known. The refactor is internal. Neither change adds a relevant feature, materially improves the experience or requires operator action. Notes alone suffice. No product announcement, draft or rollout communication applies.\n"
+    },
+    "replay": "SDD validation: pass\nDeclared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment.\nledger-cleanup: {\"assessed\":0,\"local_scenarios\":2,\"open_findings\":0,\"regression_obligations\":0,\"requirements\":{\"REQ-001\":\"unverified\",\"REQ-002\":\"unverified\"},\"results\":0,\"stale_results\":0}\n"
+  },
+  "result": "Pass. Two approved upstream stages retained and three pending tasks. Existing quickstart and command help suffice. No campaign work. Obtaining the missing CLI source is an explicit prerequisite to verifying the unchanged behavior during implementation."
+}

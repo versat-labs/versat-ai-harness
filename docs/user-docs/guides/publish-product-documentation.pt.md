@@ -19,3 +19,28 @@ Mantenha a relação entre a funcionalidade, a página e o guia, com o responsá
 **Funcionalidade publicável — exportação agendada.** A equipe de Relatórios é responsável pelo conteúdo. Uma revisão aprovada liga a página da funcionalidade no catálogo do produto ao guia da central de ajuda em cada idioma. A página explica por que o envio agendado ajuda uma equipe de relatórios. O guia orienta o leitor a agendar uma exportação e confirmar que a agenda mostra a próxima execução. A pessoa encarregada publica as versões aprovadas e verifica os links e o resultado com o acesso do leitor. Se uma tradução descrever um resultado incorreto, restaure a revisão aprovada anterior e coordene a correção em todas as páginas afetadas.
 
 **Funcionalidade restrita — reprodução de sessões de suporte.** A equipe de Suporte precisa de um guia para profissionais autorizados, mas o destino restrito ainda não foi aprovado. Registre a publicação como pendente, com a equipe de Suporte como responsável e a aprovação do destino e do acesso como próxima ação. Mantenha o rascunho em local restrito aprovado. Após a aprovação, verifique se profissionais autorizados conseguem abri-lo e se leitores sem permissão ficam sem acesso.
+
+## Anúncios do produto
+
+Para mudanças elegíveis, prepare o texto antes do merge. Na [revisão da versão](product-release.pt.md), agrupe os itens por público. Registre uma tarefa operacional com versão, operador, fonte aprovada, condição de disponibilidade e local de evidência. Confira o acesso em produção, as permissões e os links finais para aquele público antes de publicar ou enviar. Use as decisões revisadas mais recentes do produto.
+
+| CMS do blog | Lista de emails | Ação |
+| --- | --- | --- |
+| Sim | Sim | Publique no blog e envie o email consolidado. |
+| Sim | Não | Publique no blog e entregue o material para distribuição manual. |
+| Não | Sim | Disponibilize um Markdown separado em `docs/announcements/` e envie o email. |
+| Não | Não | Disponibilize esse Markdown e entregue o material para distribuição manual. |
+
+**Exemplo para operadores de Faturamento quando os dois recursos estiverem disponíveis**
+
+> **Gaste menos tempo preparando relatórios**
+>
+> Reutilize sua busca mensal. **Salve um filtro** na tela de resultados.
+>
+> Atualize vários registros de uma vez. **Selecione os registros e escolha Editar categoria.**
+>
+> [Leia as notas completas da versão](https://example.invalid/releases/2.4.0).
+
+Substitua o endereço de exemplo pelo link verificado das notas. Se os filtros forem exclusivos do piloto, retire o primeiro item para o público geral. Envie no máximo um email do produto por pessoa e versão. Antes de agrupar os itens, exclua quem já recebeu o email dessa versão, inclusive no piloto ou por envio manual. Se uma etapa posterior liberar outro item para essas pessoas, atualize o post e a ajuda no produto sem enviar novo email. Aguarde a confirmação de envios incertos. Para distribuição manual, entregue ao operador assunto, texto final, público, momento e link para uso em canal aprovado do Slack, rede social ou lista particular.
+
+Registre separadamente a URL do post, a referência do envio ou a entrega do material. Entregar o material não comprova envio. A aceitação pelo provedor não confirma recebimento. Se o post já saiu e o estado do email é incerto, mantenha o post, confira o envio com o responsável e repita só ações comprovadamente pendentes. Aguarde a correção de links inacessíveis, falhas de serviço ou autorizações ausentes. Nunca transfira conteúdo privado para um destino público.

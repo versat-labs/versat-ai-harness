@@ -218,11 +218,12 @@ class ProductReleaseTests(unittest.TestCase):
         provider = self.git("-C", str(self.provider), "rev-parse", "HEAD")
         self.assertEqual(self.cli("preview")["status"], "nothing-to-release")
         log = self.root / "CHANGELOG.md"
+        notes = (
+            "### Added\n\n- Export receipts after enabling the pilot flag."
+            "\n\n### Fixed\n\n- [Read about totals](https://example.invalid/help)."
+        )
         log.write_text(
-            log.read_text().replace(
-                "## [Unreleased]",
-                "## [Unreleased]\n\n### Added\n\n- Export receipts after enabling the pilot flag.",
-            )
+            log.read_text().replace("## [Unreleased]", "## [Unreleased]\n\n" + notes)
         )
         self.commit("[ch1234] feat: add export")
         self.git("commit", "--allow-empty", "-qm", "An arbitrary squash subject")
@@ -230,7 +231,26 @@ class ProductReleaseTests(unittest.TestCase):
         lock = (self.root / ".versat/standards.lock").read_bytes()
         base = self.git("rev-parse", "HEAD")
         refs = self.git("show-ref")
-        preview = self.cli("preview")
+        marker = "private-draft-example"
+        plan = self.tmp / "local.json"
+        plan.write_text(
+            json.dumps(
+                [
+                    dict(
+                        source="change-7",
+                        audience="pilot",
+                        benefit="Faster export",
+                        first_action="Export",
+                        availability="pilot flag",
+                        channel=marker,
+                        decision="draft",
+                    )
+                ]
+            )
+        )
+        preview = self.cli("preview", "--feature-plan", str(plan))
+        self.assertEqual(preview["features"][0]["channel"], marker)
+        self.assertEqual(preview["notes"], notes)
         self.assertEqual(preview["recommendation"], "2.4.0")
         self.assertEqual(len(preview["commits"]), 2)
         self.assertIn("pilot flag", preview["notes"])
@@ -309,7 +329,9 @@ class ProductReleaseTests(unittest.TestCase):
         self.assertEqual(self.git("rev-parse", head + "^"), base)
         self.assertEqual((self.root / ".versat/standards.lock").read_bytes(), lock)
         data = json.loads(self.state.read_text())
+        self.assertEqual(data["pr_body"].strip(), notes)
         self.assertEqual(data["releases"][self.new]["body"].strip(), preview["notes"])
+        self.assertNotIn(marker, self.state.read_text())
         for edit in (dict(draft=True), dict(draft=False, body="different")):
             data["releases"][self.new].update(edit)
             self.state.write_text(json.dumps(data))

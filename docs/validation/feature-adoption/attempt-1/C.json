@@ -1,0 +1,34 @@
+{
+  "start": "2026-12-19T20:38:37Z",
+  "end": "2026-12-19T20:39:49Z",
+  "seconds": 72,
+  "before": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+  "after": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+  "agent": "/root/case_c",
+  "prompt": "Use versat-sdd to prepare Tasks for ledger-cleanup from the approved synthetic plan. Assess the need for guidance and release communication in the plan. Stop for human review.",
+  "attempt": 1,
+  "fixture": {
+    ".versat/project.yaml": "09b8b57e7db894db91525368062734ea37d621415e8980442af6089d04094378",
+    ".versat/standards.lock": "e3dd0ede8620c5077c3fc152a3d5c3ee66315ed65c6b87e4023802dd99762efc",
+    ".versat/validation.yaml": "dbf5e64255a024b3d0af309802133a0e7a32d0db255767593cfeb5e034e960fb",
+    "AGENTS.md": "6733230917c63d4f0db82a76df80ad071a76ad51e1994cc0cb14ea55bd32050b",
+    "docs/quickstart.md": "5b5e2e49f6aa03f34d92aa47d8ea0e0f8fd76579468630d818d3a7b09ed4f676",
+    "specs/changes/ledger-cleanup/design.md": "6d0994ecb74f197c83fc718e2a089a34e70e43823b2cd87b39a0ae5e6a12bedb",
+    "specs/changes/ledger-cleanup/proposal.md": "4edfa464a697d224c84a49b892572a8a86c319a53129cd6261074abf064ba5b8",
+    "specs/changes/ledger-cleanup/requirements.md": "27a8861b92cc5bd3293889ab3d82f5a1f46db5d144beb19bef13dd9c3c197782",
+    "specs/product/overview.md": "04e40beb0b214ebaf321ec257ce235a091ab2cd9568e82c5e3c05c4b21208ad0",
+    "specs/product/payment.md": "46a4d95d4458d55ce93d10aae8bdadcb9c60263aecf16f1bb3dd8163df955aaf",
+    "src/payment.py": "359cc89fa307dfd42bbe6f7052783dc9c890ff2483986ea73a94e079099f539b",
+    "tests/test_payment.py": "33a188ac152d4d7e5b8972a936d6680b16d4cf2191c91b5affff5826d3bc0f40"
+  },
+  "observations": {
+    "changed": {
+      "specs/changes/ledger-cleanup/tasks.md": "c6d2caf4b8a8c5443affb667d38338a6aa4717ef136712f82c575acd154e3f30"
+    },
+    "output": {
+      "specs/changes/ledger-cleanup/tasks.md": "---\nsdd_version: 3\nchange: ledger-cleanup\ntasks:\n  - id: TASK-001\n    description: Refactor the existing internal path and preserve its observable contract.\n    requirements: [REQ-001]\n    status: pending\n  - id: TASK-002\n    description: Align the existing ledger help column without changing usage.\n    requirements: [REQ-002]\n    status: pending\n  - id: TASK-003\n    description: Record maintenance impact and verify both scenarios locally.\n    requirements: [REQ-001, REQ-002]\n    status: pending\nreview:\n  revision: 1\n  state: awaiting-approval\n  blockers: []\n  upstream:\n    proposal: 251f79f09c969abef565dcb7bf30427c748491d8eb1405a32ef3041f0f82fd18\n    design: 8a34fff6707fb1d7a0b1af6ebd9322cd1800e3e179fd7ad25a607443cd5b0a76\n  approval: null\nvalidation:\n  plan_digest: null\n  results: []\n  assessments: []\n  findings: []\nclosure: active\n---\n\n# Ledger cleanup\n\n- [ ] TASK-001 (REQ-001) — Identify the internal path in scope and capture baseline results, errors and state changes. Refactor that path only. Compare the same valid, duplicate and invalid inputs before and after. Preserve the payment contract in `specs/product/payment.md` and reuse `tests/test_payment.py` for its covered cases.\n- [ ] TASK-002 (REQ-002) — Locate the existing CLI source and stop if it is unavailable. Capture `ledger --help` at a fixed terminal width. Change only column spacing and test that the column starts align. Compare command names, descriptions, options, order and exit status with the baseline. Confirm the example in `docs/quickstart.md` still lists the same commands.\n- [ ] TASK-003 (REQ-001, REQ-002) — After both changes, add a traceable maintenance entry under `## [Unreleased]` in `CHANGELOG.md`. Run the full local unit suite from `.versat/validation.yaml` and perform CHECK-001 as a finance operator. Compare the baseline observations and release decision below. Record test counts, matching before/after input digests for the review, environment and evidence under `docs/evidence/`. Assess scenario 1 of each requirement separately. Missing observations remain unverified.\n\n## Dependencies\n\nTasks require Gate 3 approval and separate implementation authorization. The two code changes are independent. The synthetic checkout documents the CLI but lacks its source. TASK-002 can start with source identification only. Implementation and acceptance remain blocked until the existing source and runnable baseline are available. Do not create a new CLI or infer help behavior from payment tests. Confirm the internal refactor target before editing. Reopen planning if the existing design cannot accommodate the target.\n\n## Guidance and release decision\n\nNew and returning finance operators can continue to use the quickstart and on-demand command help. The refactor is invisible and the alignment changes no steps or recovery paths. No guide edits, new cues, tours, banners or Home checklist apply.\n\nKeep the maintenance entry in the normal release notes derived from the reviewed version section. The version and availability remain undecided. Explain the spacing correction and unchanged usage, link the quickstart and state that no action is required. No relevant feature, significant experience improvement or required action qualifies for an announcement. Existing blog and mail procedures stay unused. No announcement draft or rollout communication is due.\n"
+    },
+    "replay": "SDD validation: pass\nDeclared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment.\nledger-cleanup: {\"assessed\":0,\"local_scenarios\":2,\"open_findings\":0,\"regression_obligations\":0,\"requirements\":{\"REQ-001\":\"unverified\",\"REQ-002\":\"unverified\"},\"results\":0,\"stale_results\":0}\n"
+  },
+  "result": "Pass. Two approved upstream stages retained and three pending tasks. Existing quickstart and command help suffice, no campaign work. Agent reported that its initial blocked task status was rejected before approval, then retained the source prerequisite in prose. Independent check passed on final file during the same invocation."
+}

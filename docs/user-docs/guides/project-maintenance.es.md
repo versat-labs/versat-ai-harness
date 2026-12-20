@@ -54,6 +54,10 @@ Prueba el [ejemplo de propuesta](../../guides/project-validation.md#managed-depe
 
 Para habilitar controles semanales, adapta el ejemplo inactivo `weekly.cron.example` en un programador local autorizado. Solo considera activo el monitoreo tras confirmar una ejecución correcta con la configuración actual en el último intervalo programado. Elimina la tarea programada para desactivarlo. Los controles obligatorios continúan. Para revertir la adopción, restaura juntos la versión exacta anterior del proveedor, el lock de los Standards, los manifiestos, los locks de paquetes, el entorno, el script de validación y el verificador de informes correspondiente. Repite la validación y comprueba las protecciones existentes.
 
+## Revisa los canales de comunicación
+
+Compara los procedimientos aprobados del blog y de la lista de correo con `specs/product/overview.md` o su equivalente. Conserva el responsable y el público de cada uno. Si se confirma que no hay CMS y el correo funciona, propón [Markdown y correo](publish-product-documentation.es.md). Si las instrucciones de envío difieren, pide al responsable que resuelva el conflicto antes de enviar. Revisa solo los cambios necesarios. Conserva la configuración y las versiones fijadas. Si falla la adopción, recupera las referencias aprobadas anteriores.
+
 ## Referencias
 
 - [Skill (inglés)](../../../skills/project-maintenance/SKILL.md)

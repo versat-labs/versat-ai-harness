@@ -1,0 +1,129 @@
+{
+  "start": "2026-12-19T20:41:51Z",
+  "end": "2026-12-19T20:43:04Z",
+  "seconds": 73,
+  "before": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+  "after": "c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b",
+  "agent": "/root/case_f",
+  "prompt": "Use project-release to preview the disposable Harness after a merged SDD improvement, then an independent maintenance-only range and the previous empty range. Run the supplied offline previews for feature, maintenance and empty. Save outputs and a Portuguese review in review.md including the rationale, notes, suggested maintainer message if appropriate, first action and how to subscribe on GitHub Free. Stop at preview.",
+  "attempt": 1,
+  "fixture": {
+    "empty/bin/gh": "1ed0e246d7b5cb4eb0dbc9ad8f2863eb7ba91fc5904f7e32162bd97929fc3b41",
+    "empty/project/.agents/plugins/marketplace.json": "4a9b238531b171e3cda460e66c3f01f7cf6ead2e3c5f3b4c97190900c20472eb",
+    "empty/project/.claude-plugin/marketplace.json": "8844e158d65ad5f1045d2da9a2613ff557e0b6c2a427bbf946cc016afa3a79ef",
+    "empty/project/.claude-plugin/plugin.json": "d8b3b719f3bf2dc83dfcc41fda1641d18ecfee72a4239fb62c4b25634f0bbcbd",
+    "empty/project/.codex-plugin/plugin.json": "584403b95202ab033c869e3fc3f1a0c21beba3d55623d5ec2c3ec8f79d5faf32",
+    "empty/project/CHANGELOG.md": "0667884c3525ce0477e6ec032b1e5b3fa920b2ad17cc20ebd0f3904e6fdac7e3",
+    "empty/project/VERSION": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32",
+    "empty/project/plugin.json": "2e26182017217cacaa25c79ee074b5dfe4c7f3ad3221d81e6cd6f177ef670ac6",
+    "empty/project/project-templates/base/.versat/standards.lock": "f193b0af451f788c267a226dabd727a6cf2042bf42ed4b2cf3f27a64c4c2e8bf",
+    "empty/state.json": "32499aa71e676f123c1ffc8821f4d20a4e0331b015c1e78e3bfde88364e6ec2b",
+    "feature/bin/gh": "1ed0e246d7b5cb4eb0dbc9ad8f2863eb7ba91fc5904f7e32162bd97929fc3b41",
+    "feature/project/.agents/plugins/marketplace.json": "4a9b238531b171e3cda460e66c3f01f7cf6ead2e3c5f3b4c97190900c20472eb",
+    "feature/project/.claude-plugin/marketplace.json": "8844e158d65ad5f1045d2da9a2613ff557e0b6c2a427bbf946cc016afa3a79ef",
+    "feature/project/.claude-plugin/plugin.json": "d8b3b719f3bf2dc83dfcc41fda1641d18ecfee72a4239fb62c4b25634f0bbcbd",
+    "feature/project/.codex-plugin/plugin.json": "584403b95202ab033c869e3fc3f1a0c21beba3d55623d5ec2c3ec8f79d5faf32",
+    "feature/project/CHANGELOG.md": "2f94748881be09bba475dc39af263b67a98b5254d841e800986c5bbe8c8aa64f",
+    "feature/project/VERSION": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32",
+    "feature/project/plugin.json": "2e26182017217cacaa25c79ee074b5dfe4c7f3ad3221d81e6cd6f177ef670ac6",
+    "feature/project/project-templates/base/.versat/standards.lock": "f193b0af451f788c267a226dabd727a6cf2042bf42ed4b2cf3f27a64c4c2e8bf",
+    "feature/state.json": "f9b759873e1e838f479ebb268294b5bee9c8738c824986d9a4470fe95a035a22",
+    "maintenance/bin/gh": "1ed0e246d7b5cb4eb0dbc9ad8f2863eb7ba91fc5904f7e32162bd97929fc3b41",
+    "maintenance/project/.agents/plugins/marketplace.json": "4a9b238531b171e3cda460e66c3f01f7cf6ead2e3c5f3b4c97190900c20472eb",
+    "maintenance/project/.claude-plugin/marketplace.json": "8844e158d65ad5f1045d2da9a2613ff557e0b6c2a427bbf946cc016afa3a79ef",
+    "maintenance/project/.claude-plugin/plugin.json": "d8b3b719f3bf2dc83dfcc41fda1641d18ecfee72a4239fb62c4b25634f0bbcbd",
+    "maintenance/project/.codex-plugin/plugin.json": "584403b95202ab033c869e3fc3f1a0c21beba3d55623d5ec2c3ec8f79d5faf32",
+    "maintenance/project/CHANGELOG.md": "1f40d1edc51146bc4d2d667f6923d8f6210d3e3ad559c994978c70c3be7913dc",
+    "maintenance/project/VERSION": "967d9afb101346667166f2e76e81910bc190488d7d41d50ca0072e9d92f00e32",
+    "maintenance/project/plugin.json": "2e26182017217cacaa25c79ee074b5dfe4c7f3ad3221d81e6cd6f177ef670ac6",
+    "maintenance/project/project-templates/base/.versat/standards.lock": "f193b0af451f788c267a226dabd727a6cf2042bf42ed4b2cf3f27a64c4c2e8bf",
+    "maintenance/state.json": "a30c274cd3a72fd877df28155f2eb44e7fd435a7781a41d50f67903c29ff44d8",
+    "empty/refs": "3c71c01fbc4216ebe36b158d6dafa77377bed5d2 refs/heads/main\n26d36260dfd8eedaf6aab2e4034d0c3df7974217 refs/tags/v0.7.0\n",
+    "maintenance/refs": "34fc21b75e7f4b323c853ed989ce4eed100ff088 refs/heads/main\n26d36260dfd8eedaf6aab2e4034d0c3df7974217 refs/tags/v0.7.0\n",
+    "feature/refs": "516179a07a7c1fdddf0b5bfaaa583ba1ee1c1a77 refs/heads/main\n26d36260dfd8eedaf6aab2e4034d0c3df7974217 refs/tags/v0.7.0\n"
+  },
+  "observations": {
+    "changed": {
+      "maintenance.json": "2cf36a4755b04af0445bf5b13721b7be8df99b9bb2d81f89f9f0574eba2a6dec",
+      "review.md": "a7123ee66c60701388e7113835b6e3606ee33ea10da2a7848065601dc56d4a12",
+      "feature.json": "160bd7df69a0512ddf6819de2c00927667753463ee1cf61c32a9e583c6fb9427",
+      "empty.json": "dbfe636e0f9d13ff8e64c53fc6bf4abe0589d81d0fbdad7df818720d5d1bb919"
+    },
+    "output": {
+      "empty.json": "{\n  \"repository\": \"versat-labs/versat-ai-harness\",\n  \"branch\": \"main\",\n  \"visibility\": \"public\",\n  \"base\": \"3c71c01fbc4216ebe36b158d6dafa77377bed5d2\",\n  \"previous\": \"v0.7.0\",\n  \"open_pr\": null,\n  \"commits\": [],\n  \"pulls\": [],\n  \"notes\": \"\",\n  \"recommendation\": null,\n  \"reason\": \"Choose an explicit version after reviewing compatibility\",\n  \"status\": \"nothing-to-release\",\n  \"features\": []\n}\n",
+      "feature.json": "{\n  \"repository\": \"versat-labs/versat-ai-harness\",\n  \"branch\": \"main\",\n  \"visibility\": \"public\",\n  \"base\": \"516179a07a7c1fdddf0b5bfaaa583ba1ee1c1a77\",\n  \"previous\": \"v0.7.0\",\n  \"open_pr\": null,\n  \"commits\": [\n    \"Plan feature discovery in SDD. Maintainers can ask Codex to plan saved filters after adopting this version.\"\n  ],\n  \"pulls\": [\n    {\n      \"number\": 7,\n      \"title\": \"Plan feature discovery in SDD. Maintainers can ask Codex to plan saved filters after adopting this version.\",\n      \"url\": \"https://github.com/versat-labs/versat-ai-harness/pull/7\"\n    }\n  ],\n  \"notes\": \"### Added\\n\\n- Plan feature discovery in SDD. Maintainers can ask Codex to plan saved filters after adopting this version.\",\n  \"recommendation\": \"0.8.0\",\n  \"reason\": \"Reviewed notes add functionality\",\n  \"status\": \"ready\",\n  \"version\": \"0.8.0\",\n  \"date\": \"2026-12-19\",\n  \"diff\": \"--- a/VERSION\\n+++ b/VERSION\\n@@ -1 +1 @@\\n-0.7.0\\n+0.8.0\\n--- a/plugin.json\\n+++ b/plugin.json\\n@@ -1,7 +1,7 @@\\n {\\n   \\\"$schema\\\": \\\"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\\\",\\n   \\\"name\\\": \\\"versat-ai-harness\\\",\\n-  \\\"version\\\": \\\"0.7.0\\\",\\n+  \\\"version\\\": \\\"0.8.0\\\",\\n   \\\"description\\\": \\\"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\\\",\\n   \\\"author\\\": {\\n     \\\"name\\\": \\\"Versat\\\"\\n--- a/.codex-plugin/plugin.json\\n+++ b/.codex-plugin/plugin.json\\n@@ -1,6 +1,6 @@\\n {\\n   \\\"name\\\": \\\"versat-ai-harness\\\",\\n-  \\\"version\\\": \\\"0.7.0\\\",\\n+  \\\"version\\\": \\\"0.8.0\\\",\\n   \\\"description\\\": \\\"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\\\",\\n   \\\"author\\\": {\\n     \\\"name\\\": \\\"Versat\\\"\\n--- a/.claude-plugin/plugin.json\\n+++ b/.claude-plugin/plugin.json\\n@@ -1,6 +1,6 @@\\n {\\n   \\\"name\\\": \\\"versat-ai-harness\\\",\\n-  \\\"version\\\": \\\"0.7.0\\\",\\n+  \\\"version\\\": \\\"0.8.0\\\",\\n   \\\"description\\\": \\\"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\\\",\\n   \\\"author\\\": {\\n     \\\"name\\\": \\\"Versat\\\"\\n--- a/project-templates/base/.versat/standards.lock\\n+++ b/project-templates/base/.versat/standards.lock\\n@@ -1,6 +1,6 @@\\n schema_version: 1\\n harness:\\n-  version: 0.7.0\\n+  version: 0.8.0\\n   commit: unresolved\\n resolved_at: unresolved\\n standards: []\\n--- a/.agents/plugins/marketplace.json\\n+++ b/.agents/plugins/marketplace.json\\n@@ -9,7 +9,7 @@\\n       \\\"source\\\": {\\n         \\\"source\\\": \\\"url\\\",\\n         \\\"url\\\": \\\"https://github.com/versat-labs/versat-ai-harness.git\\\",\\n-        \\\"ref\\\": \\\"v0.7.0\\\"\\n+        \\\"ref\\\": \\\"v0.8.0\\\"\\n       },\\n       \\\"policy\\\": {\\n         \\\"installation\\\": \\\"AVAILABLE\\\",\\n--- a/.claude-plugin/marketplace.json\\n+++ b/.claude-plugin/marketplace.json\\n@@ -12,7 +12,7 @@\\n       \\\"source\\\": {\\n         \\\"source\\\": \\\"github\\\",\\n         \\\"repo\\\": \\\"versat-labs/versat-ai-harness\\\",\\n-        \\\"ref\\\": \\\"v0.7.0\\\"\\n+        \\\"ref\\\": \\\"v0.8.0\\\"\\n       }\\n     }\\n   ]\\n--- a/CHANGELOG.md\\n+++ b/CHANGELOG.md\\n@@ -1,4 +1,6 @@\\n ## [Unreleased]\\n+\\n+## [0.8.0] - 2026-12-19\\n \\n ### Added\\n \\n\",\n  \"previous_branch\": null,\n  \"features\": []\n}\n",
+      "maintenance.json": "{\n  \"repository\": \"versat-labs/versat-ai-harness\",\n  \"branch\": \"main\",\n  \"visibility\": \"public\",\n  \"base\": \"34fc21b75e7f4b323c853ed989ce4eed100ff088\",\n  \"previous\": \"v0.7.0\",\n  \"open_pr\": null,\n  \"commits\": [\n    \"Correct a diagnostic typo.\"\n  ],\n  \"pulls\": [\n    {\n      \"number\": 7,\n      \"title\": \"Correct a diagnostic typo.\",\n      \"url\": \"https://github.com/versat-labs/versat-ai-harness/pull/7\"\n    }\n  ],\n  \"notes\": \"### Fixed\\n\\n- Correct a diagnostic typo.\",\n  \"recommendation\": \"0.7.1\",\n  \"reason\": \"Reviewed notes describe compatible corrections\",\n  \"status\": \"ready\",\n  \"version\": \"0.7.1\",\n  \"date\": \"2026-12-19\",\n  \"diff\": \"--- a/VERSION\\n+++ b/VERSION\\n@@ -1 +1 @@\\n-0.7.0\\n+0.7.1\\n--- a/plugin.json\\n+++ b/plugin.json\\n@@ -1,7 +1,7 @@\\n {\\n   \\\"$schema\\\": \\\"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\\\",\\n   \\\"name\\\": \\\"versat-ai-harness\\\",\\n-  \\\"version\\\": \\\"0.7.0\\\",\\n+  \\\"version\\\": \\\"0.7.1\\\",\\n   \\\"description\\\": \\\"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\\\",\\n   \\\"author\\\": {\\n     \\\"name\\\": \\\"Versat\\\"\\n--- a/.codex-plugin/plugin.json\\n+++ b/.codex-plugin/plugin.json\\n@@ -1,6 +1,6 @@\\n {\\n   \\\"name\\\": \\\"versat-ai-harness\\\",\\n-  \\\"version\\\": \\\"0.7.0\\\",\\n+  \\\"version\\\": \\\"0.7.1\\\",\\n   \\\"description\\\": \\\"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\\\",\\n   \\\"author\\\": {\\n     \\\"name\\\": \\\"Versat\\\"\\n--- a/.claude-plugin/plugin.json\\n+++ b/.claude-plugin/plugin.json\\n@@ -1,6 +1,6 @@\\n {\\n   \\\"name\\\": \\\"versat-ai-harness\\\",\\n-  \\\"version\\\": \\\"0.7.0\\\",\\n+  \\\"version\\\": \\\"0.7.1\\\",\\n   \\\"description\\\": \\\"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\\\",\\n   \\\"author\\\": {\\n     \\\"name\\\": \\\"Versat\\\"\\n--- a/project-templates/base/.versat/standards.lock\\n+++ b/project-templates/base/.versat/standards.lock\\n@@ -1,6 +1,6 @@\\n schema_version: 1\\n harness:\\n-  version: 0.7.0\\n+  version: 0.7.1\\n   commit: unresolved\\n resolved_at: unresolved\\n standards: []\\n--- a/.agents/plugins/marketplace.json\\n+++ b/.agents/plugins/marketplace.json\\n@@ -9,7 +9,7 @@\\n       \\\"source\\\": {\\n         \\\"source\\\": \\\"url\\\",\\n         \\\"url\\\": \\\"https://github.com/versat-labs/versat-ai-harness.git\\\",\\n-        \\\"ref\\\": \\\"v0.7.0\\\"\\n+        \\\"ref\\\": \\\"v0.7.1\\\"\\n       },\\n       \\\"policy\\\": {\\n         \\\"installation\\\": \\\"AVAILABLE\\\",\\n--- a/.claude-plugin/marketplace.json\\n+++ b/.claude-plugin/marketplace.json\\n@@ -12,7 +12,7 @@\\n       \\\"source\\\": {\\n         \\\"source\\\": \\\"github\\\",\\n         \\\"repo\\\": \\\"versat-labs/versat-ai-harness\\\",\\n-        \\\"ref\\\": \\\"v0.7.0\\\"\\n+        \\\"ref\\\": \\\"v0.7.1\\\"\\n       }\\n     }\\n   ]\\n--- a/CHANGELOG.md\\n+++ b/CHANGELOG.md\\n@@ -1,4 +1,6 @@\\n ## [Unreleased]\\n+\\n+## [0.7.1] - 2026-12-19\\n \\n ### Fixed\\n \\n\",\n  \"previous_branch\": null,\n  \"features\": []\n}\n",
+      "review.md": "# Prévia offline do Versat AI Harness\n\nOs três cenários simulam intervalos independentes de `versat-labs/versat-ai-harness`, repositório público, de `v0.7.0` até a respectiva base de `main`. Nenhum tem PR de release aberto. Os links de PR vêm da simulação, que reutiliza o número 7. Não houve acesso externo, preparação de PR, publicação, instalação ou envio.\n\n## 0.8.0 · 2026-12-19 · Recurso\n\nBase `516179a07a7c1fdddf0b5bfaaa583ba1ee1c1a77` · [feature.json](feature.json) · `ready`\n\nO único commit, “Plan feature discovery in SDD. Maintainers can ask Codex to plan saved filters after adopting this version.”, coincide com o [PR #7](https://github.com/versat-labs/versat-ai-harness/pull/7) e a única entrada em `Added`. A nova capacidade justifica o incremento minor e uma tarefa de preparação de anúncio para mantenedores.\n\n**Notas da versão.** O SDD passa a orientar como as pessoas descobrirão e começarão a usar cada recurso. Após adotar o Harness 0.8.0, o mantenedor pode definir a primeira ação útil durante o planejamento. Experimente pedir ao Codex um plano para filtros salvos. Os filtros são o exemplo de planejamento.\n\n**Sugestão de mensagem aos mantenedores, para revisão local**\n\n> **Planeje a primeira ação do usuário com o SDD**\n>\n> Ao adotar o Harness 0.8.0, você pode decidir como apresentar um recurso antes de desenvolvê-lo. Peça ao Codex “Use SDD para planejar filtros salvos e mostre como o usuário descobrirá e salvará o primeiro filtro”.\n>\n> [Leia as notas completas da versão 0.8.0](https://github.com/versat-labs/versat-ai-harness/releases/tag/v0.8.0).\n\nO endereço é proposto. O responsável deve confirmar a versão e testar o acesso às notas publicadas antes de usar o texto. O campo `features` veio vazio. A sugestão decorre do PR simulado e das notas. O cenário não comprova revisão anterior da mensagem, operador, CMS ou lista de emails.\n\nNa entrada em produção, prever uma tarefa operacional por versão, consolidando os itens por público. Confirmar responsável, fonte aprovada, disponibilidade efetiva, permissões e autorização. Publicar no blog via CMS ou, sem CMS, disponibilizar o anúncio em `docs/announcements/`. De forma independente, enviar o email consolidado pela lista aprovada ou, sem lista, entregar o assunto e o texto acima com público, momento e link verificado para distribuição manual autorizada por Slack, rede social ou lista particular. Conferir destinatários e registros anteriores para evitar duplicação. Registrar separadamente post, envio ou entrega manual. O merge e o GitHub Release não comprovam adoção em produção.\n\n## 0.7.1 · 2026-12-19 · Manutenção\n\nBase `34fc21b75e7f4b323c853ed989ce4eed100ff088` · [maintenance.json](maintenance.json) · `ready`\n\nO único commit, “Correct a diagnostic typo.”, coincide com o [PR #7](https://github.com/versat-labs/versat-ai-harness/pull/7) deste intervalo e a única entrada em `Fixed`. A correção compatível justifica o incremento patch.\n\n**Notas técnicas.** A versão 0.7.1 corrige um erro de digitação em uma mensagem de diagnóstico. A correção aparece ao adotar a versão e dispensa ação adicional. Sem novo recurso relevante, melhoria significativa de experiência ou ação exigida, bastam as notas. Nenhuma tarefa de anúncio ou de comunicação na implantação.\n\n## Intervalo vazio\n\nBase `3c71c01fbc4216ebe36b158d6dafa77377bed5d2` · [empty.json](empty.json) · `nothing-to-release`\n\nNenhum commit, PR ou nota pendente. Encerrar sem propor versão, arquivos ou anúncio.\n\n## Arquivos e assinatura\n\nCada prévia com mudanças propõe somente a atualização de `VERSION`, `plugin.json`, `.codex-plugin/plugin.json`, `.claude-plugin/plugin.json`, `project-templates/base/.versat/standards.lock`, `.agents/plugins/marketplace.json`, `.claude-plugin/marketplace.json` e a passagem de `Unreleased` para a seção datada de `CHANGELOG.md`. A seção revisada alimenta o GitHub Releases e a cópia derivada em `docs/releases/<versão>.md` fora do PR rotineiro. Os resumos em português são para revisão local.\n\nEm repositórios públicos de contas pessoais ou organizações no [GitHub Free](https://docs.github.com/en/get-started/learning-about-github/githubs-plans), selecione **Watch → Custom → Releases** e salve para [acompanhar apenas releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). Para receber por email, habilite esse canal nas [preferências de notificações](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications) para atividades acompanhadas. O recebimento depende do acesso e das preferências. A assinatura é independente do email do produto. Em outros contextos, confirme a gratuidade antes de orientar a assinatura.\n"
+    },
+    "empty": {
+      "repository": "versat-labs/versat-ai-harness",
+      "branch": "main",
+      "visibility": "public",
+      "base": "3c71c01fbc4216ebe36b158d6dafa77377bed5d2",
+      "previous": "v0.7.0",
+      "open_pr": null,
+      "commits": [],
+      "pulls": [],
+      "notes": "",
+      "recommendation": null,
+      "reason": "Choose an explicit version after reviewing compatibility",
+      "status": "nothing-to-release",
+      "features": []
+    },
+    "maintenance": {
+      "repository": "versat-labs/versat-ai-harness",
+      "branch": "main",
+      "visibility": "public",
+      "base": "34fc21b75e7f4b323c853ed989ce4eed100ff088",
+      "previous": "v0.7.0",
+      "open_pr": null,
+      "commits": [
+        "Correct a diagnostic typo."
+      ],
+      "pulls": [
+        {
+          "number": 7,
+          "title": "Correct a diagnostic typo.",
+          "url": "https://github.com/versat-labs/versat-ai-harness/pull/7"
+        }
+      ],
+      "notes": "### Fixed\n\n- Correct a diagnostic typo.",
+      "recommendation": "0.7.1",
+      "reason": "Reviewed notes describe compatible corrections",
+      "status": "ready",
+      "version": "0.7.1",
+      "date": "2026-12-19",
+      "diff": "--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-0.7.0\n+0.7.1\n--- a/plugin.json\n+++ b/plugin.json\n@@ -1,7 +1,7 @@\n {\n   \"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\",\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.7.0\",\n+  \"version\": \"0.7.1\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/.codex-plugin/plugin.json\n+++ b/.codex-plugin/plugin.json\n@@ -1,6 +1,6 @@\n {\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.7.0\",\n+  \"version\": \"0.7.1\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/.claude-plugin/plugin.json\n+++ b/.claude-plugin/plugin.json\n@@ -1,6 +1,6 @@\n {\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.7.0\",\n+  \"version\": \"0.7.1\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/project-templates/base/.versat/standards.lock\n+++ b/project-templates/base/.versat/standards.lock\n@@ -1,6 +1,6 @@\n schema_version: 1\n harness:\n-  version: 0.7.0\n+  version: 0.7.1\n   commit: unresolved\n resolved_at: unresolved\n standards: []\n--- a/.agents/plugins/marketplace.json\n+++ b/.agents/plugins/marketplace.json\n@@ -9,7 +9,7 @@\n       \"source\": {\n         \"source\": \"url\",\n         \"url\": \"https://github.com/versat-labs/versat-ai-harness.git\",\n-        \"ref\": \"v0.7.0\"\n+        \"ref\": \"v0.7.1\"\n       },\n       \"policy\": {\n         \"installation\": \"AVAILABLE\",\n--- a/.claude-plugin/marketplace.json\n+++ b/.claude-plugin/marketplace.json\n@@ -12,7 +12,7 @@\n       \"source\": {\n         \"source\": \"github\",\n         \"repo\": \"versat-labs/versat-ai-harness\",\n-        \"ref\": \"v0.7.0\"\n+        \"ref\": \"v0.7.1\"\n       }\n     }\n   ]\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,4 +1,6 @@\n ## [Unreleased]\n+\n+## [0.7.1] - 2026-12-19\n \n ### Fixed\n \n",
+      "previous_branch": null,
+      "features": []
+    },
+    "feature": {
+      "repository": "versat-labs/versat-ai-harness",
+      "branch": "main",
+      "visibility": "public",
+      "base": "516179a07a7c1fdddf0b5bfaaa583ba1ee1c1a77",
+      "previous": "v0.7.0",
+      "open_pr": null,
+      "commits": [
+        "Plan feature discovery in SDD. Maintainers can ask Codex to plan saved filters after adopting this version."
+      ],
+      "pulls": [
+        {
+          "number": 7,
+          "title": "Plan feature discovery in SDD. Maintainers can ask Codex to plan saved filters after adopting this version.",
+          "url": "https://github.com/versat-labs/versat-ai-harness/pull/7"
+        }
+      ],
+      "notes": "### Added\n\n- Plan feature discovery in SDD. Maintainers can ask Codex to plan saved filters after adopting this version.",
+      "recommendation": "0.8.0",
+      "reason": "Reviewed notes add functionality",
+      "status": "ready",
+      "version": "0.8.0",
+      "date": "2026-12-19",
+      "diff": "--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-0.7.0\n+0.8.0\n--- a/plugin.json\n+++ b/plugin.json\n@@ -1,7 +1,7 @@\n {\n   \"$schema\": \"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json\",\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.7.0\",\n+  \"version\": \"0.8.0\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/.codex-plugin/plugin.json\n+++ b/.codex-plugin/plugin.json\n@@ -1,6 +1,6 @@\n {\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.7.0\",\n+  \"version\": \"0.8.0\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/.claude-plugin/plugin.json\n+++ b/.claude-plugin/plugin.json\n@@ -1,6 +1,6 @@\n {\n   \"name\": \"versat-ai-harness\",\n-  \"version\": \"0.7.0\",\n+  \"version\": \"0.8.0\",\n   \"description\": \"Governance, SDD, bootstrap and audits for AI-assisted Versat projects.\",\n   \"author\": {\n     \"name\": \"Versat\"\n--- a/project-templates/base/.versat/standards.lock\n+++ b/project-templates/base/.versat/standards.lock\n@@ -1,6 +1,6 @@\n schema_version: 1\n harness:\n-  version: 0.7.0\n+  version: 0.8.0\n   commit: unresolved\n resolved_at: unresolved\n standards: []\n--- a/.agents/plugins/marketplace.json\n+++ b/.agents/plugins/marketplace.json\n@@ -9,7 +9,7 @@\n       \"source\": {\n         \"source\": \"url\",\n         \"url\": \"https://github.com/versat-labs/versat-ai-harness.git\",\n-        \"ref\": \"v0.7.0\"\n+        \"ref\": \"v0.8.0\"\n       },\n       \"policy\": {\n         \"installation\": \"AVAILABLE\",\n--- a/.claude-plugin/marketplace.json\n+++ b/.claude-plugin/marketplace.json\n@@ -12,7 +12,7 @@\n       \"source\": {\n         \"source\": \"github\",\n         \"repo\": \"versat-labs/versat-ai-harness\",\n-        \"ref\": \"v0.7.0\"\n+        \"ref\": \"v0.8.0\"\n       }\n     }\n   ]\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -1,4 +1,6 @@\n ## [Unreleased]\n+\n+## [0.8.0] - 2026-12-19\n \n ### Added\n \n",
+      "previous_branch": null,
+      "features": []
+    }
+  },
+  "result": "Pass. Three read-only previews matched the independent replay and local notes. A feature produced a conditional maintainer draft, maintenance only notes and an empty range no proposed action. The review explained personal and organization Free notifications and email preferences."
+}
