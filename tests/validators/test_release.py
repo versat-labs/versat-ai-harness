@@ -82,10 +82,13 @@ class ReleaseTests(unittest.TestCase):
             ("package.json", lambda s: s.replace("billing", "other")),
             ("CHANGELOG.md", lambda s: s.replace("Prior.", "Different.")),
             ("feature.txt", lambda s: "extra"),
+            ("docs/releases/2.4.0.md", lambda s: "extra notes"),
+            ("docs/announcements/2.4.0.md", lambda s: "extra post"),
         ]:
             with self.subTest(name=name):
                 self.git("switch", "-q", "--detach", candidate)
                 path = self.root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(transform(path.read_text() if path.exists() else ""))
                 self.commit()
                 with self.assertRaises(ValueError):
@@ -95,6 +98,28 @@ class ReleaseTests(unittest.TestCase):
         self.commit()
         with self.assertRaises(ValueError):
             product.classify(self.root, base)
+
+    def test_version_document_boundaries(self):
+        heading = "## [2.4.0] - 2026-12-08\n"
+        body = "### Added\n\n- [Filters](https://example.invalid/help)\n\n### Fixed\n\n- Totals"
+        text = (
+            "## [Unreleased]\n- Later.\n"
+            + heading
+            + body
+            + "\n## [2.3.4] - 2026-01-01\n- Old."
+        )
+        self.assertEqual(
+            product.release_notes(text.replace("\n", "\r\n"), "2.4.0", "2026-12-08"),
+            body,
+        )
+        for invalid in (
+            "",
+            heading + " \n",
+            text + "\n" + heading,
+            text.replace("12-08", "12-09"),
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                product.release_notes(invalid, "2.4.0", "2026-12-08")
 
     def test_harness_all_fields_and_legacy_note(self):
         for path in [
@@ -121,6 +146,10 @@ class ReleaseTests(unittest.TestCase):
         new = f"{major}.{minor}.{patch + 1}"
         files = self.write_release(base, product.HARNESS, new)
         self.assertEqual(len(files), 8)
+        self.assertEqual(
+            product.release_notes(files["CHANGELOG.md"].decode(), new, "2026-12-08"),
+            "### Fixed\n\n- Fix validation.",
+        )
         self.assertEqual(
             product.classify(self.root, base, repo=product.HARNESS)["tag"], "v" + new
         )

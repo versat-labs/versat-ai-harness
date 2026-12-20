@@ -71,6 +71,15 @@ Describe how adoption, distribution, operations and the technical solution can g
 
 Describe potential benefits and adverse impacts, affected groups, accessibility and inclusion concerns, resource use, and proportionate mitigation or measurement plans. Distinguish intentions from demonstrated outcomes.
 
+## Product communication
+
+Reuse reviewed decisions or link to their maintained source. For each service distinguish confirmed absence from an unresolved question. Include no credentials, recipient addresses or membership lists.
+
+| Service | Service name, absent or unknown | Audience | Owner | Approved procedure or next step |
+| --- | --- | --- | --- | --- |
+| Blog CMS | | | | |
+| Mailing list | | | | |
+
 ## Open Questions and Validation
 
 Record unresolved questions, their impact, a next action and its owner when known. Identify decisions that block implementation separately from research that can continue after bootstrap.

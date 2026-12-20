@@ -17,3 +17,11 @@ Feature planning, onboarding and discovery belong to issue 24. Release preparati
 ## Operating stage
 
 Publication alone leaves the stage unchanged. Before the first production target or real use, confirm the transition and require production evidence, even without a new tag. A staging test does not relax live obligations. Deployment requires separate authorization.
+
+## Read and share the version notes
+
+Reconcile the changes since the prior tag with `CHANGELOG.md`, including unusual commit titles. Explain impact, availability, required actions and useful links. Correct gaps or duplicates through ordinary review before preparation. [Export the merged section](../../../scripts/release/README.md#export-the-verified-version) to a staging copy of `docs/releases/<version>.md`. Check it against the preview and the published body. Keep derived files outside the routine release PR.
+
+For personal and organization public repositories on [GitHub Free](https://docs.github.com/en/get-started/learning-about-github/githubs-plans), publish the reviewed notes through GitHub Releases with authorization. For [release-only notifications](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases), choose **Watch → Custom → Releases**. Enable email for watched activity in [notification settings](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications). Stars and account follows do not subscribe you to releases. Receipt depends on access and preferences. Elsewhere confirm that each feature is free. If uncertain, keep Markdown available to authorized readers, record the limitation and resolve any publication conflict with the owner.
+
+For example, once the new Harness is adopted, tell maintainers “Plan the first successful action before development. Ask Codex to plan saved filters using [SDD](sdd-with-codex.md).” The operator links the verified notes for that version. Consolidate eligible items in one [production task](publish-product-documentation.md) for the product owner. A routine maintenance release ends with notes. GitHub notifications can occur independently of deployment or product mail.

@@ -13,6 +13,8 @@ Use to assess a change's actual acceptance evidence. Read the [process](../proce
 5. Run the SDD validator with `--change <change-id> --phase delivery` to assess completion and evidence readiness before archive preparation. Report its `pass`, `fail` or `unable-to-verify` result with actual gaps. Local schema/evidence consistency cannot prove semantic test adequacy, human identity, remote CI or merge.
 6. Review branch naming, commit messages, work tracking and any proposed squash subject against the resolved Git Standard. Prepare a PR summary with approved scope, changes, actual checks and known limitations. Keep remote integration/check observations distinct from repository validation. Prepare text without publishing it unless publication is authorized.
 
+For user-facing changes, exercise the planned discovery, first and repeat actions, input modes and recovery alongside the guide. Reconcile the release decision with the [Documentation Standard](../../standards/core/documentation.md#release-notes-and-product-announcements). Verify any required draft, operator, link resolution and separate rollout instructions. Flag unnecessary campaigns. Future rollout is outside pre-merge completion.
+
 ## Exit
 
 Return requirement coverage, executed checks, failures, unknowns and evidence links. When fixes were not authorized, describe them and stop; do not modify product code. A passing local result permits preparation of documentary closure when requested, not a claim of completed delivery. If that preparation is authorized, read [Archive change](archive-change.md); otherwise state the next permitted action.

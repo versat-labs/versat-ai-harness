@@ -26,6 +26,7 @@ from product import (  # noqa: E402
     current,
     git,
     pending,
+    release_notes,
     render,
     slug,
     version,
@@ -545,10 +546,7 @@ def publish(root, hub, pr, report):
     verify_checks(hub, p, pr)
     tag = candidate["tag"]
     document = blob(root, merge, p.changelog)
-    title = f"## [{candidate['version']}] - {candidate['date']}"
-    notes = re.split(r"^## ", document.split(title, 1)[1], maxsplit=1, flags=re.M)[
-        0
-    ].strip()
+    notes = release_notes(document, candidate["version"], candidate["date"])
 
     def inspect_release():
         observed = hub.release(tag)

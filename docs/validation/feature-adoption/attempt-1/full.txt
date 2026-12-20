@@ -1,0 +1,79 @@
+Sat Dec 19 20:35:22 UTC 2026
+c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b
+Sat Dec 19 20:38:57 UTC 2026
+c112638f4b46a2b017123cbb404a0666cff134e5390ce88daf6b4a238e006a5b
+ui: inapplicable (Harness has no product UI)
+docs: en/es/pt coverage passed
+Quality comparison base: ceb4934975dd17006926d211b8f75376b88ff513
+Changelog: required by 28 path(s), including 'docs/architecture/overview.md'.
+Changelog: found a new Unreleased entry.
+Ruff: checking 6 changed Python source file(s).
+All checks passed!
+6 files already formatted
+{"result": "pass", "inputs": "a7be672de5ae3037682d3ba2a49632eaf1b6100ce1b5e6e5606277accec766d2", "base_graph": "94a7bd0f874d2fb035a7c6d210f968a8a6068c4b28715877fc2461aa8367590b", "candidate_graph": "94a7bd0f874d2fb035a7c6d210f968a8a6068c4b28715877fc2461aa8367590b", "policy": "db80a1b82f04c45bb4e4f0a13af3f768c7e2791f0cb881313aff42cd5af2be38", "target": "Darwin/arm64/3.11.4", "source": "github-reviewed-pip", "observation": "94220e18706689fa2dba9f36212b4aef845ea355822821aae014ae69ec6bada2", "observed": 1797685281, "expires": 1797771681, "coverage": 9, "findings": 0}
+Portable Plugin package validation passed.
+{"schema_version": 1, "repository": "", "mode": "policy", "applicability": "unknown", "result": "pass", "public_ready": false, "policy": {"id": "versat-public-github", "version": "2.0.0", "path": "core/public-repository-security.yaml", "digest": "babd93d88981ea3b92fb88f53575e46038f4871cd9a874620fc506e6835affc6"}, "provider": {"version": "0.7.0", "commit": "83c63779e04c4ba1d76979082c72a808bb523aaa", "dirty": false, "mode": "source"}, "controls": [], "evidence": {}}
+SDD validation: pass
+Declared contract checks only; archive inventory is historical unless selected for live delivery. No proof of semantic adequacy, execution authenticity, human identity, remote CI, merge or deployment.
+feature-adoption: {"assessed":0,"local_scenarios":38,"open_findings":0,"regression_obligations":22,"requirements":{"REQ-001":"unverified","REQ-002":"unverified","REQ-003":"unverified","REQ-004":"unverified","REQ-005":"unverified","REQ-006":"unverified","REQ-007":"unverified","REQ-008":"unverified","REQ-009":"unverified"},"results":0,"stale_results":0}
+add-sifen-skill: {"assessed":11,"local_scenarios":10,"open_findings":0,"regression_obligations":1,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass"},"results":4,"stale_results":0}
+automated-test-execution: {"assessed":50,"local_scenarios":27,"open_findings":0,"regression_obligations":23,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass"},"results":8,"stale_results":0}
+claude-marketplace-release: {"assessed":28,"local_scenarios":21,"open_findings":0,"regression_obligations":7,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":7,"stale_results":0}
+coding-standards: {"assessed":20,"local_scenarios":13,"open_findings":0,"regression_obligations":7,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass"},"results":5,"stale_results":0}
+contribution-security-guidance: {"assessed":35,"local_scenarios":21,"open_findings":0,"regression_obligations":14,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":6,"stale_results":0}
+database-migration-standards: {"assessed":30,"local_scenarios":21,"open_findings":0,"regression_obligations":9,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass"},"results":5,"stale_results":0}
+default-codeowner-elviszoz: {"assessed":9,"local_scenarios":7,"open_findings":0,"regression_obligations":2,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass"},"results":2,"stale_results":0}
+dependency-management-standards: {"assessed":33,"local_scenarios":16,"open_findings":0,"regression_obligations":17,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-004":"pass","REQ-005":"pass"},"results":4,"stale_results":0}
+documentation-standards: {"assessed":34,"local_scenarios":12,"open_findings":0,"regression_obligations":22,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass"},"results":6,"stale_results":0}
+english-issue-definitions: {"assessed":9,"local_scenarios":7,"open_findings":0,"regression_obligations":2,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass"},"results":2,"stale_results":0}
+harness-marketplace-transition: {"assessed":28,"local_scenarios":20,"open_findings":0,"regression_obligations":8,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":6,"stale_results":0}
+harness-publication-blockers: {"assessed":71,"local_scenarios":31,"open_findings":0,"regression_obligations":40,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass","REQ-009":"pass","REQ-010":"pass"},"results":10,"stale_results":0}
+harness-publication-readiness: {"assessed":110,"local_scenarios":38,"open_findings":0,"regression_obligations":72,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass","REQ-009":"pass","REQ-010":"pass","REQ-011":"pass","REQ-012":"pass"},"results":10,"stale_results":0}
+harness-release-workflow: {"assessed":33,"local_scenarios":20,"open_findings":0,"regression_obligations":13,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":4,"stale_results":0}
+harness-user-documentation: {"assessed":46,"local_scenarios":27,"open_findings":0,"regression_obligations":19,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass"},"results":5,"stale_results":0}
+ignore-python-generated-files: {"assessed":7,"local_scenarios":6,"open_findings":0,"regression_obligations":1,"requirements":{"REQ-001":"pass","REQ-002":"pass"},"results":2,"stale_results":0}
+ignore-sdd-container-gitkeep: {"assessed":9,"local_scenarios":8,"open_findings":0,"regression_obligations":1,"requirements":{"REQ-001":"pass","REQ-002":"pass"},"results":2,"stale_results":0}
+issue-creation-skill: {"assessed":28,"local_scenarios":23,"open_findings":0,"regression_obligations":5,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass"},"results":5,"stale_results":0}
+local-pre-pr-validation: {"assessed":36,"local_scenarios":15,"open_findings":0,"regression_obligations":21,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass"},"results":7,"stale_results":0}
+portfolio-licensing-policy: {"assessed":24,"local_scenarios":18,"open_findings":0,"regression_obligations":6,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass"},"results":6,"stale_results":0}
+public-repository-security: {"assessed":38,"local_scenarios":31,"open_findings":0,"regression_obligations":7,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass","REQ-005":"pass","REQ-006":"pass","REQ-007":"pass","REQ-008":"pass","REQ-009":"pass","REQ-010":"pass","REQ-011":"pass","REQ-012":"pass","REQ-013":"pass"},"results":7,"stale_results":0}
+release-v0-6-0: {"assessed":9,"local_scenarios":6,"open_findings":0,"regression_obligations":3,"requirements":{"REQ-001":"pass","REQ-002":"pass"},"results":3,"stale_results":0}
+resolve-internal-domain: {"assessed":17,"local_scenarios":14,"open_findings":0,"regression_obligations":3,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass"},"results":4,"stale_results":0}
+retire-branch-administration-ruleset: {"assessed":9,"local_scenarios":6,"open_findings":0,"regression_obligations":3,"requirements":{"REQ-001":"pass","REQ-002":"pass"},"results":2,"stale_results":0}
+trilingual-user-facing-content: {"assessed":18,"local_scenarios":13,"open_findings":0,"regression_obligations":5,"requirements":{"REQ-001":"pass","REQ-002":"pass","REQ-003":"pass","REQ-004":"pass"},"results":4,"stale_results":0}
+WARNING LEGACY_EXEMPT: <validation-copy>/specs/archive/agent-project-layout: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <validation-copy>/specs/archive/agent-project-layout: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: <validation-copy>/specs/archive/align-language-standard: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <validation-copy>/specs/archive/align-language-standard: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: <validation-copy>/specs/archive/bootstrap-product-context: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <validation-copy>/specs/archive/bootstrap-product-context: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING LEGACY_EXEMPT: <validation-copy>/specs/archive/consolidate-sdd-workflow: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <validation-copy>/specs/archive/consolidate-sdd-workflow: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING V2_COMPATIBILITY: <validation-copy>/specs/archive/quickstart-scenario-coverage: Reviewed v2 contract only; v3 acceptance/regression assurance not verified
+WARNING LEGACY_EXEMPT: <validation-copy>/specs/archive/root-plugin-package: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <validation-copy>/specs/archive/root-plugin-package: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+WARNING V2_COMPATIBILITY: <validation-copy>/specs/archive/sdd-acceptance-regression: Reviewed v2 contract only; v3 acceptance/regression assurance not verified
+WARNING LEGACY_EXEMPT: <validation-copy>/specs/archive/shortcut-git-convention: Immutable legacy dossier: v2 approval and evidence gates were not verified
+WARNING LEGACY_HISTORICAL_ARCHIVE: <validation-copy>/specs/archive/shortcut-git-convention: Historical archive record preserved; merge evidence requires human review and v2 readiness remains unverified
+..........................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 250 tests in 62.372s
+
+OK
+.....................Uncovered input 'package.json'
+............................................................
+----------------------------------------------------------------------
+Ran 81 tests in 135.225s
+
+OK
+...............
+----------------------------------------------------------------------
+Ran 15 tests in 1.837s
+
+OK
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.253s
+
+OK
+Versat AI Harness package, SDD contract and validator tests passed.

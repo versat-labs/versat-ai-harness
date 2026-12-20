@@ -247,3 +247,9 @@ Implementation uses the resolved Testing Standard to add missing coverage and re
 ## Infrastructure example
 
 Ask the planning workflow to assess first internal use of a development site that manages its mailing list. Provide the owner decision, destination, commitments and [inventory](../validators/infrastructure/README.md). Review the affected acceptance and retained checks at the existing gates. A new tag by itself leaves the operating stage unchanged.
+
+## From discovery to rollout
+
+Use the [Documentation Standard](../standards/core/documentation.md#feature-discovery-and-first-use) in existing artifacts. See the [billing walkthrough](../docs/user-docs/guides/sdd-with-codex.md) and [release handoff](../docs/user-docs/guides/product-release.md). A change to a required connection deadline may need an announcement even if it changes one label. A spelling correction needs none.
+
+For qualifying work, link the preparation task to its requirement in both Tasks metadata and checklist. For example, prepare the reconnection message with the deadline, consequence, operator, action and notes reference. Describe the future rollout in a substantive section such as `## Production follow-up`. The operator checks access and sends only after deployment and authorization. Keep this future action outside the pre-merge task list and the digest-excluded review, progress, evidence and delivery sections.

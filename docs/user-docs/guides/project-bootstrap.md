@@ -34,6 +34,10 @@ Read the project visibility before composing validation assets. For a private re
 
 [Technical procedure](../../guides/project-validation.md#private-pre-pr-validation)
 
+## Who publishes product news?
+
+In `specs/product/overview.md`, record the blog CMS and mailing list separately. Reuse the brief or link to the approved procedure. Name each service, audience and owner without addresses or credentials. For example, Marketing runs the blog for operators while Support still needs to confirm mailing access. Ask Support for the procedure and leave mailing pending. Confirmed absence enables the [alternatives](publish-product-documentation.md). Review the draft before adoption. No service is configured.
+
 ## References
 
 - [Skill (English)](../../../skills/project-bootstrap/SKILL.md)

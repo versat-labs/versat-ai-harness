@@ -10,6 +10,8 @@ Offer draft wording based on the developer's answers when it helps, and label it
 
 When information is unavailable, populate the relevant section with `Unknown`, its consequence and a concrete next validation step. Use `Not applicable` with a reason when the concept does not fit the project. For an internal service, capture internal users, adoption scope and expected organizational value; do not invent an external market or commission model. Missing market research can remain a documented gap while the repository skeleton is created. If the developer defers discovery entirely, produce an explicitly incomplete draft and report that limitation.
 
+Complete the overview's [product communication rows](../../../project-templates/base/specs/product/overview.md#product-communication) independently. Reuse known procedures. For a deferred choice identify who will confirm it and how. Consult the [publication guide](../../../docs/user-docs/guides/publish-product-documentation.md) for confirmed gaps. Discovery does not configure services.
+
 ## Market evidence and calculations
 
 For TAM (total addressable market), SAM (serviceable available market) and SOM (serviceable obtainable market), record the segment, geography, period, units, method, inputs, formula and result, with source links or supplied references and their dates. Make assumptions and uncertainty visible. Ask for the basis of SOM, such as reachable customers and delivery capacity, rather than selecting an unexplained percentage of TAM.

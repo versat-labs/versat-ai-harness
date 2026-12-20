@@ -251,6 +251,25 @@ def current(root, base, product):
     return old
 
 
+def release_notes(text: str, number: str, day: str) -> str:
+    """Read exactly one dated section using the same heading boundary as rollover."""
+    version(number)
+    title = f"## [{number}]"
+    text = text.replace("\r\n", "\n")
+    headings = list(re.finditer(r"^## .*$", text, re.M))
+    matches = [i for i, heading in enumerate(headings) if heading[0].startswith(title)]
+    if len(matches) != 1:
+        raise ValueError("Expected exactly one section for the requested version")
+    i = matches[0]
+    if headings[i][0] != f"{title} - {date.fromisoformat(day).isoformat()}":
+        raise ValueError("Version heading differs from approved release date")
+    end = headings[i + 1].start() if i + 1 < len(headings) else None
+    body = text[headings[i].end() : end].strip()
+    if not body:
+        raise ValueError("Empty release notes")
+    return body
+
+
 def sections(text):
     headings = list(re.finditer(r"^## (.+?)\r?$", text, re.M))
     indexes = [i for i, h in enumerate(headings) if h[1] == "[Unreleased]"]

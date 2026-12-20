@@ -54,6 +54,10 @@ Experimente o [exemplo de proposta](../../guides/project-validation.md#managed-d
 
 Para habilitar verificações semanais, adapte o exemplo inativo `weekly.cron.example` em um agendador local autorizado. Só considere o monitoramento ativo após confirmar uma execução bem-sucedida com a configuração atual no último intervalo programado. Remova o agendamento para desativá-lo. As verificações obrigatórias continuam. Para reverter a adoção, restaure em conjunto a versão exata anterior do provedor, o lock dos Standards, os manifestos, os locks de pacotes, o ambiente, o script de validação e o verificador de relatórios correspondente. Repita a validação e confira as proteções existentes.
 
+## Revise os canais de comunicação
+
+Compare os procedimentos aprovados do blog e da lista de emails com `specs/product/overview.md` ou equivalente. Preserve responsável e público de cada um. Com a ausência do CMS confirmada e com email disponível, proponha [Markdown e email](publish-product-documentation.pt.md). Se as instruções de envio divergirem, peça ao responsável que resolva o conflito antes do envio. Revise só as alterações necessárias. Preserve a configuração e as versões fixadas. Se a adoção falhar, restaure as referências aprovadas anteriores.
+
 ## Referências
 
 - [Skill (inglês)](../../../skills/project-maintenance/SKILL.md)

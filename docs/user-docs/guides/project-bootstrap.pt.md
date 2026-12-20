@@ -34,6 +34,10 @@ Consulte a visibilidade antes de compor os arquivos de validação. Para um repo
 
 [Procedimento técnico](../../guides/project-validation.md#private-pre-pr-validation)
 
+## Quem publica as novidades?
+
+Em `specs/product/overview.md`, registre separadamente o CMS do blog e a lista de emails. Reaproveite as informações recebidas ou vincule o procedimento aprovado. Identifique serviço, público e responsável sem endereços nem credenciais. Por exemplo, Marketing administra o blog para operadores e Suporte ainda precisa confirmar o acesso à lista. Peça o procedimento ao Suporte e mantenha o envio pendente. A ausência confirmada permite as [alternativas](publish-product-documentation.pt.md). Revise o rascunho antes de adotá-lo. Nenhum serviço é configurado.
+
 ## Referências
 
 - [Skill (inglês)](../../../skills/project-bootstrap/SKILL.md)

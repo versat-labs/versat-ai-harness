@@ -18,6 +18,8 @@ Apply the resolved Standards, including Git workflow and work tracking. Preserve
 4. Run appropriate development checks and preserve actual results at stable evidence locations. For v3, capture the check input digest immediately before and after actual execution, with runtime/service context. Maintain regression tests in normal suites, outside historical dossiers. Never update an old result with a newly computed hash. After implementation changes, rerun affected checks; do not reuse an old pass solely because the planning digest is unchanged.
 5. If material scope/design/task-plan changes become necessary, reopen the earliest affected gate using the process. Mark dependent approvals/evidence stale and stop dependent execution until the revised artifacts are accepted. Routine fixes inside the approved approach can proceed under existing implementation authority.
 
+Implement selected contextual cues with the affected workflow and living guide. Follow the resolved [Documentation Standard](../../standards/core/documentation.md#release-notes-and-product-announcements) for any preparation task. Review the actual draft or restricted reference before marking preparation complete. Preserve the approved availability decision for release review. Leave production actions with the operator.
+
 ## Exit and next action
 
 Report completed tasks, remaining work, changed living specifications and actual checks. Distinguish implementation complete from delivery-ready and merged. If validation was also authorized, read and follow [Validate change](validate-change.md). Otherwise hand off the implementation and identify validation as the next action; do not silently publish, archive or merge.
