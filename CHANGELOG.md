@@ -8,6 +8,8 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ### Added
 
+- Plan how users discover a feature, prepare one audience-specific announcement when warranted and derive version notes from the changelog. See the [SDD example](docs/user-docs/guides/sdd-with-codex.md) and [release guide](docs/user-docs/guides/product-release.md).
+
 - Verify managed dependency resolution and newly introduced vulnerabilities with the existing validation command. Review the [adoption guide](docs/guides/project-validation.md#managed-dependencies) before updating the provider and Standards lock.
 
 - Verify service migration histories across database engines with a read-only Git comparison. Adopt the shared [migration policy](standards/core/database-migrations.md) through a reviewed provider and lock update. Consumers keep their own execution tools.

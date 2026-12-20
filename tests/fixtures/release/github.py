@@ -78,7 +78,7 @@ def api(path):
                 number=7,
                 merged_at="2026-01-01",
                 base=dict(ref="main", repo=dict(full_name=repo)),
-                title="Export receipts",
+                title=s.get("title", "Export receipts"),
                 html_url=base_url + "/pull/7",
             )
         ]
@@ -113,6 +113,7 @@ if args[0] == "api":
 elif args[:2] == ["pr", "create"]:
     assert args[args.index("--repo") + 1] == "github.com/" + repo
     s["pr"] = True
+    s["pr_body"] = Path(args[args.index("--body-file") + 1]).read_text()
     response = pull()["html_url"]
 elif args[:2] == ["pr", "checks"]:
     response = [dict(name="independent", bucket=s.get("check", "pass"))]

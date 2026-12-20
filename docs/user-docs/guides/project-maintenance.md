@@ -54,6 +54,10 @@ Try the [proposal example](../../guides/project-validation.md#managed-dependenci
 
 To enable weekly checks, adapt the inactive `weekly.cron.example` in an authorized local scheduler. Confirm a successful run with the current settings within the last scheduled interval before claiming active monitoring. Remove the job to disable it. Required checks continue. To roll back adoption, restore the previous exact provider, Standards lock, manifests, package locks, environment, wrapper and matching report verifier together. Rerun validation and check existing protections.
 
+## Review communication settings
+
+Compare the approved blog and mailing procedures with `specs/product/overview.md` or its equivalent. Keep the owner and audience for each. If the CMS is confirmed absent and email works, propose [Markdown and email](publish-product-documentation.md). If mailing instructions disagree, ask the owner to reconcile them before sending. Review only the necessary edits. Preserve service configuration and exact pins. Restore the prior reviewed references if adoption fails.
+
 ## References
 
 - [Skill (English)](../../../skills/project-maintenance/SKILL.md)

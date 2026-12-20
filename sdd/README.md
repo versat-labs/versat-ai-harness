@@ -243,3 +243,9 @@ CI uses `./scripts/validate/run.sh --baseline <event-base> --require-archive` fo
 ## Project tests and real skill evaluations
 
 Implementation uses the resolved Testing Standard to add missing coverage and reuse adequate tests. [Project validation](../docs/guides/project-validation.md) documents explicit suite configuration, full/targeted execution and reviewed SDD evidence fragments. [Supervised Skill evaluations](../docs/guides/skill-evaluations.md) documents native scenario agents, independent verification and local evidence. Full automated CI, supervised observations, archival, final required CI and merge remain separately assessed facts.
+
+## From discovery to rollout
+
+Use the [Documentation Standard](../standards/core/documentation.md#feature-discovery-and-first-use) in existing artifacts. See the [billing walkthrough](../docs/user-docs/guides/sdd-with-codex.md) and [release handoff](../docs/user-docs/guides/product-release.md). A change to a required connection deadline may need an announcement even if it changes one label. A spelling correction needs none.
+
+For qualifying work, link the preparation task to its requirement in both Tasks metadata and checklist. For example, prepare the reconnection message with the deadline, consequence, operator, action and notes reference. Describe the future rollout in a substantive section such as `## Production follow-up`. The operator checks access and sends only after deployment and authorization. Keep this future action outside the pre-merge task list and the digest-excluded review, progress, evidence and delivery sections.

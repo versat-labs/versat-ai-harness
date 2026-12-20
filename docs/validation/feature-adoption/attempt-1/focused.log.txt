@@ -1,0 +1,40 @@
+test_ambiguous_unreleased_or_fenced_example_does_not_pass (test_quality.QualityTests.test_ambiguous_unreleased_or_fenced_example_does_not_pass) ... ok
+test_exemption_empty_diff_and_mixed_paths (test_quality.QualityTests.test_exemption_empty_diff_and_mixed_paths) ... ok
+test_initial_changelog_after_absent_base_file (test_quality.QualityTests.test_initial_changelog_after_absent_base_file) ... ok
+test_initial_root_push_checks_complete_tree (test_quality.QualityTests.test_initial_root_push_checks_complete_tree) ... ok
+test_lint_and_format_fail_without_rewriting_and_history_is_required (test_quality.QualityTests.test_lint_and_format_fail_without_rewriting_and_history_is_required) ... ok
+test_missing_duplicate_moved_and_historical_only_notes_fail (test_quality.QualityTests.test_missing_duplicate_moved_and_historical_only_notes_fail) ... ok
+test_new_note_and_clean_changed_file_skip_unrelated_legacy (test_quality.QualityTests.test_new_note_and_clean_changed_file_skip_unrelated_legacy) ... ok
+test_pr_compares_the_merge_result_to_the_event_base (test_quality.QualityTests.test_pr_compares_the_merge_result_to_the_event_base) ... ok
+test_push_and_new_branch_use_event_base (test_quality.QualityTests.test_push_and_new_branch_use_event_base) ... ok
+test_rename_checks_both_paths_and_deleted_python_is_not_linted (test_quality.QualityTests.test_rename_checks_both_paths_and_deleted_python_is_not_linted) ... ok
+test_symlink_is_rejected_and_missing_ruff_has_install_hint (test_quality.QualityTests.test_symlink_is_rejected_and_missing_ruff_has_install_hint) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 4.760s
+
+OK
+test_consumer_exact_and_mixed_deltas (test_release.ReleaseTests.test_consumer_exact_and_mixed_deltas) ... ok
+test_harness_all_fields_and_legacy_note (test_release.ReleaseTests.test_harness_all_fields_and_legacy_note) ... ok
+test_invalid_contracts_versions_and_missing_notes (test_release.ReleaseTests.test_invalid_contracts_versions_and_missing_notes) ... ok
+test_version_document_boundaries (test_release.ReleaseTests.test_version_document_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.520s
+
+OK
+test_private (test_product_release.ProductReleaseTests.test_private) ... ok
+test_public (test_product_release.ProductReleaseTests.test_public) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 61.279s
+
+OK
+Documented export twice on simulated reviewed merge 04b6448b24add51411693bd08d59f19e9abd1621 matched exact preview, Git blob and GitHub fixture despite changed working file.
+### Added
+
+- Use filters after rollout. [Help](https://example.invalid/help)
+
+### Fixed
+
+- Correct totals.

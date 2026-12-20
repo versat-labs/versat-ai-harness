@@ -20,6 +20,16 @@ El informe identifica el mismo expediente y la evidencia de cada aprobación. En
 
 Si falta evidencia de revisión, revisa la versión presentada en lugar de recrear aprobaciones. Un requisito modificado reabre los gates afectados. Al retomar, conserva el ID del cambio; su ubicación en archivo no demuestra entrega.
 
+## Planifica la primera acción útil
+
+Pide «Planifica filtros guardados para operadores de facturación. La exportación cambió de lugar. Muestra cómo terminan su trabajo los usuarios nuevos y habituales». Revisa dónde descubren la función, el beneficio, el primer resultado y cómo corregir errores junto con la guía inicial.
+
+En la vista vacía, ofrece **Guardar filtro** para reutilizar la búsqueda. Si falta configuración, enlaza al paso pendiente. Presenta la función una vez por usuario y mantén accesible la ayuda. Permite abrir y cerrar la ayuda opcional de fecha con teclado, toque o puntero y devuelve el foco al botón. En la ubicación anterior de la exportación, indica el nuevo comando. Muestra «Todas las cuentas» antes de cada exportación completa y el enlace de descarga al finalizar. Evita recorridos y banners de novedades. Retira el aviso urgente de interrupción cuando vuelva el servicio.
+
+En Inicio, prueba con dos usuarios una lista opcional con acciones reales. Uno la oculta y vuelve a entrar después de añadir un elemento. Solo su lista sigue oculta. Restáurala en Configuración y comprueba que se conserva el progreso. En una CLI puede bastar un ejemplo de ayuda.
+
+Un filtro nuevo y útil que además ahorra mucho tiempo genera una tarea de preparación. Por ejemplo, «Prepara el mensaje del piloto, confirma la disponibilidad con Facturación y enlaza las notas de la versión». Una reconexión obligatoria también justifica un anuncio por sí sola. Un retoque de una etiqueta no lo requiere. Deja el envío en las [instrucciones de puesta en producción](product-release.es.md), fuera de la lista previa a la integración.
+
 ## Referencias
 
 - [SDD (inglés)](../../../sdd/README.md)

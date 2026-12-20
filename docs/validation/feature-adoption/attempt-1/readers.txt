@@ -1,0 +1,46 @@
+ui: inapplicable (Harness has no product UI)
+docs: en/es/pt coverage passed
+project-bootstrap.md 12 relative targets verified
+project-bootstrap.pt.md 12 relative targets verified
+project-bootstrap.es.md 12 relative targets verified
+project-maintenance.md 12 relative targets verified
+project-maintenance.pt.md 12 relative targets verified
+project-maintenance.es.md 12 relative targets verified
+sdd-with-codex.md 9 relative targets verified
+sdd-with-codex.pt.md 9 relative targets verified
+sdd-with-codex.es.md 9 relative targets verified
+product-release.md 7 relative targets verified
+product-release.pt.md 7 relative targets verified
+product-release.es.md 7 relative targets verified
+publish-product-documentation.md 6 relative targets verified
+Synthetic preview: operator target present, excluded copy absent, broken link absent.
+publish-product-documentation.pt.md 6 relative targets verified
+Synthetic preview: operator target present, excluded copy absent, broken link absent.
+publish-product-documentation.es.md 6 relative targets verified
+Synthetic preview: operator target present, excluded copy absent, broken link absent.
+sdd-with-codex.es.md Un filtro nuevo y útil que además ahorra mucho tiempo genera una tarea de preparación. Por ejemplo, «Prepara el mensaje del piloto, confirma la disponibilidad con Facturación y enlaza las notas de la versión». Una reconexión obligatoria también justifica un anuncio por sí sola. Un retoque de una etiqueta no lo requiere. Deja el envío en las [instrucciones de puesta en producción](product-release.es.md), fue
+sdd-with-codex.md On Home, let two users start from one optional checklist with real actions. Have one hide it and sign in again after an item is added. Both lists stay hidden. Restore it from Settings and check that completed items remain complete. A CLI can show a help example instead.
+sdd-with-codex.pt.md Na página inicial, teste com dois usuários um checklist opcional com ações reais. Um deles o oculta e entra novamente após a inclusão de um item. Só a lista dele continua oculta. Restaure-a em Configurações e confira se os itens concluídos mantêm o estado. Em uma CLI, pode bastar um exemplo na ajuda.
+ui: inapplicable (Harness has no product UI)
+docs: en/es/pt coverage passed
+project-bootstrap.md 12 relative targets verified
+project-bootstrap.pt.md 12 relative targets verified
+project-bootstrap.es.md 12 relative targets verified
+project-maintenance.md 12 relative targets verified
+project-maintenance.pt.md 12 relative targets verified
+project-maintenance.es.md 12 relative targets verified
+sdd-with-codex.md 9 relative targets verified
+sdd-with-codex.pt.md 9 relative targets verified
+sdd-with-codex.es.md 9 relative targets verified
+product-release.md 7 relative targets verified
+product-release.pt.md 7 relative targets verified
+product-release.es.md 7 relative targets verified
+publish-product-documentation.md 6 relative targets verified
+Synthetic preview: operator target present, excluded copy absent, broken link absent.
+publish-product-documentation.pt.md 6 relative targets verified
+Synthetic preview: operator target present, excluded copy absent, broken link absent.
+publish-product-documentation.es.md 6 relative targets verified
+Synthetic preview: operator target present, excluded copy absent, broken link absent.
+sdd-with-codex.es.md En Inicio, prueba con dos usuarios una lista opcional con acciones reales. Uno la oculta y vuelve a entrar después de añadir un elemento. Solo su lista sigue oculta. Restáurala en Configuración y comprueba que se conserva el progreso. En una CLI puede bastar un ejemplo de ayuda.
+sdd-with-codex.md On Home, let two users start from one optional checklist with real actions. Have one hide it and sign in again after an item is added. Both lists stay hidden. Restore it from Settings and check that completed items remain complete. A CLI can show a help example instead.
+sdd-with-codex.pt.md Na página inicial, teste com dois usuários um checklist opcional com ações reais. Um deles o oculta e entra novamente após a inclusão de um item. Só a lista dele continua oculta. Restaure-a em Configurações e confira se os itens concluídos mantêm o estado. Em uma CLI, pode bastar um exemplo na ajuda.

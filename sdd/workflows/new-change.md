@@ -16,6 +16,8 @@ Consider relevant success, error and boundary scenarios under the resolved [Test
 
 Use the resolved [Documentation Standard](../../standards/core/documentation.md) to identify the affected readers, their goal, the purpose of the feature and the living material that needs an update. Record why no documentation work applies when appropriate.
 
+Apply [feature discovery and announcement criteria](../../standards/core/documentation.md#feature-discovery-and-first-use) through the resolved Documentation Standard. Use the product overview and existing guides. Record a proportional first-use and returning-user path, acceptance scenarios for chosen cues, any justified exclusion, and the source, audience, benefit, availability and announcement decision for release preview.
+
 Set the combined review on Proposal to `awaiting-approval` when reviewable, or `blocked` with actual blockers. Check document consistency and run the planning validator for this change. Present both files and their current revision, then stop at Gate 1. Record the actual approval and matching Proposal/Requirements digest only after the developer accepts that revision. Approval unlocks Design.
 
 ## Stage 2: Design
@@ -26,6 +28,8 @@ Map all approved requirements to the design and at least one required, identifia
 
 Explain how the checks cover relevant acceptance scenarios and affected documented usage, including examples, applicable locales and publication readiness, under the resolved [Documentation Standard](../../standards/core/documentation.md). Reuse adequate existing checks; one method can cover multiple scenarios or serve both functional and documentation validation without new identifiers or reports.
 
+Locate each selected cue in the actual interaction. Map timing, repeat visits, accessibility, recovery, affected languages and the release decision to observable checks. Identify who can see any draft and what will establish readiness to act.
+
 Set Design's upstream Proposal digest, check references/coverage, and run the planning validator. Present Design, checks, alternatives and ADRs; stop at Gate 2. Record approval for the reviewed Design digest before proceeding. If design discovery changes requirements, reopen Gate 1 using the process's revision rules.
 
 ## Stage 3: Tasks
@@ -33,6 +37,8 @@ Set Design's upstream Proposal digest, check references/coverage, and run the pl
 Prerequisite: current Gate 2 approval and its current upstream approval. Create `tasks.md` with ordered, independently verifiable tasks, stable task IDs, valid requirement references, dependencies and completion conditions. Cover the implementation, testing and documentation required by the approved scope. Do not add a task that can only complete after merge to the pre-merge completion gate; record authorized post-delivery operational follow-up separately.
 
 Include affected usage instructions and examples with the work that changes their behavior. Reuse living guides and existing task completion checks; changes without documented usage impact need no documentation task solely for ceremony.
+
+Apply the [announcement decision](../../standards/core/documentation.md#release-notes-and-product-announcements) once per change. For qualifying work include the requirement-linked preparation task and copy review in pre-merge completion. Describe the operator, approved source, rollout trigger and future actions separately in substantive Tasks prose, outside the checklist and digest-excluded sections. For other work omit both. See the [handoff example](../README.md#from-discovery-to-rollout).
 
 Keep future tasks `pending` and unchecked; use `blocked` with explanation for an actual unavailable prerequisite. Writing a plan completes no implementation task. Keep validation results empty and closure `active`. Bind Tasks to the current Proposal and Design digests, check requirement coverage and run the planning validator. Present the tasks, checks, dependencies and risks; stop at Gate 3.
 

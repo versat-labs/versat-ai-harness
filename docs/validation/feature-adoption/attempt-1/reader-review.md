@@ -1,0 +1,17 @@
+# Reader review · CHECK-006
+
+Local review of the approved provider inputs. See [observed link checks and translation mutation](readers.txt). All five EN/PT/ES families passed localization. Checked all local targets and fragments, including language navigation, and followed these paths.
+
+| Starting point | Exercise and observed outcome |
+| --- | --- |
+| Project bootstrap | The brief supplies the Marketing CMS. In all three versions Support confirms the pending mailing procedure. The publication link leads to the same-language alternatives. The unresolved mailing entry grants no send. |
+| Maintenance | An absent CMS plus a working list yields separate Markdown and email. Inconsistent mailing procedures wait for the owner. Reviewed paths and pinned versions remain usable. |
+| SDD with Codex | The empty screen offers a saved search, links to setup and locates the moved export. The date hint closes with focus recovery. All-account scope appears before each export and download follows success. Hiding for one account and adding an item leaves that user hidden across sign-in. Settings restores progress. A CLI example suffices without Home. Internal refactoring has no user path. No application UI exists in this provider. Actual input-mode checks belong to consumers. |
+| Product release | Followed the link to the export procedure, read the Harness first action through the localized SDD example and followed the publication link. A maintenance-only version ends at technical notes. A pending feature carries its condition. The CLI remains an English technical reference. |
+| Publication | The four service combinations agree across locales. Billing has two benefit/action pairs. Excluding the pilot item still leaves a usable general email. The example.invalid URL is explicitly illustrative. Replace and check it before sending. A manual package, provider acceptance and receipt have separate meanings. |
+
+In disposable copies, changing the English hidden state to both users disagreed with both translations and the approved requirement. Reject this edit and retain the original per-user meaning. The initial Spanish excerpt selected a later paragraph, so a second extraction targeted the visibility sentence in all three languages. The original sources were unchanged. The Language Standard places community guides in EN/PT/ES, internal PR descriptions in Spanish and technical SDD records in English.
+
+The local documentation preview simulated separate reader trees. The operator copy had a release target, the excluded copy did not, and an unknown version was missing for both. Leave publication pending for an inaccessible link. The product owner must resolve the destination, correct a misleading example or restore the prior approved revision, then retest as the intended reader. These observations cover guidance and synthetic access, not a production access-control test.
+
+Rechecked [GitHub plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans) for personal and organization public repositories, [release subscriptions](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) and [notification settings](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications). The instructions for Watch, Custom, Releases and optional email match the documented free public workflow. Other environments require separate confirmation. No account preference was changed and no subscriber was contacted.
