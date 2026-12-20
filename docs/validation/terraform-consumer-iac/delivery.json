@@ -1,155 +1,10 @@
 {
-  "status": "fail",
+  "status": "pass",
   "phase": "delivery",
   "checked": [
     "terraform-consumer-iac"
   ],
-  "findings": [
-    {
-      "code": "VALIDATION_MISSING",
-      "message": "CHECK-007 requires a passing result with evidence",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-003\",\"scenario\":1}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-003\",\"scenario\":2}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-003\",\"scenario\":3}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-004\",\"scenario\":1}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-004\",\"scenario\":2}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-004\",\"scenario\":3}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-005\",\"scenario\":1}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-005\",\"scenario\":3}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-006\",\"scenario\":1}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-006\",\"scenario\":2}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-006\",\"scenario\":3}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-007\",\"scenario\":1}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-007\",\"scenario\":2}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-007\",\"scenario\":3}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-009\",\"scenario\":4}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-010\",\"scenario\":2}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"local\":{\"requirement\":\"REQ-011\",\"scenario\":3}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"regression\":{\"impact\":3,\"scenario\":0}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"regression\":{\"impact\":4,\"scenario\":0}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"regression\":{\"impact\":11,\"scenario\":0}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_UNVERIFIED",
-      "message": "{\"regression\":{\"impact\":14,\"scenario\":0}}",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "unverified"
-    },
-    {
-      "code": "ACCEPTANCE_GAP",
-      "message": "FIND-001: The approved independent operator supplied measurements and cleanup evidence. Human review of the replay and its limits is still required under CHECK-007.",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "error"
-    },
-    {
-      "code": "ACCEPTANCE_GAP",
-      "message": "FIND-002: A human reviewer must assess trust, costs, provider gaps, rollback and the independent recovery record.",
-      "path": "specs/archive/terraform-consumer-iac/tasks.md",
-      "severity": "error"
-    }
-  ],
+  "findings": [],
   "warnings": [],
   "metrics": {
     "terraform-consumer-iac": {
@@ -157,19 +12,19 @@
       "regression_obligations": 33,
       "assessed": 71,
       "results": 8,
-      "open_findings": 2,
+      "open_findings": 0,
       "stale_results": 0,
       "requirements": {
         "REQ-001": "pass",
-        "REQ-003": "unverified",
-        "REQ-004": "unverified",
-        "REQ-005": "unverified",
-        "REQ-006": "unverified",
-        "REQ-007": "fail",
+        "REQ-003": "pass",
+        "REQ-004": "pass",
+        "REQ-005": "pass",
+        "REQ-006": "pass",
+        "REQ-007": "pass",
         "REQ-008": "pass",
-        "REQ-009": "unverified",
-        "REQ-010": "unverified",
-        "REQ-011": "unverified"
+        "REQ-009": "pass",
+        "REQ-010": "pass",
+        "REQ-011": "pass"
       }
     }
   },

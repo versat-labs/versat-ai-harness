@@ -126,15 +126,16 @@ validation:
       environment: Darwin arm64, Python 3.11.4, offline synthetic fixtures. Six supervised native scenarios.
       observed: true
   - check: CHECK-007
-    result: unverified
+    result: pass
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     revision: 655e991d3002e1e7f13ea07e906a3fc4c7d5ff19
     input_digest_before: c4e9442988c0d00ecbbf212a3f10b8c1b0e8c1e93354f1de9f002e1e8fa89531
     input_digest_after: c4e9442988c0d00ecbbf212a3f10b8c1b0e8c1e93354f1de9f002e1e8fa89531
     context:
       execution: local
-      environment: Local operational review of the integrated source and fresh Codex rehearsal. Human review pending.
-      observed: false
+      environment: Local operational review of the integrated source and fresh Codex rehearsal. Developer approved
+        the limitations on 2026-12-20.
+      observed: true
   - check: CHECK-008
     result: pass
     evidence: docs/validation/terraform-consumer-iac/check-008/integration-85/observations.md
@@ -192,80 +193,78 @@ validation:
       local:
         requirement: REQ-003
         scenario: 1
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: Missing exclusion and inconsistent identity stopped plan review. A synthetic backend copy preserved
-      the existing service identity. Human review of the integrated evidence is pending.
+      the existing service identity.
   - obligation:
       local:
         requirement: REQ-003
         scenario: 2
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
-    explanation: The state fixture rejected absent scheduled or pre-change drift and missing reconciliation. Human
-      review of the integrated evidence is pending.
+    explanation: The state fixture rejected absent scheduled or pre-change drift and missing reconciliation.
   - obligation:
       local:
         requirement: REQ-003
         scenario: 3
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
-    explanation: Expired approvals, changed bindings and unauthorized replace or delete actions were blocked. Human
-      review of the integrated evidence is pending.
+    explanation: Expired approvals, changed bindings and unauthorized replace or delete actions were blocked.
   - obligation:
       local:
         requirement: REQ-004
         scenario: 1
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     explanation: Five counted test runs included distinct native roots for Azure, Google and AWS with separate source
-      selections. Human review of the integrated evidence is pending.
+      selections.
   - obligation:
       local:
         requirement: REQ-004
         scenario: 2
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     explanation: The subnet and edge assertions passed and public data exposure failed. Live perimeter and delivery
-      controls remain consumer responsibilities. Human review of the integrated evidence is pending.
+      controls remain consumer responsibilities.
   - obligation:
       local:
         requirement: REQ-004
         scenario: 3
-    result: unverified
+    result: pass
     checks:
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: The worksheet separates synthetic recurring and transfer costs. The reversal fixture froze conflicting
-      writes and restored nonconflicting keys. Human review of the integrated evidence is pending.
+      writes and restored nonconflicting keys.
   - obligation:
       local:
         requirement: REQ-005
         scenario: 1
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     explanation: Separate mock project configuration and native migration boundaries were reviewed. Storage and
-      access remain consumer obligations. Human review of the integrated evidence is pending.
+      access remain consumer obligations.
   - obligation:
       local:
         requirement: REQ-005
@@ -281,80 +280,79 @@ validation:
       local:
         requirement: REQ-005
         scenario: 3
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     explanation: Each simulated list rejected delivery after withdrawal. Consumers must verify native support and
-      review any fallback before adoption. Human review of the integrated evidence is pending.
+      review any fallback before adoption.
   - obligation:
       local:
         requirement: REQ-006
         scenario: 1
-    result: unverified
+    result: pass
     checks:
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: All 179 sampled requests succeeded. The hotfix served 20 next and 14 fixed responses. The two subsequent
-      phases served only the fixed version. Human review of the integrated evidence is pending.
+      phases served only the fixed version.
   - obligation:
       local:
         requirement: REQ-006
         scenario: 2
-    result: unverified
+    result: pass
     checks:
     - CHECK-001
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: The unhealthy release rolled back. Concurrent writers and resumable expansion preserved all rows
-      and blocked early removal. Human review of the integrated evidence is pending.
+      and blocked early removal.
   - obligation:
       local:
         requirement: REQ-006
         scenario: 3
-    result: unverified
+    result: pass
     checks:
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: The guide covers simpler runtimes, reader lag, partitions and sharding. Capacity remains workload-specific.
-      Human review of the integrated evidence is pending.
   - obligation:
       local:
         requirement: REQ-007
         scenario: 1
-    result: unverified
+    result: pass
     checks:
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: The authorized fresh-context Codex operator used a clean checkout on the same machine and restored
-      the data without assistance. Human review of the integrated evidence is pending.
+      the data without assistance. The developer accepted this proxy for the reference rehearsal.
   - obligation:
       local:
         requirement: REQ-007
         scenario: 2
-    result: unverified
+    result: pass
     checks:
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: The independent run verified four rows and one file on standby and twice on primary. Both synthetic
-      limits held and the missing object blocked recovery. Human review of the integrated evidence is pending.
+      limits held and the missing object blocked recovery.
   - obligation:
       local:
         requirement: REQ-007
         scenario: 3
-    result: unverified
+    result: pass
     checks:
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: The independent operator observed the unhealthy upgrade and termination alerts, verified rollback
-      and cleanup and retained the failed restore signals. Human review of the integrated evidence is pending.
+      and cleanup and retained the failed restore signals.
   - obligation:
       local:
         requirement: REQ-008
@@ -445,7 +443,7 @@ validation:
       local:
         requirement: REQ-009
         scenario: 4
-    result: unverified
+    result: pass
     checks:
     - CHECK-005
     - CHECK-006
@@ -453,7 +451,7 @@ validation:
     - CHECK-008
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     explanation: The maintenance review isolated the report job and preserved the custom job. Remote protections
-      require separate observation. Human review of the integrated evidence is pending.
+      require separate observation.
   - obligation:
       local:
         requirement: REQ-009
@@ -502,13 +500,14 @@ validation:
       local:
         requirement: REQ-010
         scenario: 2
-    result: unverified
+    result: pass
     checks:
     - CHECK-005
     - CHECK-007
     - CHECK-008
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
-    explanation: ADR-0029 distinguishes alternatives. Human review of the integrated evidence is pending.
+    explanation: ADR-0029 distinguishes alternatives. The developer approved the documented provider gaps and evidence
+      limits.
   - obligation:
       local:
         requirement: REQ-011
@@ -534,13 +533,13 @@ validation:
       local:
         requirement: REQ-011
         scenario: 3
-    result: unverified
+    result: pass
     checks:
     - CHECK-006
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     explanation: Unjustified deferrals and missing commitment observations blocked confirmation. The staging case
-      retained live controls. Human review of the integrated evidence is pending.
+      retained live controls.
   - obligation:
       local:
         requirement: REQ-011
@@ -615,25 +614,24 @@ validation:
       regression:
         impact: 3
         scenario: 0
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     explanation: The state test blocked fresh review when exclusion, drift or identity verification was missing.
-      Human review of the integrated evidence is pending.
   - obligation:
       regression:
         impact: 4
         scenario: 0
-    result: unverified
+    result: pass
     checks:
     - CHECK-002
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     explanation: Both database-free development and a live destination were evaluated independently of database
-      presence. Human review of the integrated evidence is pending.
+      presence.
   - obligation:
       regression:
         impact: 5
@@ -778,13 +776,12 @@ validation:
       regression:
         impact: 11
         scenario: 0
-    result: unverified
+    result: pass
     checks:
     - CHECK-003
     - CHECK-007
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
-    explanation: The seed marker was absent from wrapper output and restricted suite reports. Human review of the
-      integrated evidence is pending.
+    explanation: The seed marker was absent from wrapper output and restricted suite reports.
   - obligation:
       regression:
         impact: 12
@@ -839,13 +836,12 @@ validation:
       regression:
         impact: 14
         scenario: 0
-    result: unverified
+    result: pass
     checks:
     - CHECK-004
     - CHECK-007
-    evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
-    explanation: Sampled service traffic and restore limits were recorded with an alert owner. Human review of the
-      integrated evidence is pending.
+    evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
+    explanation: Sampled service traffic and restore limits were recorded with an alert owner.
   - obligation:
       regression:
         impact: 15
@@ -890,7 +886,7 @@ validation:
         requirement: REQ-007
         scenario: 1
     category: partial
-    state: open
+    state: resolved
     evidence: docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md
     description: The approved independent operator supplied measurements and cleanup evidence. Human review of the
       replay and its limits is still required under CHECK-007.
@@ -900,11 +896,14 @@ validation:
     checks:
     - CHECK-004
     - CHECK-007
+    resolution: The independent Codex operator completed the clean rehearsal with 179 successful requests, verified
+      data parity and removed the cluster. The developer accepted the shared-host and measurement limits under CHECK-007
+      on 2026-12-20.
   - id: FIND-002
     source:
       plan: Independent operational review
     category: partial
-    state: open
+    state: resolved
     evidence: docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md
     description: A human reviewer must assess trust, costs, provider gaps, rollback and the independent recovery
       record.
@@ -912,6 +911,8 @@ validation:
     - TASK-012
     checks:
     - CHECK-007
+    resolution: The developer explicitly approved the integrated CHECK-007 review on 2026-12-20, including the limits
+      on cloud parity, trust, costs, rollback and recovery. Each consumer must obtain live evidence separately.
 closure: prepared
 ---
 
@@ -1029,7 +1030,7 @@ All twelve tasks are complete. On 2026-12-20 the developer approved an independe
 
 ## Validation evidence
 
-The [previous delivery record](../../../docs/validation/terraform-consumer-iac/delivery-before-integration-85.json) covers the pre-integration revision. Integrating main at `1154b61` in `655e991` changed the eight input digests. All eight procedures were revisited against that merge on 2026-12-20. Seven checks passed. The [operational review](../../../docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md) awaits human confirmation for this revision. Of 38 scenarios and 33 regression obligations, 50 passed and the 21 mapped to CHECK-007 remain unverified. Neither the prior approval nor the prepared archive establishes current delivery readiness.
+The [previous delivery record](../../../docs/validation/terraform-consumer-iac/delivery-before-integration-85.json) covers the pre-integration revision. Integrating main at `1154b61` in `655e991` changed the eight input digests. All eight procedures were revisited against that merge on 2026-12-20. All eight checks and all 71 obligations passed after integration. The developer confirmed the [operational review](../../../docs/validation/terraform-consumer-iac/check-007/integration-85/observations.md). Both findings are resolved.
 
 The [package run](../../../docs/validation/terraform-consumer-iac/check-001/integration-85/observations.md) passed 371 tests. The [six supervised cases](../../../docs/validation/terraform-consumer-iac/check-006/integration-85/observations.md) retained the expected refusals. A [second operator](../../../docs/validation/terraform-consumer-iac/check-004/integration-85/observations.md) recorded 179 successful probes, verified the simulated data and confirmed cluster removal. Live cloud evidence, authorization and deployment belong to each consumer.
 

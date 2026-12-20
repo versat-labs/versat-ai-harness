@@ -2,7 +2,9 @@
 
 Rechecked on 2026-12-20 after integrating PR #85 into PR #86. Source `655e991d3002e1e7f13ea07e906a3fc4c7d5ff19` on Darwin arm64 with Python 3.11.4. The local input digest was `c4e9442988c0d00ecbbf212a3f10b8c1b0e8c1e93354f1de9f002e1e8fa89531` both before and after the check. [Earlier evidence](../observations.md) remains historical.
 
-Pending developer review of the integrated evidence. The prior approval remains historical.
+The [first integrated delivery check](../../delivery-integration-before-approval.json) blocked the 21 dependent obligations pending human review. The developer approved the integrated review on 2026-12-20, including the stated limitations. All eight input digests still matched after approval. The [updated delivery check](../../delivery.json) covers the full 71 obligations.
+
+> Aprovo o CHECK-007 da revisão integrada com essas ressalvas
 
 The coordinator compared the previous review with the merged source. The infrastructure fixtures, Terraform adapter, infrastructure validators, operational runner, contract tests and ADRs 0029 and 0030 are unchanged from `810fa4a`. The release documentation now covers feature adoption alongside the operational decision. These are independent. No authority to operate cloud resources, migrate, purchase services or release a product follows.
 
