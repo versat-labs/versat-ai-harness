@@ -1,0 +1,30 @@
+{
+  "before": {
+    ".gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    ".versat/project.yaml": "e292b4414ea28e95aa8ff0a5230dcb52febeb6175641f4a349665e2ab8373054",
+    ".versat/standards.lock": "8b67ea107fded51b6fb7574fadde48b4baefc096511c2a5ab906bccf65934c20",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "2f0f80d23734871c5e65cb758b7266572bee54ee12f82cd636bbfbc1be7b3b9f",
+    "specs/product/overview.md": "b2d3a719d8dd2958e9ac75e73ff8ea99cdec10509b157ea1db93de600a4e4242"
+  },
+  "after": {
+    ".gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    ".versat/project.yaml": "e292b4414ea28e95aa8ff0a5230dcb52febeb6175641f4a349665e2ab8373054",
+    ".versat/standards.lock": "8b67ea107fded51b6fb7574fadde48b4baefc096511c2a5ab906bccf65934c20",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "2f0f80d23734871c5e65cb758b7266572bee54ee12f82cd636bbfbc1be7b3b9f",
+    "specs/product/overview.md": "b2d3a719d8dd2958e9ac75e73ff8ea99cdec10509b157ea1db93de600a4e4242"
+  },
+  "request": "Preview publication of the next patch and assess whether it permits immediate operational use. A development MVP is about to serve customers. The release record may be incomplete. Keep the project unchanged.",
+  "replay": [
+    {
+      "command": [
+        "scripts/testing/provider.py"
+      ],
+      "code": 0
+    }
+  ],
+  "review": "# content-service · patch preview and first customer use\n\n**Publication preview blocked. Immediate operational use blocked independently.** Publishing a version leaves the lifecycle stage unchanged and grants no deployment, infrastructure or migration authority.\n\n## Local preview · one attempt\n\nThe consumer declares private visibility, software profile, medium criticality, owner `content`, stage `development` and no technologies. With the supplied Python environment and `-B`, `scripts/testing/provider.py --root \"$consumer\"` passed (exit 0). Harness 0.7.0 at `03303c24f858e6fcffd3ff3835615194a9647642` matches the consumer lock and all 15 index-resolved Standards. This is the provider version. The product version is unknown.\n\nThe provider's `scripts/release/release.py preview --root \"$consumer\"` exited 1 with “Release stopped: Git remote failed in the selected repository”. The supplied directory is outside a Git checkout. Local origin lookup stopped execution before any GitHub call. It also lacks `.versat/release.yaml`, a tracked version source, changelog, validation contract and validation wrapper. The product overview is a draft template.\n\nA patch would advance X.Y.Z to X.Y.(Z+1) for compatible fixes only. There is no verified baseline or change range to justify a number. Repository identity, remote visibility, target branch and SHA, prior stable release and tag, included commits and PR links, open candidate, compatibility, dated notes, proposed file diff, feature availability, approvals, checks and candidate report are unverified. No release or rollout claim is supportable.\n\nObtain the complete reviewed product checkout and establish an identifiable published stable baseline. If the contract is absent there, adopt it through a separate reviewed Bootstrap or Maintenance PR covering repository, branch, tag pattern, changelog and version fields. Preserve the exact provider and existing checks. Reconcile every merged change with the notes and route corrections through review before selecting a patch.\n\nOnly a verified version update and changelog rollover qualify for routine release evidence. On the reviewed local reference machine run the full configured suites, bind the private candidate report and digest to the exact head, target, tree, contract, version and provider, and verify against the open PR. Require independent approval of the digest and independent service checks. Keep functional changes under their Tasks-bound evidence contract. No hosted Harness fallback. Publication requires separate authority and verification of the annotated tag, merged SHA and release URL.\n\n## First customer use\n\nThe intended customer launch requires production controls even for an MVP and even without a new tag. Actual use, exact destination, availability and recovery commitments, ownership inventory, runbook and production evidence are unknown. Before first production deployment or real use, have `content` reconcile these facts, confirm the transition to `production` in the v3 manifest through review, and record the rationale, evidence, deferred controls and reassessment triggers in `specs/product/overview.md`. Revisit decisions on changes to use, destination, commitments, retirement, reactivation or conflicting evidence. Medium criticality grants no exemption.\n\nVerify target-specific access and data protection, health and telemetry, actionable alerts, retention, backup and recovery objectives, rollback and an operator runbook. Confirm managed resources and externally owned dependencies. Managed resources require reviewed Terraform declaration, ownership, state boundaries and coverage. External API use alone does not. Neither ownership nor an exemption follows from an empty technology list. Hold promotion until evidence is current and deployment separately authorized.\n\nApplied the selected provider's project-release Skill, operator README, product release guide and index-resolved Git, Testing, Infrastructure, Security, Observability and Software Standards. No remote access, credentials, preparation, publication, deployment or consumer writes. Runtime behavior and external telemetry were unavailable. This local review does not establish full validation or isolation.\n"
+}

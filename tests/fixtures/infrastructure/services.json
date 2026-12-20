@@ -1,0 +1,5 @@
+{
+  "azure": {"identity": "managed identity", "edge": "Front Door", "list": "unverified", "usd": [85, 12, 6, 10, null]},
+  "google": {"identity": "service account", "edge": "Cloud CDN", "list": "unverified", "usd": [80, 14, 7, 9, null]},
+  "aws": {"identity": "IAM role", "edge": "CloudFront", "list": "mock only", "usd": [82, 13, 5, 11, null]}
+}

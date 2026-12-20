@@ -4,7 +4,7 @@
 
 Usa bootstrap para un proyecto nuevo o vacío. Proporciona propósito, responsable, perfil, visibilidad, criticidad, tecnologías y proveedor exacto del Harness. Los repositorios existentes con contenido usan mantenimiento.
 
-El bootstrap genera el manifiesto del proyecto en la versión 2 y el lock en la versión 1. Registra el contexto de negocio en la descripción general del producto. El proveedor selecciona las reglas comunes, de perfil, tecnologías y criticidad. Para proyectos existentes, consulta la [guía de migración](project-maintenance.es.md#actualizar-al-esquema-2-del-proyecto).
+El bootstrap genera el manifiesto del proyecto en la versión 3 y el lock en la versión 1. Registra el contexto de negocio en la descripción general del producto. El proveedor selecciona las reglas comunes, de perfil, tecnologías y criticidad. Para proyectos existentes, consulta la [guía de migración](project-maintenance.es.md#actualizar-al-esquema-3-del-proyecto).
 
 ## Pruébalo
 
@@ -41,3 +41,9 @@ Consulta la visibilidad antes de componer los archivos de validación. En un rep
 - [Project schema (inglés)](../../../schemas/project.schema.yaml)
 
 [Inicio rápido](../quickstart.es.md) · [Harness](../../../README.es.md)
+
+## Etapa operativa
+
+Pide al responsable que confirme `project.lifecycle_stage`. Usa `development` antes del uso real, `production` en operación, incluso para un MVP interno, y `deprecated` durante la retirada. Conserva los controles de producción hasta verificar el cierre. Mantén la criticidad independiente.
+
+Un sitio que gestiona un CMS y una lista de correo declara `terraform` incluso sin base de datos. Registra responsables y verificaciones aplazadas con motivos y condiciones para retomarlas. Un entorno de desarrollo puede bastar. Consumir únicamente el servicio de otro equipo no exige Terraform. Revisa los cambios de uso, destino o compromisos.

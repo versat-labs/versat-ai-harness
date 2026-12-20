@@ -27,3 +27,9 @@ Se faltar evidência de revisão, revise a versão apresentada em vez de recriar
 - [Metadata (inglês)](../../../sdd/metadata.md)
 
 [Início rápido](../quickstart.pt.md) · [Harness](../../../README.pt.md)
+
+## Fase operacional
+
+Um site que gerencia CMS e lista de e-mails declara `terraform` mesmo sem banco de dados. Registre responsáveis e verificações adiadas com motivos e gatilhos. Um ambiente de desenvolvimento pode bastar. Apenas consumir o serviço de outra equipe dispensa Terraform. Reavalie mudanças de uso, destino ou compromissos.
+
+A publicação por si só mantém a fase. Antes do primeiro destino produtivo ou uso real, confirme a transição e exija evidências de produção, mesmo sem nova tag. Testes em homologação mantêm as obrigações do serviço ativo. A implantação exige autorização separada.

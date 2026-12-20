@@ -1,0 +1,7 @@
+# Local fault exercise
+
+The developer explicitly authorized the local disposable cluster, failed hotfix, replica interruption and unavailable synthetic backup. No cloud operations or existing clusters were used. The [measurements](measurements.json) preserve both runs. The first image import encountered a containerd connection reset. A repeat on the same node succeeded and the initial rehearsal handled 160 requests. The owned node was deleted. The current runner retries that bounded setup operation.
+
+The second clean cluster handled 144 requests with zero observed errors. All sampled phases had at least two ready replicas. An unhealthy Helm update timed out as intended. Rollback preserved the fixed build, and a replacement appeared after the replica interruption. The independent data copy recovered four rows and one file. RTO and RPO cover the tiny synthetic restore through a separate HTTP health probe. They exclude cluster creation. The cluster deletion completed and the local kind inventory was empty.
+
+Synthetic state comparison, independent SQLite and file recovery and Kubernetes traffic are different observations. The first two rehearsals shared an operator. The [independent replay](independent-replay.md) now satisfies CHECK-004 for the local lab using the developer-approved Codex operator. The developer approved the separate [human operational review](../check-007/observations.md) with its documented limitations on 2026-12-20.

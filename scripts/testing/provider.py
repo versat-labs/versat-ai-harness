@@ -34,10 +34,12 @@ def read_identity(root: Path, package: Path) -> dict:
         if isinstance(project, dict) and "domain" in project:
             raise ValueError(
                 "Obsolete project.domain: review prior business rules, remove the field, "
-                "set project schema_version to 2 and regenerate standards.lock"
+                "set project schema_version to 3 and regenerate standards.lock"
             )
-        if identity.get("schema_version") != 2:
-            raise ValueError("Migrate project.yaml to schema_version 2")
+        if identity.get("schema_version") != 3:
+            raise ValueError(
+                "Migrate project.yaml to schema_version 3 with owner-confirmed lifecycle_stage"
+            )
     validate_document(identity, "project", package)
     return identity
 

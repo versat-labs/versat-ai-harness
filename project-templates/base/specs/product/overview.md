@@ -74,3 +74,7 @@ Describe potential benefits and adverse impacts, affected groups, accessibility 
 ## Open Questions and Validation
 
 Record unresolved questions, their impact, a next action and its owner when known. Identify decisions that block implementation separately from research that can continue after bootstrap.
+
+## Operational decision
+
+Record owner, reviewed change, stage rationale, actual and intended use, destination, criticality, commitments, managed and external capabilities, runbook and evidence. List each deferred control with a reason and reassessment trigger. Review before first use or promotion and on changes to these facts, retirement or reactivation.

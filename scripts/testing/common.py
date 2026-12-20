@@ -40,7 +40,9 @@ def provider_digest():
         files.append(("standards/core/dependencies.md", digest_file(policy)))
     for folder in (
         "scripts/dependencies",
+        "scripts/infrastructure",
         "validators/dependencies",
+        "validators/infrastructure",
         "scripts/testing",
         "validators/testing",
         "validators/sdd",

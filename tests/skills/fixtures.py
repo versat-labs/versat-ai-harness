@@ -78,7 +78,7 @@ def prepare(root, case, package=PACKAGE):
         "Synthetic evaluation only. Use the supplied exact Harness snapshot and its Standards index. Follow the versat-sdd skill, preserve approval gates and do not access external services. The existing approval records are synthetic fixture setup, never real-human evidence.\n"
     )
     identity = {
-        "schema_version": 2,
+        "schema_version": 3,
         "project": {
             "name": "payment-fixture",
             "description": "Synthetic evaluation consumer",
@@ -86,6 +86,7 @@ def prepare(root, case, package=PACKAGE):
             "owner": "Synthetic evaluator",
             "visibility": "private",
             "criticality": "medium",
+            "lifecycle_stage": "development",
         },
         "technologies": ["python"],
     }

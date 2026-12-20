@@ -1,9 +1,11 @@
-schema_version: 2
+schema_version: 3
 project:
   name: project-name
   description: Project outcome
   profile: software
   owner: team-name
   visibility: private
+  # Example only. Confirm with the product owner before adoption.
+  lifecycle_stage: development
   criticality: medium
 technologies: []

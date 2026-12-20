@@ -16,3 +16,7 @@ description: Assess a Versat repository against its declared profile, resolved S
 7. Report findings by severity with evidence, affected contract and a concrete remediation path. The security check and this audit remain read-only unless remediation was explicitly authorized.
 
 Do not change the audited repository unless remediation was explicitly requested. A successful audit distinguishes verified compliance, non-compliance and items that could not be verified.
+
+## Operating context
+
+Read the selected index, project stage, observed use and ownership decisions. Compare local evidence to candidate identity, inherited jobs, optional reports and protections. Record unavailable observations and remediation without changing files or settings.

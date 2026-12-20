@@ -13,3 +13,7 @@ Projetos públicos mantêm as verificações hospedadas obrigatórias. Projetos 
 A issue 24 trata do planejamento, da integração de usuários e da descoberta de recursos. A preparação da release aproveita essas decisões. [#24](https://github.com/versat-labs/versat-ai-harness/issues/24)
 
 [CLI](../../../scripts/release/README.md)
+
+## Fase operacional
+
+A publicação por si só mantém a fase. Antes do primeiro destino produtivo ou uso real, confirme a transição e exija evidências de produção, mesmo sem nova tag. Testes em homologação mantêm as obrigações do serviço ativo. A implantação exige autorização separada.

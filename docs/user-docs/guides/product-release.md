@@ -13,3 +13,7 @@ Public projects retain required hosted checks. Private projects run the local re
 Feature planning, onboarding and discovery belong to issue 24. Release preparation reuses those decisions. [#24](https://github.com/versat-labs/versat-ai-harness/issues/24)
 
 [CLI](../../../scripts/release/README.md)
+
+## Operating stage
+
+Publication alone leaves the stage unchanged. Before the first production target or real use, confirm the transition and require production evidence, even without a new tag. A staging test does not relax live obligations. Deployment requires separate authorization.

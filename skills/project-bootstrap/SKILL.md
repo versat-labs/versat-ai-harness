@@ -34,3 +34,7 @@ Read [references/project-lifecycle.md](references/project-lifecycle.md) when orc
 Apply the index-resolved Testing Standard and the [visibility-specific composition procedure](../../project-templates/artifacts/validation/README.md#compose-by-visibility). Use the declared repository visibility and compare it with the actual target before reporting verified setup. Keep unknown remote facts explicit.
 
 For a project with an established product version, offer adoption of the [reviewed product release contract](../../scripts/release/README.md) with a compatible exact provider. Record its product remote, version fields and visibility-specific checks in the bootstrap PR.
+
+## Operating context
+
+Confirm the accountable owner's operational decision before filling the base manifest and living overview. Identify managed resources and cross-team dependencies, resolve the matching index and inspect the suggested validation assets against observed visibility. Surface unresolved decisions before adoption.

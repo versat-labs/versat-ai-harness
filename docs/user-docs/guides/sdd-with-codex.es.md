@@ -27,3 +27,9 @@ Si falta evidencia de revisión, revisa la versión presentada en lugar de recre
 - [Metadata (inglés)](../../../sdd/metadata.md)
 
 [Inicio rápido](../quickstart.es.md) · [Harness](../../../README.es.md)
+
+## Etapa operativa
+
+Un sitio que gestiona un CMS y una lista de correo declara `terraform` incluso sin base de datos. Registra responsables y verificaciones aplazadas con motivos y condiciones para retomarlas. Un entorno de desarrollo puede bastar. Consumir únicamente el servicio de otro equipo no exige Terraform. Revisa los cambios de uso, destino o compromisos.
+
+La publicación por sí sola conserva la etapa. Antes del primer destino productivo o uso real, confirma la transición y exige evidencias de producción, incluso sin una etiqueta nueva. Las pruebas de preproducción mantienen las obligaciones del servicio activo. El despliegue requiere autorización aparte.

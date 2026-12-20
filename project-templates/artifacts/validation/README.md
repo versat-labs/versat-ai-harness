@@ -27,3 +27,5 @@ For maintenance, inventory all existing workflow entry points, reusable workflow
 ## Managed package checks
 
 The Python wrapper runs the [dependency check](../../../docs/guides/project-validation.md#managed-dependencies) on full validation. Adopt the provider and lock together. Include the native files in suite inputs, prepare authorized package sources and preserve existing commands. Use the local pre-PR route for private projects. The optional [proposal example](dependencies/propose.py) and [inactive weekly schedule](dependencies/weekly.cron.example) require separate setup. Neither runs during ordinary checks.
+
+The Terraform asset is a [suite fragment](terraform/suite.yaml). Merge it into the existing suites and preserve mandatory checks, custom commands and visibility. See [input coverage and setup](../../../validators/infrastructure/README.md).

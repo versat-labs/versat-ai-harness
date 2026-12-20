@@ -13,3 +13,7 @@ Los proyectos públicos conservan las comprobaciones alojadas obligatorias. Los 
 La issue 24 trata la planificación, la incorporación de usuarios y el descubrimiento de funciones. La preparación de la versión aprovecha esas decisiones. [#24](https://github.com/versat-labs/versat-ai-harness/issues/24)
 
 [CLI](../../../scripts/release/README.md)
+
+## Etapa operativa
+
+La publicación por sí sola conserva la etapa. Antes del primer destino productivo o uso real, confirma la transición y exige evidencias de producción, incluso sin una etiqueta nueva. Las pruebas de preproducción mantienen las obligaciones del servicio activo. El despliegue requiere autorización aparte.

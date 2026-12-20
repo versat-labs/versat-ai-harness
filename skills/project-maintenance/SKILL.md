@@ -21,3 +21,7 @@ Remote updates and Pull Requests require authorization. A successful migration r
 Apply the index-resolved Testing Standard and the [visibility-specific composition procedure](../../project-templates/artifacts/validation/README.md#compose-by-visibility). Use the declared repository visibility and compare it with the actual target before reporting verified setup. Keep unknown remote facts explicit.
 
 When adopting product releases, compare the current exact provider and validation wrapper with the [product release procedure](../../scripts/release/README.md). Preserve custom suites. Review the contract and provider pin together, retaining their previous versions for rollback.
+
+## Operating context
+
+Compare the pinned and target project schemas and resolve both indexes. Request owner confirmation for missing operational context. Present an explicit migration and rollback covering manifest, lock, custom checks, prior ownership and workflow conflicts. Inspect inherited jobs and protections separately.

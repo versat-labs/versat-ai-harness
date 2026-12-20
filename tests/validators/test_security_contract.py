@@ -189,7 +189,7 @@ class SecurityContractTests(unittest.TestCase):
             for profile in index["profiles"]:
                 for criticality in index["criticality"]:
                     project = {
-                        "schema_version": 2,
+                        "schema_version": 3,
                         "project": {
                             "name": "fixture",
                             "description": "Synthetic consumer",
@@ -197,6 +197,7 @@ class SecurityContractTests(unittest.TestCase):
                             "owner": "synthetic",
                             "visibility": "public",
                             "criticality": criticality,
+                            "lifecycle_stage": "development",
                         },
                         "technologies": [],
                     }

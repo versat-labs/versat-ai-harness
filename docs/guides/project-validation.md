@@ -4,7 +4,7 @@ Use this guide to adopt quality checks and explicit test execution in a consumer
 
 ## Prerequisites and adoption
 
-This provider expects version 2 of the project manifest and Standards index. Resolve the distinct union of core, profile, declared technologies and criticality. The lock still uses version 1. If verification flags `project.domain` or a stale `domains/` entry, [review the previous rules and migrate](../user-docs/guides/project-maintenance.md#upgrade-to-project-schema-2) before retrying. The provider leaves both files untouched.
+This provider expects project manifest v3 and Standards index v2. Resolve the distinct union of core, profile, declared technologies and criticality. The lock still uses version 1. If verification flags `project.domain` or a stale `domains/` entry, [review the previous rules and migrate](../user-docs/guides/project-maintenance.md#upgrade-to-project-schema-3) before retrying. The provider leaves both files untouched.
 
 Use Python 3.11 on Linux or macOS and a virtual environment with the selected provider's `requirements-validation.txt` installed. Provision application dependencies separately. The executor never installs dependencies. Windows process cancellation is currently unverified and execution is rejected.
 
@@ -189,3 +189,7 @@ For optional updates, run the [proposal example](../../project-templates/artifac
 ```
 
 Review the selected group, patch and full command outcome together. A patch can still require a changelog entry or other review work. Regenerate for other supported wheel targets where needed. Only activate the weekly example in an authorized environment. Removing the scheduled invocation leaves mandatory validation intact.
+
+## Owned infrastructure
+
+Follow the [inventory and offline runner guide](../../validators/infrastructure/README.md). The full wrapper checks coverage against the comparison base, even when the candidate omits the suite. The private candidate path repeats discovery during identity verification. Recheck current operational facts independently before promotion. Recreate unavailable local prerequisites and rerun locally. A targeted suite cannot establish readiness.

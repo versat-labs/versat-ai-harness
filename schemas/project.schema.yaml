@@ -5,11 +5,11 @@ additionalProperties: false
 required: [schema_version, project, technologies]
 properties:
   schema_version:
-    const: 2
+    const: 3
   project:
     type: object
     additionalProperties: false
-    required: [name, description, profile, owner, visibility, criticality]
+    required: [name, description, profile, owner, visibility, criticality, lifecycle_stage]
     properties:
       name:
         type: string
@@ -24,6 +24,8 @@ properties:
         minLength: 1
       visibility:
         enum: [private, internal, public]
+      lifecycle_stage:
+        enum: [development, production, deprecated]
       criticality:
         enum: [low, medium, high]
   technologies:

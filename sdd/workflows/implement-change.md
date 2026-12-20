@@ -1,5 +1,7 @@
 # Implement change
 
+Compare the approved operating assumptions with actual ownership, intended use and destination. Reopen planning when these change the approved scope.
+
 Use when the developer has explicitly authorized implementation of the current reviewed plan. Read the [process](../process.md), [metadata](../metadata.md) and the four artifacts before executing tasks.
 
 ## Entry checks

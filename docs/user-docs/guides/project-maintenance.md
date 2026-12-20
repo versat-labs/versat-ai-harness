@@ -20,12 +20,12 @@ Expect a reviewable difference covering Standards snapshots, templates, capabili
 
 If no target is supplied, resolve it before modifying pins; never use latest. Surface conflicts instead of overwriting them. Roll back configuration and provider references together, then run the restored original suite.
 
-## Upgrade to project schema 2
+## Upgrade to project schema 3
 
 Keep the previous provider and files until you decide to upgrade. A project pinned to the old version can continue using it.
 
 1. Verify the previous checkout and save its exact version, commit, manifest, lock, snapshots and workflow pins. Review the controls below against actual project activities. Record where each applicable obligation is covered in project specifications or policies. Resolve gaps before switching.
-2. In one reviewed change, pin the target release and full commit. Set `schema_version: 2` in `.versat/project.yaml`, remove `project.domain` and preserve all other settings. Keep `internal` if it is the repository visibility.
+2. Ask the owner to confirm `project.lifecycle_stage`. Use `development` before real use, `production` for live use including an internal MVP, and `deprecated` while phasing out. Keep production controls until verified retirement. Preserve independent criticality. In one reviewed change, pin the target release and full commit. Set `schema_version: 3` in `.versat/project.yaml`, remove `project.domain` and preserve all other settings. Keep `internal` if it is the repository visibility.
 3. Regenerate the entire `.versat/standards.lock` in format 1. From the target version 2 index, include core, profile, all declared technologies and criticality. Record each distinct path once with its version and SHA-256 digest. Update snapshots and workflow pins together.
 4. From the clean target checkout, run `python scripts/testing/provider.py --root <consumer>`. Exit 0 confirms the selection. If exit 2 names the old field, revisit step 2. For a stale `domains/` path, repeat step 3. Run the project's full validation for its visibility. To roll back, restore the previous provider and all saved files together and rerun verification and the original suite.
 

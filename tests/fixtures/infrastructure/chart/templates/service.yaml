@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rehearsal
+spec:
+  selector: {app: rehearsal}
+  ports:
+    - {port: 80, targetPort: 8080, name: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rehearsal
+spec:
+  replicas: 2
+  minReadySeconds: 3
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: rehearsal}
+  template:
+    metadata:
+      labels: {app: rehearsal}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: http
+          image: nginx:stable-alpine
+          imagePullPolicy: Never
+          command: ["/bin/sh", "-ec"]
+          args:
+            - |
+              echo '{{ .Values.build }}' "$HOSTNAME" > /usr/share/nginx/html/index.html
+              echo 'server { listen 8080; location / { root /usr/share/nginx/html; } }' > /etc/nginx/conf.d/default.conf
+              exec nginx -g 'daemon off;'
+          readinessProbe:
+            httpGet:
+              path: {{ if eq .Values.build "broken" }}/missing{{ else }}/{{ end }}
+              port: 8080
+            periodSeconds: 1
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "4"]
+          resources:
+            requests: {cpu: 10m, memory: 16Mi}
+            limits: {cpu: 200m, memory: 64Mi}

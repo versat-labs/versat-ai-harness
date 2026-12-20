@@ -1,5 +1,7 @@
 # Validate change
 
+Compare the recorded stage with actual use, destination and commitments. Inspect discovery against prior ownership, current local evidence and each deferred control. Record unavailable observations explicitly.
+
 Use to assess a change's actual acceptance evidence. Read the [process](../process.md), [metadata](../metadata.md), current artifacts and applicable Standards. A validation-only request authorizes relevant diagnostics and evidence recording, not implementation fixes. A request solely for status remains read-only.
 
 ## Procedure

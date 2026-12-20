@@ -1,5 +1,7 @@
 # Archive change
 
+Reconfirm the operating assumptions before relying on evidence. Keep publication, first use, promotion and service deployment separate from documentary closure.
+
 Use to prepare documentary closure in the implementation branch/PR, or to confirm delivery read-only after merge. Read the [process](../process.md) and [metadata](../metadata.md). Archive storage is a documentary state; it is not proof of merge or deployment.
 
 ## Prepare documentary closure before merge
