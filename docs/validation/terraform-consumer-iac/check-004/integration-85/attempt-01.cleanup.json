@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-12-20T13:11:18.963+00:00",
+  "owned_cluster": "iac-7b2462f6ac97",
+  "removed_event": true,
+  "absent_from_kind_get_clusters": true,
+  "docker_ps_all_owned_nodes": 0,
+  "git_clean": true
+}

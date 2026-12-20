@@ -1,0 +1,29 @@
+No kind clusters found.
+Creating cluster "iac-7b2462f6ac97" ...
+ • Ensuring node image (kindest/node:v1.32.5) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.32.5) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 1m30s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 1m30s for control-plane = Ready ⏳
+ • Ready after 14s 💚
+Set kubectl context to "kind-iac-7b2462f6ac97"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-iac-7b2462f6ac97 --kubeconfig <local-path>
+
+Thanks for using kind! 😊
+time="2026-12-20T13:10:20Z" level=warning msg="Failed to check deprecations" error="connection error: desc = \"transport: Error while dialing: dial unix <container-socket>: connect: connection refused\""
+ctr: connection error: desc = "transport: Error while dialing: dial unix <container-socket>: connect: connection refused"
+Error: UPGRADE FAILED: context deadline exceeded
+Deleting cluster "iac-7b2462f6ac97" ...
+Deleted nodes: ["iac-7b2462f6ac97-control-plane"]
+No kind clusters found.

@@ -1,0 +1,13 @@
+{"cluster": "iac-7b2462f6ac97"}
+{"phase": "rollout", "requests": 41, "errors": 0, "min_ready": 2, "max_ms": 166, "versions": {"initial": 21, "next": 20}, "instances": {"rehearsal-7946bc7987-zzj96": 8, "rehearsal-7946bc7987-mmc55": 13, "rehearsal-9b7d8594b-df9z6": 17, "rehearsal-9b7d8594b-hnp46": 3}}
+{"phase": "hotfix", "requests": 34, "errors": 0, "min_ready": 2, "max_ms": 103, "versions": {"next": 20, "fixed": 14}, "instances": {"rehearsal-9b7d8594b-df9z6": 13, "rehearsal-9b7d8594b-hnp46": 7, "rehearsal-784c59cbdf-qqxds": 11, "rehearsal-784c59cbdf-bgmpt": 3}}
+{"alert": "readiness failure", "owner": "lab-operator", "action": "stop and roll back"}
+{"phase": "rejected hotfix", "requests": 80, "errors": 0, "min_ready": 2, "max_ms": 120, "versions": {"fixed": 80}, "instances": {"rehearsal-784c59cbdf-bgmpt": 37, "rehearsal-784c59cbdf-qqxds": 43}}
+{"alert": "replica terminating", "owner": "lab-operator", "action": "watch replacement"}
+{"phase": "replica", "requests": 24, "errors": 0, "min_ready": 2, "max_ms": 111, "versions": {"fixed": 24}, "instances": {"rehearsal-784c59cbdf-qqxds": 12, "rehearsal-784c59cbdf-bgmpt": 8, "rehearsal-784c59cbdf-458m6": 4}}
+{"state": "restored", "recreated": 0}
+{"missing_backup": "blocked", "dependency_outage": "blocked", "owner": "lab-operator", "contingency": "independent copy"}
+{"destination": "standby", "rto_seconds": 0.08133050001924857, "rpo_seconds": 0.0003191669820807874, "rows": 4, "files": 1}
+{"destination": "primary", "rto_seconds": 0.16755858302349225, "rpo_seconds": 0.0003191669820807874, "rows": 4, "files": 1}
+{"destination": "primary", "rto_seconds": 0.2508200420124922, "rpo_seconds": 0.0003191669820807874, "rows": 4, "files": 1}
+{"removed": "iac-7b2462f6ac97"}
