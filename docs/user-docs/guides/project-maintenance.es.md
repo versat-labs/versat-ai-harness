@@ -20,12 +20,12 @@ Espera un diff revisable de snapshots de Standards, plantillas, referencias de c
 
 Si no se proporcionó un destino, resuélvelo antes de cambiar pins; nunca uses latest. Expón los conflictos en lugar de sobrescribirlos. Revierte configuración y referencias del proveedor juntas y ejecuta la suite original restaurada.
 
-## Actualizar al esquema 2 del proyecto
+## Actualizar al esquema 3 del proyecto
 
 Conserva el proveedor y los archivos anteriores hasta decidir la actualización. Los proyectos que usan la versión anterior pueden seguir con ella.
 
 1. Verifica el proveedor anterior y guarda la versión exacta, el commit, el manifiesto, el lock, las copias de los estándares y las referencias de los workflows. Revisa los controles siguientes según las actividades del proyecto. Documenta dónde cubren las especificaciones o políticas cada obligación aplicable. Resuelve las brechas antes del cambio.
-2. En un único cambio revisado, fija la versión de destino y el commit completo. Define `schema_version: 2` en `.versat/project.yaml`, elimina `project.domain` y conserva los demás ajustes. Mantén `internal` si es la visibilidad del repositorio.
+2. Pide al responsable que confirme `project.lifecycle_stage`. Usa `development` antes del uso real, `production` en operación, incluso para un MVP interno, y `deprecated` durante la retirada. Conserva los controles de producción hasta verificar el cierre. Mantén la criticidad independiente. En un único cambio revisado, fija la versión de destino y el commit completo. Define `schema_version: 3` en `.versat/project.yaml`, elimina `project.domain` y conserva los demás ajustes. Mantén `internal` si es la visibilidad del repositorio.
 3. Vuelve a generar todo el archivo `.versat/standards.lock` en formato 1. Usa el índice de destino en versión 2 para incluir reglas comunes, perfil, todas las tecnologías declaradas y criticidad. Registra cada ruta una sola vez con la versión y el hash SHA-256. Actualiza las copias de los estándares y las referencias de los workflows en conjunto.
 4. Desde la copia limpia del proveedor de destino, ejecuta `python scripts/testing/provider.py --root <consumer>`. El código 0 confirma la selección. Si el código 2 indica el campo anterior, revisa el paso 2. Para una ruta obsoleta en `domains/`, repite el paso 3. Ejecuta la validación completa según la visibilidad del proyecto. Para revertir, restaura el proveedor anterior y todos los archivos guardados en conjunto y repite la verificación y la suite original.
 

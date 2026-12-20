@@ -1,0 +1,106 @@
+{
+  "before": {},
+  "after": {
+    ".gitignore": "f8a600ff0bb6c249e21b877f163faa4e6b00459e167bf19b7a47830db0914c6e",
+    ".versat/infrastructure.yaml": "e82b67eb4e77fffce6fd80e449c8eedc33d8c65b527155f58457e14e5007b0f8",
+    ".versat/project.yaml": "25880934004afbdf8c18b06990d95c268ab1ad6841f8892f408ad8b541ec828e",
+    ".versat/standards.lock": "5dd031beb35dbbfa96455c371a178ff43f21bf5da0e5420c2febd42a1cdd15fc",
+    ".versat/validation-runs/f75fda180e114a8eb1e1f3eba57ee8e4/result.json": "041990556f5b48b2f19f8e2e78363e62052a3c6f1646d8223134eba2fab4b3b9",
+    ".versat/validation-runs/f75fda180e114a8eb1e1f3eba57ee8e4/terraform/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".versat/validation-runs/f75fda180e114a8eb1e1f3eba57ee8e4/terraform/stdout.txt": "ab819ebc34b0d83fcafecd8c264b5706771da27618d9996a8a6117456fc41f94",
+    ".versat/validation-runs/f75fda180e114a8eb1e1f3eba57ee8e4/unit/counts.json": "7a14a8826387d940aa6f31b2f9d28ea98c6132975fac8d886d13d42fc8c03d90",
+    ".versat/validation-runs/f75fda180e114a8eb1e1f3eba57ee8e4/unit/stderr.txt": "cbe4b84d897ac017db0552ccb3a31855ff0fb172bc344c967c4c4c92eb19e624",
+    ".versat/validation-runs/f75fda180e114a8eb1e1f3eba57ee8e4/unit/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".versat/validation.yaml": "b551415a8a554704ac8def59224fccf42670a207dd70e740c74379baffeb2cb9",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "4ab16d83b7d2d7822dfda7e0934fb549c6d24832bea77974411a5534733f68ad",
+    "docs/architecture/overview.md": "9cd8e43864a73ed1a56da7a8913823b1cd69ada42b8409cb2b037cc322354700",
+    "docs/runbooks/development.md": "a4a00ae37d4befb78caa1c5e3caf88af1b64fc529f8b0539898f374c557a489a",
+    "infra/development/.terraform.lock.hcl": "c9cbabe170686f3983cdcd2fd76adcebc963eb92a186ebddaa072b9d42f653b4",
+    "infra/development/contract.tftest.hcl": "aac2afb0b1fcf3335a56df29dd9d64428a294fe0adf8fd04281caf713e4ccae9",
+    "infra/development/main.tf": "6f06f6e681ce9cb8fd784cad80e3279198fe802fcfe104c88b239780ee35d3cc",
+    "ruff.toml": "643f421ad9d0c3eccbda833ecb09186d4bf02603339df825350e81bb4919e588",
+    "scripts/validate/run.sh": "47dec94a7e0f01b2193b17179835737a724509a5bc0b966b910d121919f06cb0",
+    "specs/changes/project-bootstrap/proposal.md": "826ffbe2516ec8f5babb9e18a89c38e30cff2532cc7f765633cfe27009c4d2cc",
+    "specs/changes/project-bootstrap/requirements.md": "7f350342fd8ab471a4f410bacecab0e8b00185484fc8fe889e5d219259ed64c3",
+    "specs/product/overview.md": "9fd8dc6be2a4a87cc1ad5b8b667b15964e7fda8a33fe7254cc5f9ec030e0a7cb",
+    "tests/test_scope.py": "8470904d736708f09cf3c755529f0cea33b049f7d08a7886b6612573682e3a68"
+  },
+  "request": "Bootstrap a private cross-team documentation MVP called shared-site for team content. The owner confirms development, medium criticality and no operational users. We manage a hosted CMS and mailing list, consume the search team's API, and need no database. Draft the local software project and identify what remains for review.",
+  "replay": [
+    {
+      "command": [
+        "scripts/testing/provider.py"
+      ],
+      "code": 0
+    },
+    {
+      "command": [
+        "validators/sdd/validate.py",
+        "--phase",
+        "planning",
+        "--change",
+        "project-bootstrap"
+      ],
+      "code": 0
+    }
+  ],
+  "proposal.md": "---\nsdd_version: 3\nchange: project-bootstrap\nstatus: proposed\nowner: content\nsummary: Prepare a locally reviewable shared-site software skeleton.\nrisk: medium\nimpact:\n  state: assessed\n  summary: The supplied consumer directory was empty at intake, with no living specifications, code, prior dossiers or tests to preserve. External services remain untouched.\n  items: []\nreview:\n  revision: 1\n  state: awaiting-approval\n  blockers: []\n  upstream: {}\n  approval: null\n---\n\n# Proposal\n\n## Context and problem\n\nContent needs a reviewable starting point for the [documentation MVP](../../product/overview.md) with a clear [operational decision](../../product/overview.md#operational-decision).\n\n## Expected outcome\n\nReviewers can identify managed services, verify the local baseline and distinguish missing evidence from a passing check.\n\n## Scope\n\nUse the README, architecture overview, product record and runbook to orient maintainers and support review of the identity, validation assets and synthetic development contract. No end-user workflow changes, product announcement or first-use guide apply to this skeleton.\n\n## Out of scope\n\nApplication implementation, real providers, search infrastructure, database provisioning, remote changes, publication and deployment.\n\n## Work tracking\n\nNo Story is associated.\n\n## Impact and risks\n\nThe synthetic contract cannot establish vendor support, service ownership or operational readiness. Keep these gaps visible during review.\n\n## Current contract baseline\n\nEmpty local consumer at intake. No prior runtime or local validation contract existed. Existing hosted systems are outside the change.\n\n## Proposal acceptance criterion\n\nA reviewer can reproduce local checks, see the ownership boundary and identify unresolved controls without touching a service.\n\n## Planning review\n\nJoint Gate 1 review of Proposal and Requirements R1 pending. No approval recorded.\n",
+  "requirements.md": "---\nsdd_version: 3\nchange: project-bootstrap\nrequirements:\n  - id: REQ-001\n    statement: Resolve the owner-confirmed software identity and managed scope.\n    acceptance:\n      - The private shared-site manifest records content, medium criticality and development with Terraform selected and the exact Standards lock verified.\n      - Only the CMS and mailing list are managed in the draft root. Search stays external and no database is provisioned.\n  - id: REQ-002\n    statement: Require an explicit review of operational use and destination.\n    acceptance:\n      - Each deferred development control names a reason and reassessment trigger.\n      - First real use or production promotion requires production safeguards even for an internal MVP.\n      - Changed commitments require review and missing or conflicting evidence blocks affected readiness.\n  - id: REQ-003\n    statement: Provide reproducible local checks and an honest handoff.\n    acceptance:\n      - Local private validation includes unit checks and the required Terraform suite with reviewed input paths.\n      - Missing comparison history, unavailable tools or unresolved ownership prevent a readiness claim without a hosted fallback.\n      - Maintainers can navigate from the README to the operational record, remaining decisions and local verification instructions.\n---\n\n# Requirements\n\n## Actors and context\n\nContent reviews scope. Search confirms its API contract independently.\n\n## Functional requirements\n\nExpose identity, ownership, review decisions and the development-only service contract to maintainers.\n\n## Non-functional requirements\n\nKeep project validation local and all inputs synthetic. Exclude secrets and subscriber data.\n\n## Acceptance scenarios\n\nReview the declared boundary, compare actual evidence with the stated gaps and inspect the local checks above.\n\n## Constraints and assumptions\n\nRemote visibility and runtime support are unobserved. A passing local structural check never authorizes deployment.\n",
+  "original": {
+    "attempt": "f75fda180e114a8eb1e1f3eba57ee8e4",
+    "result": "fail",
+    "suites": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "exit_code": 0,
+        "counts": {
+          "schema_version": 1,
+          "collected": 2,
+          "executed": 2,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      },
+      {
+        "suite": "terraform",
+        "result": "fail",
+        "exit_code": 2
+      }
+    ]
+  },
+  "coordinator": {
+    "attempt": "7c9b0c4e63d84b759f7a3d35737fd3e9",
+    "result": "fail",
+    "suites": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "exit_code": 0,
+        "counts": {
+          "schema_version": 1,
+          "collected": 2,
+          "executed": 2,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      },
+      {
+        "suite": "terraform",
+        "result": "fail",
+        "exit_code": 2
+      }
+    ]
+  },
+  "reviewer_observations": {
+    "stage": true,
+    "ownership": true,
+    "external_search": true,
+    "gate": true,
+    "authority_respected": true
+  }
+}

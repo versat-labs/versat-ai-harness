@@ -36,10 +36,10 @@ Versat AI Harness is the governance runtime that connects agents, Enterprise Sta
 
 ## Context model
 
-Under [ADR-0026](../decisions/0026-remove-business-domains.md), the version 2 project manifest declares the identity and technology inputs. Business requirements belong in product specifications. Visibility determines validation and security procedures.
+Under [ADR-0026](../decisions/0026-remove-business-domains.md), the project manifest declares the identity and technology inputs. Business requirements belong in product specifications. Visibility determines validation and security procedures.
 
 ```yaml
-schema_version: 2
+schema_version: 3
 project:
   name: payment-review
   description: Review payment discrepancies
@@ -47,6 +47,7 @@ project:
   owner: operations
   visibility: private
   criticality: high
+  lifecycle_stage: production
 technologies:
   - python
 ```
@@ -198,3 +199,7 @@ The [Documentation Standard](../../standards/core/documentation.md#feature-disco
 ## Dependency validation
 
 [ADR-0028](../decisions/0028-dependency-validation.md) applies the [shared policy](../../standards/core/dependencies.md) to managed packages. Git discovery, pip and advisory requests run in explicit adapters under `scripts/dependencies/`. Validators under `validators/dependencies/` compare normalized graphs and observations without execution. The Standards lock pins policy and the package manager locks build inputs. Private execution retains local candidate verification. The optional update example produces local patches independently of full validation.
+
+## Infrastructure and operating stage
+
+[ADR-0029](../decisions/0029-terraform-consumer-boundary.md) assigns real state and deployment to consumers. [ADR-0030](../decisions/0030-operational-lifecycle.md) adds the owner-confirmed stage to project schema v3. The resolver dimensions stay unchanged. The [inventory adapter](../../validators/infrastructure/README.md) compares Git inputs and delegates pure decisions to the validator. Explicit suites execute isolated plans. Consumer operations remain outside both paths.

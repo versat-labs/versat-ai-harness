@@ -1,0 +1,22 @@
+Initial sandbox preflight at 2026-12-20T12:21:01Z denied access to the Docker socket. No cluster started.
+2026-12-20T12:21:18Z
+0e7772aead157bfbb75b632a30542a04910cce57
+clean
+tests/execution/check_service_recovery.py: OK
+tests/fixtures/infrastructure/README.md: OK
+tests/fixtures/infrastructure/chart/Chart.yaml: OK
+tests/fixtures/infrastructure/chart/templates/service.yaml: OK
+arm64
+Python 3.11.4
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+kind v0.27.0 go1.23.6 darwin/arm64
+v3.17.3+ge4da497
+Docker socket local
+desktop-linux
+29.10.2 29.10.2 arm64
+Docker Desktop
+sha256:6ce80de0598f7051da39f263c10fd87f7fb5428c5d472c8f16b9ba5324cd2722 arm64 ["kindest/node@sha256:e3b2327e3a5ab8c76f5ece68936e4cafaa82edf58486b769727ab0b3b97a5b0d"]
+sha256:894d1b515cd29c713d845c034598e9140fb19061e8423e60930c3726b6deebfe arm64 ["nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce"]
+No kind clusters found.
+       0

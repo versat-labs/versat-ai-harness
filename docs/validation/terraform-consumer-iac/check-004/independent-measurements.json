@@ -1,0 +1,130 @@
+{
+  "reviewed_revision": "0e7772aead157bfbb75b632a30542a04910cce57",
+  "operator": "independent_lab_operator (Codex, fresh context, shared host)",
+  "start_utc": "2026-12-20T12:21:34+00:00",
+  "end_utc": "2026-12-20T12:23:01+00:00",
+  "elapsed_seconds": 87.0,
+  "attempts": 1,
+  "input_digest": "ef8408f1e011f07b571e136d8bf8dfd7c159a8e5befe58fb46b0872f0b9c2e83",
+  "requests": 175,
+  "errors": 0,
+  "min_ready_replicas": 2,
+  "max_probe_ms": 367,
+  "limits_seconds": {
+    "rto": 600,
+    "rpo": 60
+  },
+  "events": [
+    {
+      "cluster": "iac-824b67b2356a"
+    },
+    {
+      "phase": "rollout",
+      "requests": 34,
+      "errors": 0,
+      "min_ready": 2,
+      "max_ms": 142,
+      "versions": {
+        "initial": 21,
+        "next": 13
+      },
+      "instances": {
+        "rehearsal-7946bc7987-qcdf6": 8,
+        "rehearsal-7946bc7987-8q5db": 13,
+        "rehearsal-9b7d8594b-j4sfb": 12,
+        "rehearsal-9b7d8594b-54gkc": 1
+      }
+    },
+    {
+      "phase": "hotfix",
+      "requests": 34,
+      "errors": 0,
+      "min_ready": 2,
+      "max_ms": 367,
+      "versions": {
+        "next": 14,
+        "initial": 4,
+        "fixed": 16
+      },
+      "instances": {
+        "rehearsal-9b7d8594b-j4sfb": 14,
+        "rehearsal-7946bc7987-8q5db": 4,
+        "rehearsal-784c59cbdf-dw28h": 11,
+        "rehearsal-784c59cbdf-68lsz": 5
+      }
+    },
+    {
+      "alert": "readiness failure",
+      "owner": "lab-operator",
+      "action": "stop and roll back"
+    },
+    {
+      "phase": "rejected hotfix",
+      "requests": 82,
+      "errors": 0,
+      "min_ready": 2,
+      "max_ms": 97,
+      "versions": {
+        "fixed": 82
+      },
+      "instances": {
+        "rehearsal-784c59cbdf-dw28h": 40,
+        "rehearsal-784c59cbdf-68lsz": 42
+      }
+    },
+    {
+      "alert": "replica terminating",
+      "owner": "lab-operator",
+      "action": "watch replacement"
+    },
+    {
+      "phase": "replica",
+      "requests": 25,
+      "errors": 0,
+      "min_ready": 2,
+      "max_ms": 152,
+      "versions": {
+        "fixed": 25
+      },
+      "instances": {
+        "rehearsal-784c59cbdf-dw28h": 8,
+        "rehearsal-784c59cbdf-rqp5k": 11,
+        "rehearsal-784c59cbdf-jzxtx": 6
+      }
+    },
+    {
+      "state": "restored",
+      "recreated": 0
+    },
+    {
+      "missing_backup": "blocked",
+      "dependency_outage": "blocked",
+      "owner": "lab-operator",
+      "contingency": "independent copy"
+    },
+    {
+      "destination": "standby",
+      "rto_seconds": 0.0660564589779824,
+      "rpo_seconds": 0.00040516600711271167,
+      "rows": 4,
+      "files": 1
+    },
+    {
+      "destination": "primary",
+      "rto_seconds": 0.13332654198165983,
+      "rpo_seconds": 0.00040516600711271167,
+      "rows": 4,
+      "files": 1
+    },
+    {
+      "destination": "primary",
+      "rto_seconds": 0.1987517089874018,
+      "rpo_seconds": 0.00040516600711271167,
+      "rows": 4,
+      "files": 1
+    },
+    {
+      "removed": "iac-824b67b2356a"
+    }
+  ]
+}

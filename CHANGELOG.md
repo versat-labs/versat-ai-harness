@@ -8,6 +8,7 @@ The format follows Keep a Changelog, and the project follows Semantic Versioning
 
 ### Added
 
+- The [architecture decisions for issue #25](docs/decisions/README.md) document the choice of Terraform and how operational stage determines infrastructure obligations. Adoption introduces project schema v3, owner-reviewed infrastructure inventories and isolated mock-plan checks. Existing pins keep their contracts.
 - Plan how users discover a feature, prepare one audience-specific announcement when warranted and derive version notes from the changelog. See the [SDD example](docs/user-docs/guides/sdd-with-codex.md) and [release guide](docs/user-docs/guides/product-release.md).
 
 - Verify managed dependency resolution and newly introduced vulnerabilities with the existing validation command. Review the [adoption guide](docs/guides/project-validation.md#managed-dependencies) before updating the provider and Standards lock.

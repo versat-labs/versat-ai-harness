@@ -20,6 +20,9 @@ from provider import verify as verify_provider  # noqa: E402 - resolve modules f
 sys.path.insert(0, str(PACKAGE / "scripts/dependencies"))
 import check as dependencies  # noqa: E402
 
+sys.path.insert(0, str(PACKAGE / "scripts/infrastructure"))
+from discover import discover as infrastructure_inventory  # noqa: E402
+
 OUTPUT = ".versat/validation-runs"
 OID = re.compile(r"(?:[a-f0-9]{40}|[a-f0-9]{64})")
 
@@ -117,6 +120,7 @@ def identity(root, change, repo, branch, head, tip):
             contract_digest=release["contract_digest"],
             release_tree=release["tree"],
         )
+    infrastructure_inventory(root, bases[0])
     config = contract.load_config(root)
     manifest = contract.read_yaml(contract.safe_path(root, ".versat/project.yaml"))
     if manifest["project"]["visibility"] != "private":

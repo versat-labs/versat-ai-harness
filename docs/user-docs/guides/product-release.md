@@ -14,6 +14,10 @@ Feature planning, onboarding and discovery belong to issue 24. Release preparati
 
 [CLI](../../../scripts/release/README.md)
 
+## Operating stage
+
+Publication alone leaves the stage unchanged. Before the first production target or real use, confirm the transition and require production evidence, even without a new tag. A staging test does not relax live obligations. Deployment requires separate authorization.
+
 ## Read and share the version notes
 
 Reconcile the changes since the prior tag with `CHANGELOG.md`, including unusual commit titles. Explain impact, availability, required actions and useful links. Correct gaps or duplicates through ordinary review before preparation. [Export the merged section](../../../scripts/release/README.md#export-the-verified-version) to a staging copy of `docs/releases/<version>.md`. Check it against the preview and the published body. Keep derived files outside the routine release PR.

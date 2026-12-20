@@ -1,0 +1,26 @@
+{
+  "aws": [
+    "hashicorp/aws",
+    "6.28.0",
+    "480060b0ba310d0f6b6a14d60b276698cb103c48fd2f7e2802ae47c963995ec6",
+    "h1:2bDndcCvti7hgXw4MkMo37cyAAu1gk+JvsU9/UbRJNQ="
+  ],
+  "azurerm": [
+    "hashicorp/azurerm",
+    "4.57.0",
+    "30122203abc381660582f989c9e53874bd9ff93e25476a5536ea0ae37dd51f4b",
+    "h1:WE4WVJWxOmTqgE77tctu6STEaG+6XRpriyMZL/DrZLk="
+  ],
+  "google": [
+    "hashicorp/google",
+    "7.15.0",
+    "0f1b4ebaae76bcf9f3cd783dbf43d488f5b1bb8443acb78e0d409cf7c72e5fb0",
+    "h1:hCv3+fmYy1ZNOKQNgSiu6KDLLs+WcCEg5niQNMvbtAA="
+  ],
+  "supabase": [
+    "supabase/supabase",
+    "1.12.0",
+    "c0d9646df7c06b3069dd992204e42c054926d574ced1e01d804e2818d860913a",
+    "h1:gKg+zgTlhj4OX6Vuz7smoM7zKqPQ+2uPtzWM87jQ0tY="
+  ]
+}

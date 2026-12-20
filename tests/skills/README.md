@@ -16,3 +16,7 @@ Record each actual attempt in a separate stable evidence directory using this te
 - Outcome: current attempt result and reason, all earlier attempts retained, remaining unknowns and follow-up. The coordinator separately records the SDD result and semantic assessments.
 
 An expected product test failure can satisfy a failure-handling scenario, but the product's own result remains failed. Fresh fixture directories organize test data; they are not a security boundary. No production data, secret or unrelated conversation belongs in retained artifacts.
+
+## Infrastructure scenarios v1
+
+Use `infrastructure_cases.py` to prepare six fresh directories against a clean provider. Supply only the corresponding consumer, request, Skill and approved limits. Compare snapshots with `inspect_case`, independently verify provider selection and planning output and inspect the actual review findings against the supplied workflow, exposure and missing evidence. A clean tree alone cannot prove a useful review. Follow the supervised procedure above.

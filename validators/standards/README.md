@@ -1,6 +1,6 @@
 # Standards validation
 
-Run `python scripts/testing/provider.py --root <consumer>` from a clean pinned provider. It checks the version 2 manifest and index, exact core, profile, technology and criticality path selection, and version 1 lock provenance and digests. Unknown contexts and incompatible inputs return exit 2. Follow the [migration guide](../../docs/user-docs/guides/project-maintenance.md#upgrade-to-project-schema-2) for obsolete manifests or lock paths.
+Run `python scripts/testing/provider.py --root <consumer>` from a clean pinned provider. It checks the version 3 manifest and version 2 index, exact core, profile, technology and criticality path selection, and version 1 lock provenance and digests. Unknown contexts and incompatible inputs return exit 2. Follow the [migration guide](../../docs/user-docs/guides/project-maintenance.md#upgrade-to-project-schema-3) for obsolete manifests or lock paths.
 
 ## Git convention coverage
 

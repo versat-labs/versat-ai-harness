@@ -21,6 +21,8 @@ def composition(root, observed_visibility=None):
         if p.suffix.lower() in {".yml", ".yaml"}
     )
     assets = {"private": ["python"], "public": ["python", "public"], "internal": []}
+    if "terraform" in manifest["technologies"]:
+        assets[visibility].append("terraform")
     if observed_visibility is not None and visibility != observed_visibility:
         raise ValueError("Manifest visibility differs from the observed target")
     return {

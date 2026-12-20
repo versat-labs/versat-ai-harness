@@ -55,3 +55,11 @@ Exija Mac e Linux juntos apenas na homologação inicial e em alterações relev
 - [SDD validation (inglês)](../../../validators/sdd/README.md)
 
 [Início rápido](../quickstart.pt.md) · [Harness](../../../README.pt.md)
+
+## Fase operacional
+
+Para recursos gerenciados, incorpore a suíte Terraform revisada, preserve as verificações próprias e inclua inventário, fontes, locks, decisão e roteiro de operação. Execute o comando completo abaixo. Um teste simulado valida apenas o exemplo. Pare diante de plano vencido, provedor sem suporte ou evidência ausente. Em repositórios privados, remova os jobs de validação conflitantes mediante revisão, confira exigências herdadas e restaure o ambiente local fixado antes de repetir. Nunca substitua a execução local por Actions.
+
+```sh
+bash scripts/validate/run.sh --quality-base origin/main
+```

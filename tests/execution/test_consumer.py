@@ -121,7 +121,7 @@ class ConsumerTests(unittest.TestCase):
     def prepare_locked_provider(self, package):
         snapshot(package)
         identity = {
-            "schema_version": 2,
+            "schema_version": 3,
             "project": {
                 "name": "fixture",
                 "description": "Synthetic consumer",
@@ -129,6 +129,7 @@ class ConsumerTests(unittest.TestCase):
                 "owner": "Synthetic",
                 "visibility": "private",
                 "criticality": "medium",
+                "lifecycle_stage": "development",
             },
             "technologies": ["python"],
         }
@@ -421,7 +422,7 @@ class ProviderContractTests(unittest.TestCase):
         self.assertNotIn("domains", index)
         self.assertFalse(list((self.package / "standards/domains").glob("*.md")))
         self.assertEqual(self.identity["technologies"], [])
-        self.assertEqual(self.identity["schema_version"], 2)
+        self.assertEqual(self.identity["schema_version"], 3)
         self.assertNotIn("domain", self.identity["project"])
         for tech in ([], ["python", "fastapi"], ["fastapi", "python"]):
             if tech:

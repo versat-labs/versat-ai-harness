@@ -1,0 +1,14 @@
+id: terraform
+kind: tests
+argv:
+  - '{python}'
+  - -I
+  - -B
+  - -c
+  - "import runpy,sys; runpy.run_path(sys.argv[1]+'/scripts/infrastructure/native.py',run_name='__main__')"
+  - '{harness_root}'
+  - '{report}'
+cwd: .
+timeout_seconds: 900
+environment: [VERSAT_TERRAFORM_TOOLS]
+result: json-v1

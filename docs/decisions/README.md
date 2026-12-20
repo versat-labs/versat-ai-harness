@@ -43,3 +43,5 @@ Do not silently rewrite an accepted decision. Create a new ADR, reference the pr
 - [ADR-0026 — Resolve Standards without business domains](0026-remove-business-domains.md) (accepted)
 - [ADR-0027 — Separate migration history checks from database execution](0027-engine-independent-database-migrations.md) (accepted)
 - [ADR-0028 — Separate package resolution and advisory collection from dependency policy](0028-dependency-validation.md) (accepted)
+- [ADR-0029 — Use Terraform for infrastructure owned by consumer projects](0029-terraform-consumer-boundary.md) (accepted)
+- [ADR-0030 — Record operational stage in the project manifest](0030-operational-lifecycle.md) (accepted)

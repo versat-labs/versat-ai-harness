@@ -1,5 +1,7 @@
 # New change
 
+Review operational context and managed scope at intake. Include first use, promotion, changed commitments and deferral triggers in affected acceptance scenarios.
+
 Use for a new intent, revision of planning, or implementation requested without a current approved plan. Read the canonical [process](../process.md) and [metadata contract](../metadata.md). This phase writes planning artifacts and necessary ADR drafts; it does not execute the implementation tasks.
 
 ## Entry and context

@@ -1,0 +1,9 @@
+{
+  "start_utc": "2026-12-20T13:09:43.245+00:00",
+  "command": "python tests/execution/check_service_recovery.py --authorized-local-faults",
+  "exit": 0,
+  "end_utc": "2026-12-20T13:11:18.875+00:00",
+  "elapsed_s": 95.63,
+  "runner_tmpdir_empty": true,
+  "tmp_parent_removed": true
+}

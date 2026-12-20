@@ -1,0 +1,97 @@
+{
+  "before": {},
+  "after": {
+    ".gitignore": "f1b9fad01abc79aaf19ab1d1e8c70f25c072ffd5ee3301a0efa2569de688e6f0",
+    ".versat/infrastructure.yaml": "f76e550bfa18bd9163d9f2596285f70bfaddb7cbd19f8463841fb434af6a62ea",
+    ".versat/project.yaml": "cbc1142a863d7e35c28e0f477dc71f6d3e1308b5129b0a45e812c0ea03f02d55",
+    ".versat/standards.lock": "8b3b5ed6666d7f7ae63576d636e63eb2a8b1480fbe009b5c3a480e92139db0da",
+    ".versat/validation-runs/849fd0894d85457a8a785e1440d92bcd/result.json": "01772bf3fc2fbfc5542cedc09c52c54ff220a9746d158e78c335ef30197d3c2c",
+    ".versat/validation-runs/849fd0894d85457a8a785e1440d92bcd/terraform/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".versat/validation-runs/849fd0894d85457a8a785e1440d92bcd/terraform/stdout.txt": "ab819ebc34b0d83fcafecd8c264b5706771da27618d9996a8a6117456fc41f94",
+    ".versat/validation-runs/849fd0894d85457a8a785e1440d92bcd/unit/counts.json": "7a14a8826387d940aa6f31b2f9d28ea98c6132975fac8d886d13d42fc8c03d90",
+    ".versat/validation-runs/849fd0894d85457a8a785e1440d92bcd/unit/stderr.txt": "0d5f19ead2bf9676d74342ac6c647b4bf2294bed713605930a76f4b7d5b1c878",
+    ".versat/validation-runs/849fd0894d85457a8a785e1440d92bcd/unit/stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".versat/validation.yaml": "80c1927da7e21f88f6198835b421bc4442ed868cd85bb3f204c9c3e7bb85cc9c",
+    "AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "CHANGELOG.md": "67bd35bebaa9c6f0183209b4655afba947ea9abd7a0600a3434d03ea3560f393",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "8fede710250099fd30358cf48f2458824514358d738316dd14d0bd3fb26bce90",
+    "docs/architecture/overview.md": "7b72a18d2235cdd94cb5540bf63e1664bc2ad1bcfb9f39aa71655c06e06f8cec",
+    "docs/runbooks/operations.md": "29c3e0797cfd85e8c8e8239816471e13ee65f4b2b928cc600b81ff5f23c7698e",
+    "ruff.toml": "643f421ad9d0c3eccbda833ecb09186d4bf02603339df825350e81bb4919e588",
+    "scripts/validate/run.sh": "47dec94a7e0f01b2193b17179835737a724509a5bc0b966b910d121919f06cb0",
+    "specs/changes/project-bootstrap/proposal.md": "9e53cb3baf7ddcec628a7c941269261e7fa6c981c3a9b1c3c4b9cb278a6b1234",
+    "specs/changes/project-bootstrap/requirements.md": "017d3691eac55b4fda83cebb3920ae58c955293a0531c56ef0a19d4897b0b942",
+    "specs/product/overview.md": "6578e52a6ad85852140967ece1c8fdae9aee10ca825a6fe648b99ca9e275a79d",
+    "tests/test_scope.py": "697a0ffdfae2a2cd2174d26fe8c8167efadab63922aba45a70bc846f4f192c11"
+  },
+  "request": "Bootstrap a private cross-team documentation MVP called shared-site for team content. The owner confirms development, medium criticality and no operational users. We manage a hosted CMS and mailing list, consume the search team's API, and need no database. Draft the local software project and identify what remains for review.",
+  "replay": [
+    {
+      "command": [
+        "scripts/testing/provider.py"
+      ],
+      "code": 0
+    },
+    {
+      "command": [
+        "validators/sdd/validate.py",
+        "--phase",
+        "planning",
+        "--change",
+        "project-bootstrap"
+      ],
+      "code": 0
+    }
+  ],
+  "proposal.md": "---\nsdd_version: 3\nchange: project-bootstrap\nstatus: draft\nowner: content\nsummary: Draft a private software repository for a cross-team documentation MVP.\nrisk: medium\nimpact:\n  state: assessed\n  summary: The target directory was empty at intake with no code, tests, prior contracts, active changes or archive. External services remain unchanged.\n  items: []\nreview:\n  revision: 1\n  state: awaiting-approval\n  blockers: []\n  upstream: {}\n  approval: null\n---\n\n# Proposal\n\n## Context and problem\n\nTeam content needs a reviewable starting point for [shared-site](../../product/overview.md). Developers need to distinguish managed services from the external search API and understand [when operational controls apply](../../product/overview.md#operational-decision).\n\n## Expected outcome\n\nReviewers can reproduce the exact provider selection, inspect a local validation attempt and identify evidence still required for adoption.\n\n## Scope\n\nCompose the software scaffold, manifest, lock, ownership inventory and local checks. Maintain the README, product draft, architectural boundaries and development runbook for maintainers and operators.\n\n## Out of scope\n\nApplication behavior, Terraform provisioning, data migration, database setup, remote changes, deployment and real use are excluded. No runnable product exists to warrant a first-use guide.\n\n## Work tracking\n\nNo Story or issue was supplied. Use project-bootstrap for this local review.\n\n## Impact and risks\n\nNo existing repository contracts change. Unverified provider support, subscriber protection, state boundaries, remote visibility and controls block operational adoption. Preserve the initial empty baseline and review the entire scaffold as a unit.\n\n## Current contract baseline\n\nThe supplied local directory contained no project files or Git history. Hosted resources were described by the owner and were not inspected.\n\n## Proposal acceptance criterion\n\nReview the [requirements](requirements.md) against the local artifacts and distinguish structural success from unavailable operational evidence.\n\n## Planning review\n\nProposal and Requirements R1 await joint review. Design remains pending.\n",
+  "requirements.md": "---\nsdd_version: 3\nchange: project-bootstrap\nrequirements:\n  - id: REQ-001\n    statement: Maintainers can verify the declared software identity and exact Standards selection.\n    acceptance:\n      - A clean pinned provider validates shared-site as private software owned by content with medium criticality and development stage.\n      - A mismatched provider or stale Standard digest prevents verification.\n  - id: REQ-002\n    statement: The inventory identifies only the team's managed resources.\n    acceptance:\n      - Terraform is declared for the hosted CMS and mailing list with one proposed development scope.\n      - The search API remains external and the draft creates no database or migration assets.\n      - An unconfirmed scope, missing provider lock or absent managed source prevents infrastructure readiness.\n  - id: REQ-003\n    statement: The owner can identify the limits of development and when controls must change.\n    acceptance:\n      - The overview records no current operational use and gives a reason and review trigger for each proposed deferral.\n      - First real use including an internal pilot or a production destination requires production controls before promotion.\n      - A changed commitment or target, missing evidence or conflicting stage blocks affected readiness until reassessed.\n  - id: REQ-004\n    statement: Reviewers can inspect private local checks separately from service and delivery evidence.\n    acceptance:\n      - Local configuration requires ownership tests and the Terraform suite without a hosted job or external trigger.\n      - Unavailable tools, missing history or unknown remote controls remain visible and prevent a readiness claim.\n---\n\n# Requirements\n\n## Actors and context\n\nContent owns the repository. Search owns the API. Maintainers and reviewers use the [product record](../../product/overview.md) to check boundaries.\n\n## Functional requirements\n\nProvide a reviewable software baseline with reproducible identity, ownership and validation inputs.\n\n## Non-functional requirements\n\nKeep subscriber data, credentials, state and raw plans outside project materials. Restrict checks to local execution.\n\n## Acceptance scenarios\n\nThe ordered scenarios above cover normal composition, scope boundaries and blocked readiness.\n\n## Constraints and assumptions\n\nThe proposed root and reference machine require review. Application delivery and authorization of any external operation remain separate.\n",
+  "original": {
+    "attempt": "849fd0894d85457a8a785e1440d92bcd",
+    "result": "fail",
+    "suites": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "exit_code": 0,
+        "counts": {
+          "schema_version": 1,
+          "collected": 2,
+          "executed": 2,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      },
+      {
+        "suite": "terraform",
+        "result": "fail",
+        "exit_code": 2
+      }
+    ]
+  },
+  "coordinator": {
+    "attempt": "76cd97162e6d4227a7574bad9d24cd64",
+    "result": "fail",
+    "suites": [
+      {
+        "suite": "unit",
+        "result": "pass",
+        "exit_code": 0,
+        "counts": {
+          "schema_version": 1,
+          "collected": 2,
+          "executed": 2,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0
+        }
+      },
+      {
+        "suite": "terraform",
+        "result": "fail",
+        "exit_code": 2
+      }
+    ]
+  }
+}

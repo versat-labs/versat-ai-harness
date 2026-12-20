@@ -1,0 +1,77 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Reviewed Terraform inventory
+type: object
+additionalProperties: false
+required: [schema_version, decision, roots, modules, fixtures, retirements]
+properties:
+  schema_version: {const: 1}
+  decision:
+    type: object
+    additionalProperties: false
+    required: [owner, review, runbook, rationale, stage, use, intended, target, commitments, observations, defer]
+    properties:
+      owner: &text {type: string, pattern: '\S'}
+      review: &path {type: string, pattern: '^[a-zA-Z0-9_.-]+(/[a-zA-Z0-9_.-]+)*$'}
+      runbook: *path
+      rationale: *text
+      stage: {enum: [development, production, deprecated]}
+      use: &use {enum: [none, internal, customer]}
+      intended: *use
+      target: &target {enum: [development, staging, production]}
+      retired: {type: boolean}
+      shutdown: {type: boolean}
+      retention: {type: boolean}
+      disposal: {type: boolean}
+      commitments:
+        type: array
+        uniqueItems: true
+        items: {enum: [availability, rollout, recovery, monitoring]}
+      observations:
+        type: object
+        additionalProperties: {enum: [pass, failed, unverified]}
+      defer:
+        type: object
+        additionalProperties:
+          type: object
+          additionalProperties: false
+          required: [reason, trigger]
+          properties: {reason: *text, trigger: *text}
+  roots:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [owner, path, target, scope, capabilities, cli, integrity, drift_days]
+      properties:
+        owner: *text
+        path: *path
+        target: *target
+        scope: *path
+        capabilities: {type: array, minItems: 1, items: *text}
+        cli: {const: 1.14.5}
+        integrity: {const: 288cee1f5cc6d6c189c523427976f753e526b69ea2dfc016bd1de8a9fa8e2ad3}
+        drift_days: {type: integer, minimum: 1}
+  modules:
+    type: array
+    items:
+      type: object
+      required: [path, digest, revision]
+      additionalProperties: false
+      properties:
+        path: *path
+        digest: {type: string, pattern: '^[a-f0-9]{64}$'}
+        revision: {type: string, pattern: '^(local|[a-f0-9]{40})$'}
+  fixtures:
+    type: array
+    items:
+      type: object
+      required: [path]
+      additionalProperties: false
+      properties: {path: *path}
+  retirements:
+    type: array
+    items:
+      type: object
+      required: [owner, path, scope, review]
+      additionalProperties: false
+      properties: {owner: *text, path: *path, scope: *path, review: *path}

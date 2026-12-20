@@ -12,6 +12,7 @@ core:
     - core/contribution.md
     - core/coding.md
     - core/testing.md
+    - core/infrastructure.md
     - core/database-migrations.md
     - core/dependencies.md
     - core/observability.md
@@ -32,6 +33,8 @@ profiles:
     - profiles/infrastructure.md
 
 technologies:
+  terraform:
+    - technologies/terraform.md
   python:
     - technologies/python.md
   fastapi:

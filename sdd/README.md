@@ -244,6 +244,10 @@ CI uses `./scripts/validate/run.sh --baseline <event-base> --require-archive` fo
 
 Implementation uses the resolved Testing Standard to add missing coverage and reuse adequate tests. [Project validation](../docs/guides/project-validation.md) documents explicit suite configuration, full/targeted execution and reviewed SDD evidence fragments. [Supervised Skill evaluations](../docs/guides/skill-evaluations.md) documents native scenario agents, independent verification and local evidence. Full automated CI, supervised observations, archival, final required CI and merge remain separately assessed facts.
 
+## Infrastructure example
+
+Ask the planning workflow to assess first internal use of a development site that manages its mailing list. Provide the owner decision, destination, commitments and [inventory](../validators/infrastructure/README.md). Review the affected acceptance and retained checks at the existing gates. A new tag by itself leaves the operating stage unchanged.
+
 ## From discovery to rollout
 
 Use the [Documentation Standard](../standards/core/documentation.md#feature-discovery-and-first-use) in existing artifacts. See the [billing walkthrough](../docs/user-docs/guides/sdd-with-codex.md) and [release handoff](../docs/user-docs/guides/product-release.md). A change to a required connection deadline may need an announcement even if it changes one label. A spelling correction needs none.

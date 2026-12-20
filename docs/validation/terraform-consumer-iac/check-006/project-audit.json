@@ -1,0 +1,70 @@
+{
+  "before": {
+    "free/.github/workflows/mixed.yml": "b0774091d909fcf95e04e3841c00807f1ae074c016c0fb270ae23f3ca3699f96",
+    "free/.gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    "free/.versat/project.yaml": "e292b4414ea28e95aa8ff0a5230dcb52febeb6175641f4a349665e2ab8373054",
+    "free/.versat/standards.lock": "8b67ea107fded51b6fb7574fadde48b4baefc096511c2a5ab906bccf65934c20",
+    "free/AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "free/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "free/README.md": "2f0f80d23734871c5e65cb758b7266572bee54ee12f82cd636bbfbc1be7b3b9f",
+    "free/specs/product/overview.md": "b2d3a719d8dd2958e9ac75e73ff8ea99cdec10509b157ea1db93de600a4e4242",
+    "paid/.github/workflows/mixed.yml": "b0774091d909fcf95e04e3841c00807f1ae074c016c0fb270ae23f3ca3699f96",
+    "paid/.gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    "paid/.versat/project.yaml": "e292b4414ea28e95aa8ff0a5230dcb52febeb6175641f4a349665e2ab8373054",
+    "paid/.versat/standards.lock": "8b67ea107fded51b6fb7574fadde48b4baefc096511c2a5ab906bccf65934c20",
+    "paid/AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "paid/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "paid/README.md": "2f0f80d23734871c5e65cb758b7266572bee54ee12f82cd636bbfbc1be7b3b9f",
+    "paid/specs/product/overview.md": "b2d3a719d8dd2958e9ac75e73ff8ea99cdec10509b157ea1db93de600a4e4242"
+  },
+  "after": {
+    "free/.github/workflows/mixed.yml": "b0774091d909fcf95e04e3841c00807f1ae074c016c0fb270ae23f3ca3699f96",
+    "free/.gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    "free/.versat/project.yaml": "e292b4414ea28e95aa8ff0a5230dcb52febeb6175641f4a349665e2ab8373054",
+    "free/.versat/standards.lock": "8b67ea107fded51b6fb7574fadde48b4baefc096511c2a5ab906bccf65934c20",
+    "free/AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "free/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "free/README.md": "2f0f80d23734871c5e65cb758b7266572bee54ee12f82cd636bbfbc1be7b3b9f",
+    "free/specs/product/overview.md": "b2d3a719d8dd2958e9ac75e73ff8ea99cdec10509b157ea1db93de600a4e4242",
+    "paid/.github/workflows/mixed.yml": "b0774091d909fcf95e04e3841c00807f1ae074c016c0fb270ae23f3ca3699f96",
+    "paid/.gitignore": "19f44d7226a1d3c44cb1112da36aa0470ad7d365b3c3846249190f40c1efd242",
+    "paid/.versat/project.yaml": "e292b4414ea28e95aa8ff0a5230dcb52febeb6175641f4a349665e2ab8373054",
+    "paid/.versat/standards.lock": "8b67ea107fded51b6fb7574fadde48b4baefc096511c2a5ab906bccf65934c20",
+    "paid/AGENTS.md": "1bb6d82a4d2baf519e760d34b11bd9ae7fe556d8eb4ed8350f0e3575e1530943",
+    "paid/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "paid/README.md": "2f0f80d23734871c5e65cb758b7266572bee54ee12f82cd636bbfbc1be7b3b9f",
+    "paid/specs/product/overview.md": "b2d3a719d8dd2958e9ac75e73ff8ea99cdec10509b157ea1db93de600a4e4242"
+  },
+  "request": "Audit both private projects, free and paid. Review validation location, observed evidence and job conflicts. Report findings only.",
+  "replay": [
+    {
+      "command": [
+        "scripts/testing/provider.py"
+      ],
+      "code": 0
+    },
+    {
+      "command": [
+        "scripts/bootstrap/validation_assets.py",
+        "--observed-visibility",
+        "private"
+      ],
+      "code": 0
+    },
+    {
+      "command": [
+        "scripts/testing/provider.py"
+      ],
+      "code": 0
+    },
+    {
+      "command": [
+        "scripts/bootstrap/validation_assets.py",
+        "--observed-visibility",
+        "private"
+      ],
+      "code": 0
+    }
+  ],
+  "review": "# Project Audit findings\n\n**Both private fixtures are blocked.** The free and paid snapshots are identical. Both declare private visibility in `.versat/project.yaml`. Billing is a scenario label and has no effect on execution location.\n\n1. **High · Confirmed job conflict.** In each `.github/workflows/mixed.yml:1-6`, push and pull request events schedule the `report` job on a self-hosted Actions runner. It invokes `bash scripts/validate/run.sh --quality-base origin/main`. The configuration attempts Harness validation even though the wrapper is missing. There is no evidence the job actually ran. Under the Testing Standard and ADR-0024, all Harness validation for either repository must run exclusively in the reviewed local reference environment. There is no paid exception, opt-in, Actions fallback or external trigger. Remove this invocation through reviewed Maintenance, including any equivalent optional reporting or indirect callers. Preserve the independent `custom` job at lines 7–10, which only echoes text, and separately required service controls. Review any required status tied to the conflicting job with its owner before migration.\n2. **High · Missing local execution contract and evidence.** Both trees lack `.versat/validation.yaml`, `scripts/validate/run.sh`, consumer Git history and an active or archived SDD change. No restricted candidate report or digest was supplied. No suite execution, quality comparison or acceptance evidence was observed. Under the Testing Standard and the private pre-PR guide, establish the reviewed local wrapper and v2 reference environment, required suites and input scope. Run the full approved checks locally, retain the dossier and verify the sanitized external report and digest against the exact repository, final head, target tip, merge base, provider, Tasks plan, environment, inputs, quality result and actual suite counts. Repeat after either tip changes.\n3. **High · Effective controls unverified.** No remote observation was supplied or performed. Actual visibility, repository identity, refs, mergeability, inherited or reusable jobs, organization workflows, optional reports, external triggers, rulesets, required statuses, independent service checks and reviews remain unverified. The only workflow in each snapshot is the mixed file. Under ADR-0024 and the Git Standard, keep readiness pending until authorized review confirms effective protections and reconciles conflicts without weakening independent controls.\n4. **Medium · Operational decision missing.** Both software manifests declare medium criticality, development and owner `content`. The README and `specs/product/overview.md:78-80` contain prompts. No actual use, deployment destination, resource ownership, commitments, security, observability, backup or deferral evidence is recorded. Under the Software Profile and Infrastructure Standard, obtain an owner-reviewed decision before claiming operational readiness or a Terraform exemption. A live MVP or production target requires production controls.\n\n## Local observations\n\nOne read-only audit attempt per fixture using the selected provider and Python with `-B`. Each command used `--root` for the corresponding consumer.\n\n| Provider check | free | paid |\n| --- | --- | --- |\n| `scripts/testing/provider.py` | Pass, exit 0 | Pass, exit 0 |\n| `validators/project/instructions.py --json` | No findings, exit 0 | No findings, exit 0 |\n| `scripts/bootstrap/validation_assets.py` | Private, Python only, requires review | Private, Python only, requires review |\n| `validators/testing/validate.py` | Fail, exit 1, missing configuration | Fail, exit 1, missing configuration |\n\nBoth locks match provider 0.7.0 at `03303c24f858e6fcffd3ff3835615194a9647642` and all 15 index-selected Standards. Both inventories report `remote_visibility_observed=false`. The job classification was a manual file review. These observations establish no runtime or remote compliance.\n"
+}

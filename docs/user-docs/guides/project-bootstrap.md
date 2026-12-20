@@ -4,7 +4,7 @@
 
 Use bootstrap for a new or empty project. Supply its purpose, owner, profile, visibility, criticality, technologies and exact Harness provider. Existing repositories with content use maintenance instead.
 
-Bootstrap writes a version 2 project manifest and a version 1 lock. Keep business context in the product overview. The provider selects core, profile, technology and criticality rules. For older projects, follow the [migration guide](project-maintenance.md#upgrade-to-project-schema-2).
+Bootstrap writes a version 3 project manifest and a version 1 lock. Keep business context in the product overview. The provider selects core, profile, technology and criticality rules. For older projects, follow the [migration guide](project-maintenance.md#upgrade-to-project-schema-3).
 
 ## Try it
 
@@ -45,3 +45,9 @@ In `specs/product/overview.md`, record the blog CMS and mailing list separately.
 - [Project schema (English)](../../../schemas/project.schema.yaml)
 
 [Quickstart](../quickstart.md) · [Harness](../../../README.md)
+
+## Operating stage
+
+Ask the owner to confirm `project.lifecycle_stage`. Use `development` before real use, `production` for live use including an internal MVP, and `deprecated` while phasing out. Keep production controls until verified retirement. Preserve independent criticality.
+
+A site that manages a CMS and a mailing list declares `terraform` even without a database. Record ownership and deferred checks with reasons and triggers. One development environment can suffice. Calling another team's service alone requires no Terraform. Reassess on changes to use, target or commitments.

@@ -1,0 +1,5 @@
+# Multilingual walkthrough
+
+The localization check passed for English, Portuguese and Spanish. The Harness has no product UI. Checked 365 relative Markdown destinations in changed non-dossier documents without a missing file. Parsed the inventory example against the closed schema. Compared the five guide paths in all three languages, including migration anchors, lifecycle selection, provider preservation, private execution, reassessment and publication versus deployment.
+
+The same language-independent commands ran on the clean development and production consumers described in [the adapter evidence](../check-003/observations.md). Verified prior-pin rollback, stage conflict, production use, changed destination and commitments, unsafe exposure, stale plan and missing-tool diagnostics against the synthetic matrix. Reviewed the local recovery procedure and the mixed private job fixture. Pending production evidence stays explicit. Technical contracts and ADRs remain English. This local walkthrough does not establish remote publication.

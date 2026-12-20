@@ -37,3 +37,9 @@ A useful new filter and a significant time saving in the same change need one pr
 - [Metadata (English)](../../../sdd/metadata.md)
 
 [Quickstart](../quickstart.md) · [Harness](../../../README.md)
+
+## Operating stage
+
+A site that manages a CMS and a mailing list declares `terraform` even without a database. Record ownership and deferred checks with reasons and triggers. One development environment can suffice. Calling another team's service alone requires no Terraform. Reassess on changes to use, target or commitments.
+
+Publication alone leaves the stage unchanged. Before the first production target or real use, confirm the transition and require production evidence, even without a new tag. A staging test does not relax live obligations. Deployment requires separate authorization.

@@ -19,3 +19,7 @@ Check:
 - whether durable tradeoffs are represented by ADRs.
 
 Lead with material risks and evidence. Separate required corrections from optional improvements. Do not approve a design merely because documents exist; confirm they agree with observable behavior.
+
+## Operating context
+
+Use the selected index and reviewed operating context to trace exposure from the entry point to private data, identities, ownership and rollback. Distinguish a provider mock from verified routing and recovery. Report the last safe reversal point.

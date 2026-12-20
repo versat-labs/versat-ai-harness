@@ -51,7 +51,8 @@ def rehearse(work, previous):
     require(files(obsolete) == original, "Verifier changed the legacy project")
 
     migrated = deepcopy(identity)
-    migrated["schema_version"] = 2
+    migrated["schema_version"] = 3
+    migrated["project"]["lifecycle_stage"] = "development"
     del migrated["project"]["domain"]
     current_lock = make_lock(new, migrated)
     stale = work / "stale"
@@ -87,6 +88,7 @@ def rehearse(work, previous):
     )
     restored = yaml.safe_load((consumer / manifest).read_text())
     restored["schema_version"] = 1
+    del restored["project"]["lifecycle_stage"]
     restored["project"]["domain"] = "finance"
     require(restored == identity, "Unrelated identity change")
     require(

@@ -55,3 +55,11 @@ Use the Mac and Linux together only for initial qualification and changes affect
 - [SDD validation (English)](../../../validators/sdd/README.md)
 
 [Quickstart](../quickstart.md) · [Harness](../../../README.md)
+
+## Operating stage
+
+Merge the reviewed Terraform suite for managed resources, retain custom checks and include the inventory, sources, locks, decision and runbook. Run the full command below. A mock pass validates only the example. Stop on a stale plan, unsupported provider or missing evidence. In private repositories remove conflicting validation jobs through review, check inherited requirements and restore the pinned local environment before rerunning. Never substitute Actions.
+
+```sh
+bash scripts/validate/run.sh --quality-base origin/main
+```

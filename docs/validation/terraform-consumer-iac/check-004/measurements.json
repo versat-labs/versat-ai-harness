@@ -1,0 +1,224 @@
+{
+  "first": {
+    "observations": [
+      {
+        "phase": "rollout",
+        "requests": 32,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 116,
+        "versions": {
+          "initial": 18,
+          "next": 14
+        },
+        "instances": {
+          "rehearsal-7946bc7987-wddm2": 13,
+          "rehearsal-7946bc7987-hdqth": 5,
+          "rehearsal-9b7d8594b-f8mz4": 11,
+          "rehearsal-9b7d8594b-59tdk": 3
+        }
+      },
+      {
+        "phase": "hotfix",
+        "requests": 32,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 135,
+        "versions": {
+          "next": 15,
+          "fixed": 17
+        },
+        "instances": {
+          "rehearsal-9b7d8594b-f8mz4": 10,
+          "rehearsal-784c59cbdf-8l2qb": 12,
+          "rehearsal-9b7d8594b-59tdk": 5,
+          "rehearsal-784c59cbdf-ljgpq": 5
+        }
+      },
+      {
+        "alert": "readiness failure",
+        "owner": "lab-operator",
+        "action": "stop and roll back"
+      },
+      {
+        "phase": "rejected hotfix",
+        "requests": 73,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 132,
+        "versions": {
+          "fixed": 73
+        },
+        "instances": {
+          "rehearsal-784c59cbdf-8l2qb": 36,
+          "rehearsal-784c59cbdf-ljgpq": 37
+        }
+      },
+      {
+        "alert": "replica terminating",
+        "owner": "lab-operator",
+        "action": "watch replacement"
+      },
+      {
+        "phase": "replica",
+        "requests": 23,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 145,
+        "versions": {
+          "fixed": 23
+        },
+        "instances": {
+          "rehearsal-784c59cbdf-ljgpq": 7,
+          "rehearsal-784c59cbdf-g2z2j": 13,
+          "rehearsal-784c59cbdf-dsx6f": 3
+        }
+      },
+      {
+        "missing_backup": "blocked",
+        "dependency_outage": "blocked",
+        "owner": "lab-operator",
+        "contingency": "independent copy"
+      },
+      {
+        "destination": "standby",
+        "rto_seconds": 0.0688022089889273,
+        "rpo_seconds": 0.0007580829988000914,
+        "rows": 4,
+        "files": 1
+      },
+      {
+        "destination": "primary",
+        "rto_seconds": 0.17482183399260975,
+        "rpo_seconds": 0.0007580829988000914,
+        "rows": 4,
+        "files": 1
+      },
+      {
+        "destination": "primary",
+        "rto_seconds": 0.24164362499141134,
+        "rpo_seconds": 0.0007580829988000914,
+        "rows": 4,
+        "files": 1
+      }
+    ],
+    "total": 160,
+    "errors": 0
+  },
+  "current": {
+    "observations": [
+      {
+        "cluster": "iac-a70cf1d8c7b5"
+      },
+      {
+        "phase": "rollout",
+        "requests": 28,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 357,
+        "versions": {
+          "initial": 17,
+          "next": 11
+        },
+        "instances": {
+          "rehearsal-7946bc7987-9qf4d": 10,
+          "rehearsal-9b7d8594b-h2t4x": 8,
+          "rehearsal-7946bc7987-jgktn": 7,
+          "rehearsal-9b7d8594b-bx7cw": 3
+        }
+      },
+      {
+        "phase": "hotfix",
+        "requests": 33,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 162,
+        "versions": {
+          "next": 23,
+          "fixed": 10
+        },
+        "instances": {
+          "rehearsal-9b7d8594b-h2t4x": 16,
+          "rehearsal-9b7d8594b-bx7cw": 7,
+          "rehearsal-784c59cbdf-8wxhk": 10
+        }
+      },
+      {
+        "alert": "readiness failure",
+        "owner": "lab-operator",
+        "action": "stop and roll back"
+      },
+      {
+        "phase": "rejected hotfix",
+        "requests": 62,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 191,
+        "versions": {
+          "fixed": 62
+        },
+        "instances": {
+          "rehearsal-784c59cbdf-8wxhk": 30,
+          "rehearsal-784c59cbdf-6lb7c": 32
+        }
+      },
+      {
+        "alert": "replica terminating",
+        "owner": "lab-operator",
+        "action": "watch replacement"
+      },
+      {
+        "phase": "replica",
+        "requests": 21,
+        "errors": 0,
+        "min_ready": 2,
+        "max_ms": 162,
+        "versions": {
+          "fixed": 21
+        },
+        "instances": {
+          "rehearsal-784c59cbdf-6lb7c": 1,
+          "rehearsal-784c59cbdf-8wxhk": 11,
+          "rehearsal-784c59cbdf-r7wfz": 5,
+          "rehearsal-784c59cbdf-qqpt4": 4
+        }
+      },
+      {
+        "state": "restored",
+        "recreated": 0
+      },
+      {
+        "missing_backup": "blocked",
+        "dependency_outage": "blocked",
+        "owner": "lab-operator",
+        "contingency": "independent copy"
+      },
+      {
+        "destination": "standby",
+        "rto_seconds": 0.13577687500219326,
+        "rpo_seconds": 0.0012596669985214248,
+        "rows": 4,
+        "files": 1
+      },
+      {
+        "destination": "primary",
+        "rto_seconds": 0.24787562500569038,
+        "rpo_seconds": 0.0012596669985214248,
+        "rows": 4,
+        "files": 1
+      },
+      {
+        "destination": "primary",
+        "rto_seconds": 0.35373737500049174,
+        "rpo_seconds": 0.0012596669985214248,
+        "rows": 4,
+        "files": 1
+      },
+      {
+        "removed": "iac-a70cf1d8c7b5"
+      }
+    ],
+    "total": 144,
+    "errors": 0
+  }
+}

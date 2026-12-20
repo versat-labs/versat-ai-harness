@@ -14,6 +14,10 @@ La issue 24 trata la planificación, la incorporación de usuarios y el descubri
 
 [CLI](../../../scripts/release/README.md)
 
+## Etapa operativa
+
+La publicación por sí sola conserva la etapa. Antes del primer destino productivo o uso real, confirma la transición y exige evidencias de producción, incluso sin una etiqueta nueva. Las pruebas de preproducción mantienen las obligaciones del servicio activo. El despliegue requiere autorización aparte.
+
 ## Consulta y comparte las notas de la versión
 
 Compara los cambios desde la etiqueta anterior con `CHANGELOG.md`, incluidos los commits con títulos atípicos. Explica impacto, disponibilidad, acciones necesarias y enlaces útiles. Corrige omisiones o duplicados mediante la revisión habitual antes de preparar la versión. [Exporta la sección integrada](../../../scripts/release/README.md#export-the-verified-version) a una copia temporal de `docs/releases/<versión>.md`. Compárala con la vista previa y el contenido publicado. Deja los archivos derivados fuera del PR de publicación rutinaria.

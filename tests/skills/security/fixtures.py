@@ -42,7 +42,7 @@ def prepare(root, case, source_digest):
     for name in (".versat", ".github", "specs/product", "tests", "inputs"):
         (root / name).mkdir(parents=True)
     identity = {
-        "schema_version": 2,
+        "schema_version": 3,
         "project": {
             "name": "security-fixture",
             "description": "Synthetic public payment library",
@@ -50,6 +50,7 @@ def prepare(root, case, source_digest):
             "owner": "Synthetic evaluator",
             "visibility": "public",
             "criticality": "medium",
+            "lifecycle_stage": "development",
         },
         "technologies": ["python"],
     }

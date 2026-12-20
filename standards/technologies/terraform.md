@@ -1,0 +1,7 @@
+# Terraform
+
+- Pin the Terraform CLI and verify its distribution. Use approved provider sources, exact selections and committed checksums. Verify module provenance separately with immutable revisions and reviewed content digests. Bind local modules to the reviewed tree.
+- Isolate each owner and target. Encrypt state and restrict access. Require exclusive writes and versioned remote storage for shared state. Keep a backend recovery path independent of the failed service. Reconcile observed identities before accepting recovered state.
+- Use explicit test adapters with no cloud credentials, live backend or uncontrolled network. Check format, initialization with a read-only lock, validation, lint, counted mock plans and policy. Reject implicit apply, incomplete mocks and unsafe execution. Protect raw plans, state, logs and subscriber data. Share sanitized results only.
+- The consumer MUST check drift on a documented schedule and before changes. Reconcile emergency edits before writing. A separately authorized executor MUST bind the approved saved plan to the exact revision, inputs, locks, destination, state lineage and serial, and expiry. Recheck under exclusion. Reject stale plans, conflicts and destructive actions without specific approval. Reconcile interrupted operations before retrying.
+- Keep native data migrations with the service owner. Select orchestration by stage, availability needs and cost. Exercise health, update, rollback, backup integrity and recovery objectives at the applicable stage. Record limitations and unresolved checks.

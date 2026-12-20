@@ -1,0 +1,39 @@
+Illustrative costs USD, monthly before support {'azure': 113, 'google': 110, 'aws': 111} one time 3566.50
+consistent 0 Reviewed observations match. Execution requires separate authority.
+missing exclusive 1 Stop and reconcile exclusive
+missing scheduled_drift 1 Stop and reconcile scheduled_drift
+missing pre_change_drift 1 Stop and reconcile pre_change_drift
+missing reconciled 1 Stop and reconcile reconciled
+missing identities_match 1 Stop and reconcile identities_match
+missing authorized 1 Stop and reconcile authorized
+moved state 1 Stop and reconcile serial
+changed destination 1 Stop and reconcile account
+expired approval 1 Stop and reconcile expired
+unapproved delete 1 Stop and reconcile destructive
+unapproved replace 1 Stop and reconcile destructive
+unrestricted access 1 Stop and reconcile network or access
+first internal use ['reassess first use or reactivation'] deferrals {}
+private jobs blocked in all five cases
+RTO/RPO in seconds (600, 60) True
+RTO/RPO in seconds (601, 60) False
+RTO/RPO in seconds (600, 61) False
+All 8 contraction decisions matched. Removal allowed only after client retirement, rollback expiry and reconciliation.
+
+Independent unittest discovery on the local candidate
+
+test_contexts (test_infrastructure_context.Stage.test_contexts) ... ok
+test_inventory_mutations (test_infrastructure_context.Stage.test_inventory_mutations) ... ok
+test_preflight (test_infrastructure_context.Stage.test_preflight) ... ok
+test_state_and_plan (test_infrastructure_context.Stage.test_state_and_plan) ... ok
+test_use_target_commitments_and_retirement (test_infrastructure_context.Stage.test_use_target_commitments_and_retirement) ... ok
+Ran 5 tests in 1.213s
+OK
+test_private_composition (test_infrastructure_visibility.Visibility.test_private_composition) ... ok
+Ran 1 test in 0.017s
+OK
+test_integrations (test_service_contracts.ServiceTests.test_integrations) ... ok
+test_per_cloud (test_service_contracts.ServiceTests.test_per_cloud) ... ok
+test_recovery_boundaries (test_service_contracts.ServiceTests.test_recovery_boundaries) ...
+test_reverse_and_reconcile (test_service_contracts.ServiceTests.test_reverse_and_reconcile) ... ok
+Ran 4 tests in 0.017s
+OK

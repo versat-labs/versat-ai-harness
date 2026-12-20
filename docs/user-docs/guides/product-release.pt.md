@@ -14,6 +14,10 @@ A issue 24 trata do planejamento, da integração de usuários e da descoberta d
 
 [CLI](../../../scripts/release/README.md)
 
+## Fase operacional
+
+A publicação por si só mantém a fase. Antes do primeiro destino produtivo ou uso real, confirme a transição e exija evidências de produção, mesmo sem nova tag. Testes em homologação mantêm as obrigações do serviço ativo. A implantação exige autorização separada.
+
 ## Consulte e compartilhe as notas da versão
 
 Compare as mudanças desde a tag anterior com o `CHANGELOG.md`, inclusive commits com títulos fora do padrão. Explique impacto, disponibilidade, ações necessárias e links úteis. Corrija lacunas ou duplicações pela revisão normal antes do preparo. [Exporte a seção do merge](../../../scripts/release/README.md#export-the-verified-version) para uma cópia de `docs/releases/<versão>.md` em área temporária. Compare com a prévia e o conteúdo publicado. Mantenha arquivos derivados fora do PR de release rotineira.

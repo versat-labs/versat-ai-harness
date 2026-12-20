@@ -1,0 +1,26 @@
+2026-12-20T13:09:19Z
+655e991d3002e1e7f13ea07e906a3fc4c7d5ff19
+clean
+tests/execution/check_service_recovery.py: OK
+tests/fixtures/infrastructure/README.md: OK
+tests/fixtures/infrastructure/chart/Chart.yaml: OK
+tests/fixtures/infrastructure/chart/templates/service.yaml: OK
+e37a87e1380dfabf3f3992c5cd9c2ea9a51c79d23badf77c85b5c4f58605c9e0  tests/execution/check_service_recovery.py
+67623658737d7fdee102e2577def1742acb6bf8d417eb9b3a1e5b0a21a8af022  tests/fixtures/infrastructure/README.md
+993703961a6ae9c7253652824c150ac8d591d53db18865cb534cbb36ffefebb8  tests/fixtures/infrastructure/chart/Chart.yaml
+fac495e7c5144921ae81785efc2156a44524f42d7b8976c0cd44aa246d88b086  tests/fixtures/infrastructure/chart/templates/service.yaml
+Darwin arm64
+Python 3.11.4
+kind v0.27.0 go1.23.6 darwin/arm64
+v3.17.3+ge4da497
+Client Version: v1.36.1
+Kustomize Version: v5.8.1
+desktop-linux
+Local Docker Desktop Unix socket. No DOCKER_HOST, DOCKER_CONTEXT or KUBECONFIG overrides.
+client 29.10.2 server 29.10.2 linux/arm64
+Docker Desktop aarch64
+linux/arm64 sha256:6ce80de0598f7051da39f263c10fd87f7fb5428c5d472c8f16b9ba5324cd2722 [kindest/node@sha256:e3b2327e3a5ab8c76f5ece68936e4cafaa82edf58486b769727ab0b3b97a5b0d]
+linux/arm64 sha256:894d1b515cd29c713d845c034598e9140fb19061e8423e60930c3726b6deebfe [nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce]
+linux/arm64 sha256:894d1b515cd29c713d845c034598e9140fb19061e8423e60930c3726b6deebfe [nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce]
+preflight kind cluster count: 0
+2026-12-20T13:09:22Z

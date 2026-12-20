@@ -28,3 +28,7 @@ For “resume” or status, inspect state first. Report-only requests stay read-
 Follow the canonical human gates and revision rules in the process. Planning approval alone does not authorize implementation. After reviewing Tasks, the developer may combine its approval with an explicit implementation request. Validation-only does not authorize code fixes. Scoped authorization for PR creation, merge or deployment is separate from specification approval; never infer it from skill selection.
 
 Run the phase-appropriate checks documented by the selected workflow and [SDD validator](../../validators/sdd/README.md). Report actual results and unknown external state separately. End with the change ID, phase/revision, linked deliverables, blockers and next permitted action. At a pending planning gate, present the reviewable files and ask for that stage's approval, then stop.
+
+## Operating context
+
+At each change, resolve the project index and compare the owner decision, stage, use, destination, commitments and managed scope. Carry discrepancies and affected checks into the authorized workflow. Reassess promotion independently of release.

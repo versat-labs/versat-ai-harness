@@ -49,7 +49,7 @@ For hybrid projects, the software module also supplies `src/` and `infra/`. Thes
 
 ## Consumer migration
 
-New projects use the shared version 2 identity. Populate the required fields in `.versat/project.yaml` and resolve the version 1 lock against the exact selected provider. Keep business context in the product overview. For an older project, follow the [schema migration procedure](../docs/user-docs/guides/project-maintenance.md#upgrade-to-project-schema-2) before verification.
+New projects use the shared version 3 identity. Populate the required fields in `.versat/project.yaml` and resolve the version 1 lock against the exact selected provider. Keep business context in the product overview. For an older project, follow the [schema migration procedure](../docs/user-docs/guides/project-maintenance.md#upgrade-to-project-schema-3) before verification.
 
 Adopt a reviewed exact Harness release and record the target version. Do not blindly move every root `skills/` or `agents/` directory:
 
@@ -67,3 +67,5 @@ The Harness package keeps root `skills/` and `agents/`, and its SDD lifecycle pr
 After composing base and the selected profile, adopt [validation assets](artifacts/validation/README.md) only for a usable project execution integration. Follow [project validation](../docs/guides/project-validation.md) to select an exact provider, resolve identity/Standards, preserve custom commands, configure complete required suites and execute them. Include hidden files; a copied CI placeholder or empty tests directory is not readiness. Bootstrap reports these gaps. Maintenance reviews destination conflicts and keeps the prior wrapper/configuration/CI/lockfile together for rollback. Neither flow silently selects a newer Harness release.
 
 Use the [visibility-specific composition procedure](artifacts/validation/README.md#compose-by-visibility) for the shared Python assets and the public workflow overlay.
+
+Confirm `project.lifecycle_stage` with the accountable owner before composing the base. Keep both the previous snapshot and validation assets for rollback. Add the [optional suite](artifacts/validation/terraform/suite.yaml) to the existing validation configuration only for managed infrastructure. Review prior and current roots, state scopes and external service owners. See the [contract](../validators/infrastructure/README.md).
